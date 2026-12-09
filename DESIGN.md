@@ -1,4 +1,4 @@
-# Rungs design notes
+# Crust design notes
 
 Subject: a friendly companion for people new to Codeforces.
 Audience: students who just made an account and feel lost in the original UI.
@@ -6,7 +6,7 @@ Primary job: answer "where am I, what should I solve next, which contest can I j
 
 ## Big idea
 The Codeforces rating ladder (Newbie grey, Pupil green, Specialist cyan, Expert blue...)
-is the one thing every competitive programmer recognises. Rungs draws it as a real ladder:
+is the one thing every competitive programmer recognises. Crust draws it as a real ladder:
 two rails, a coloured rung where each rank starts, and a marker at your exact rating
 that climbs into place. On phones the ladder lies down as a strip under the header.
 The interface takes on the colour of your rank.

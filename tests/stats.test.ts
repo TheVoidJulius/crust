@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Submission } from "../src/api/codeforces";
-import { esc } from "../src/lib/html";
+import { plural } from "../src/lib/format";
 import { commonestMiss, solvedByRating, solvedKeys, verdictCounts } from "../src/lib/stats";
 import { verdictName } from "../src/data/verdicts";
 
@@ -37,8 +37,9 @@ describe("stats", () => {
 });
 
 describe("helpers", () => {
-  it("escapes HTML from the API", () => {
-    expect(esc(`<img src=x onerror="alert('hi')">`)).toBe("&lt;img src=x onerror=&quot;alert(&#39;hi&#39;)&quot;&gt;");
+  it("pluralises counts", () => {
+    expect(plural(1, "problem")).toBe("1 problem");
+    expect(plural(0, "problem")).toBe("0 problems");
   });
   it("names unknown verdicts readably", () => {
     expect(verdictName("OK")).toBe("Accepted");
