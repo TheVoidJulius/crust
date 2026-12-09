@@ -41,3 +41,7 @@ export function myRating(): number | null | undefined {
   if (!state.profile) return undefined;
   return state.profile.user.rating ?? null;
 }
+
+const GUIDE_KEY = "rungs.readGuide";
+export const readGuide = () => localStorage.getItem(GUIDE_KEY) === "1";
+export const markGuideRead = () => localStorage.setItem(GUIDE_KEY, "1");
