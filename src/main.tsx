@@ -27,6 +27,11 @@ const router = createHashRouter([
       { path: "practice", element: <Practice /> },
       { path: "contests", element: <Contests /> },
       { path: "learn", element: <Learn /> },
+      {
+        // The editor is big, so it loads only when a problem is opened.
+        path: "problem/:contestId/:index",
+        lazy: async () => ({ Component: (await import("./pages/Workspace")).Workspace }),
+      },
       { path: "*", element: <Navigate to="/" replace /> },
     ],
   },

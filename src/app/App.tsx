@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { Link, NavLink, Outlet, useLocation, useMatch } from "react-router";
 import { Ladder, useAccent } from "../components/Ladder";
 import { toggleTheme, useTheme } from "./theme";
 import { signOut, useStore } from "./store";
@@ -48,6 +48,8 @@ export function App() {
   const theme = useTheme();
   const user = useStore((s) => s.profile?.user);
   const { pathname } = useLocation();
+  // The problem page uses the whole window: no ladder, no footer.
+  const fullBleed = useMatch("/problem/*") != null;
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -65,7 +67,13 @@ export function App() {
         </Link>
         <nav className="tabs" aria-label="Sections">
           {TABS.map((t) => (
-            <NavLink key={t.to} to={t.to} end className={t.className}>
+            <NavLink
+              key={t.to}
+              to={t.to}
+              end
+              // The problem page belongs to Practice, so that tab stays lit there.
+              className={[t.className, t.to === "/practice" && fullBleed && "current"].filter(Boolean).join(" ")}
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 {t.icon}
               </svg>
@@ -99,16 +107,22 @@ export function App() {
         </button>
       </header>
 
-      <div className="shell">
-        <Ladder />
-        <main id="main">
-          <section>
-            <Outlet />
-          </section>
+      {fullBleed ? (
+        <main id="main" className="full">
+          <Outlet />
         </main>
-      </div>
+      ) : (
+        <div className="shell">
+          <Ladder />
+          <main id="main">
+            <section>
+              <Outlet />
+            </section>
+          </main>
+        </div>
+      )}
 
-      <footer className="foot">
+      <footer className="foot" hidden={fullBleed}>
         <span>
           Crust is open source and isn't affiliated with Codeforces. Data comes from the public{" "}
           <a href="https://codeforces.com/apiHelp" target="_blank" rel="noopener">

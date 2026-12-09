@@ -347,12 +347,12 @@ const STEP_TEXT: Record<Step["id"], StepText> = {
     ),
   },
   solve: {
-    todo: "Pick one from the list below. Read the statement, try the examples on your own computer, then submit. Watermelon is most people's first.",
+    todo: "Pick one from the list below and write your solution in Crust's editor, then submit it on Codeforces. Watermelon is most people's first.",
     done: (_, solved) => <>Done. {plural(solved, "problem")} solved so far.</>,
     action: (
-      <a className="btn" href="https://codeforces.com/problemset/problem/4/A" target="_blank" rel="noopener">
+      <Link className="btn" to="/problem/4/A">
         Open Watermelon
-      </a>
+      </Link>
     ),
   },
   guide: {
