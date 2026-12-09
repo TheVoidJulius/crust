@@ -109,15 +109,15 @@ h3 { font: 700 18px/1.25 var(--display); letter-spacing: -.01em; margin: 0; }
 }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 23px/1 var(--display); letter-spacing: -.02em; text-decoration: none; }
 .tabs { display: flex; gap: 2px; }
-.tabs button {
+.tabs a {
   display: flex; align-items: center; gap: 8px;
   border: 0; background: none; padding: 8px 14px; border-radius: 8px;
-  color: var(--muted); font-weight: 600; white-space: nowrap; position: relative;
+  color: var(--muted); font-weight: 600; white-space: nowrap; position: relative; text-decoration: none;
 }
 .tabs svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tabs button:hover { color: var(--ink); background: var(--soft); }
-.tabs button[aria-selected="true"] { color: var(--ink); }
-.tabs button[aria-selected="true"]::after {
+.tabs a:hover { color: var(--ink); background: var(--soft); }
+.tabs a[aria-current="page"] { color: var(--ink); }
+.tabs a[aria-current="page"]::after {
   content: ""; position: absolute; left: 14px; right: 14px; bottom: -13px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent);
 }
 .who { margin-left: auto; display: flex; align-items: center; gap: 10px; font-weight: 700; white-space: nowrap; }
@@ -380,12 +380,12 @@ table.divs { border-collapse: collapse; width: 100%; max-width: 720px; }
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: var(--surface); border-top: 1px solid var(--rule);
   }
-  .tabs button { flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 12px; border-radius: 8px; }
-  .tabs button[aria-selected="true"] { color: var(--accent); background: var(--soft); }
-  .tabs button[aria-selected="true"]::after { display: none; }
+  .tabs a { flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 12px; border-radius: 8px; }
+  .tabs a[aria-current="page"] { color: var(--accent); background: var(--soft); }
+  .tabs a[aria-current="page"]::after { display: none; }
   .tabs svg { width: 22px; height: 22px; }
-  #tab-learn span { font-size: 0; }
-  #tab-learn span::after { content: "Learn"; font-size: 12px; }
+  .tab-learn span { font-size: 0; }
+  .tab-learn span::after { content: "Learn"; font-size: 12px; }
   body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .foot { padding-bottom: 24px; }
 

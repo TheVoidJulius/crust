@@ -1,0 +1,42 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { createHashRouter, Navigate, RouterProvider } from "react-router";
+import { App } from "./app/App";
+import { migrateStorage } from "./app/storage";
+import { loadHandle, savedHandle } from "./app/store";
+import { setupTheme } from "./app/theme";
+import { Climb } from "./pages/Climb";
+import { Contests } from "./pages/Contests";
+import { Learn } from "./pages/Learn";
+import { Practice } from "./pages/Practice";
+import "./styles.css";
+
+migrateStorage();
+setupTheme();
+
+// Old links used #practice; the router uses #/practice.
+const oldTab = location.hash.match(/^#(climb|practice|contests|learn)$/)?.[1];
+if (oldTab) history.replaceState(null, "", `#/${oldTab === "climb" ? "" : oldTab}`);
+
+const router = createHashRouter([
+  {
+    path: "/",
+    element: <App />,
+    children: [
+      { index: true, element: <Climb /> },
+      { path: "practice", element: <Practice /> },
+      { path: "contests", element: <Contests /> },
+      { path: "learn", element: <Learn /> },
+      { path: "*", element: <Navigate to="/" replace /> },
+    ],
+  },
+]);
+
+const handle = savedHandle();
+if (handle) loadHandle(handle);
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <RouterProvider router={router} />
+  </StrictMode>,
+);

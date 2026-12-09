@@ -1,9 +1,9 @@
-# Rungs
+# Crust
 
-A friendly, open-source companion for people new to Codeforces.
+A friendlier way to practise on Codeforces. Open source.
 
 Codeforces is the best place to practise competitive programming, but its interface
-assumes you already know how it works. Rungs answers the three questions every
+assumes you already know how it works. Crust answers the three questions every
 newcomer has:
 
 - **Where am I?** Your rank on the rating ladder, how many points to the next one, and your rating graph.
@@ -17,7 +17,7 @@ problems to start with.
 A "Learn the ropes" guide covers how a contest goes, what every verdict means, and
 how rating and divisions work.
 
-Rungs is not affiliated with Codeforces. It only reads the public
+Crust is not affiliated with Codeforces. It only reads the public
 [Codeforces API](https://codeforces.com/apiHelp): no login, no server, no tracking.
 Your handle is saved in your own browser.
 
@@ -36,17 +36,19 @@ npm run build    # production build in dist/
 
 ```
 src/
+  main.tsx            entry point: routes and start-up
+  app/                the app shell, state store, theme, saved settings
+  pages/              one React component per tab
+  components/         the ladder, the rating chart, problem and contest rows
+  hooks/              small React hooks (async data, a shared clock)
   api/codeforces.ts   API client: types, rate limiting, retries, caching
   data/               ranks, topic explanations, verdict explanations
   lib/                pure logic (contest fit, problem picking, stats); fully unit-tested
-  views/              one file per tab, plus the ladder and the rating chart
-  state.ts            the app state and a tiny subscribe/update store
-  router.ts           tabs and URL hash
 tests/                Vitest tests for everything in lib/ and data/
 ```
 
-There's no UI framework on purpose: plain TypeScript keeps the project easy to read
-for people who are new to open source too.
+It's React and TypeScript, built with Vite. Logic that isn't about the screen lives in
+`lib/` as plain functions, so it's easy to read and test.
 
 ## Deploying
 
@@ -56,12 +58,19 @@ Pushing to `main` builds the site and publishes it to GitHub Pages
 
 ## Roadmap
 
+Crust is growing into a full place to solve Codeforces problems: read the problem,
+write and run your code, and submit, all from one screen. Your account, submissions
+and verdicts stay on Codeforces.
+
+- [ ] Problem workspace: statement and examples beside a Monaco code editor
+- [ ] Run your code on the examples in the browser (Python, JavaScript, C++)
+- [ ] Crust browser extension to submit through your own codeforces.com session, with live verdicts
+- [ ] Contest mode: problem list, timer and solved status in one screen
 - [ ] Problem paths: short curated sequences per topic (first ten greedy problems, and so on)
 - [ ] Streaks and a weekly goal, stored locally
 - [ ] Contest reminders as a calendar file download
 - [ ] Compare two handles
 - [ ] Translations (Hindi, Russian, Spanish, Chinese)
-- [ ] Browser extension that adds hints on top of codeforces.com
 
 ## Contributing
 

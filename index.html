@@ -3,145 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rungs</title>
-<meta name="description" content="A friendly, open-source companion for people new to Codeforces.">
+<title>Crust</title>
+<meta name="description" content="Crust: a friendlier way to practise on Codeforces. See your climb, find the right problems and contests. Open source.">
 <meta name="theme-color" content="#F3F5F8">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script>
   // Set the theme before first paint so night mode never flashes white.
   (function () {
-    var t = localStorage.getItem("rungs.theme");
+    var t = localStorage.getItem("crust.theme") || localStorage.getItem("rungs.theme");
     if (t !== "day" && t !== "night") t = matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
     document.documentElement.dataset.theme = t;
   })();
 </script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <a class="brand" href="#climb" aria-label="Rungs home">
-    <svg width="20" height="24" viewBox="0 0 20 24" aria-hidden="true"><path d="M3 0v24M17 0v24" stroke="currentColor" stroke-width="3.5"/><path d="M3 5h14M3 12h14M3 19h14" stroke="var(--accent)" stroke-width="3"/></svg>
-    Rungs
-  </a>
-  <nav class="tabs" role="tablist" aria-label="Sections">
-    <button role="tab" id="tab-climb" aria-controls="climb" data-tab="climb" aria-selected="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18M17 3v18M7 8h10M7 13h10M7 18h10"/></svg>
-      <span>Your climb</span>
-    </button>
-    <button role="tab" id="tab-practice" aria-controls="practice" data-tab="practice" aria-selected="false" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
-      <span>Practice</span>
-    </button>
-    <button role="tab" id="tab-contests" aria-controls="contests" data-tab="contests" aria-selected="false" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
-      <span>Contests</span>
-    </button>
-    <button role="tab" id="tab-learn" aria-controls="learn" data-tab="learn" aria-selected="false" tabindex="-1">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5"/></svg>
-      <span>Learn the ropes</span>
-    </button>
-  </nav>
-  <div class="who" id="who"></div>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
-  </button>
-</header>
-
-<div class="shell">
-  <aside class="rail" aria-label="Codeforces rating ladder">
-    <div class="ladder" id="ladder"></div>
-    <p class="rail-note" id="ladderNote"></p>
-  </aside>
-
-  <main id="main">
-    <!-- YOUR CLIMB -->
-    <section id="climb" role="tabpanel" aria-labelledby="tab-climb">
-      <div id="welcome">
-        <h1>Get good at Codeforces, one rung at a time.</h1>
-        <p class="lede">Enter your handle to see where you stand, which problems to solve next, and which contests count for you.</p>
-        <form class="handle" id="handleForm">
-          <label class="sr" for="handleInput">Codeforces handle</label>
-          <input id="handleInput" name="handle" placeholder="Your Codeforces handle" autocomplete="username" autocapitalize="off" spellcheck="false" required>
-          <button class="btn" type="submit">Show my climb</button>
-        </form>
-        <p class="hint">No account yet? <a href="https://codeforces.com/register" target="_blank" rel="noopener">Register on Codeforces</a>, or <button type="button" class="link" id="demo">look around with a sample handle</button>.</p>
-        <div id="handleError" aria-live="polite"></div>
-        <div class="starter" id="starter"></div>
-      </div>
-      <div id="profile" hidden></div>
-    </section>
-
-    <!-- PRACTICE -->
-    <section id="practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
-      <h2>Practice</h2>
-      <p class="sub" id="practiceSub"></p>
-      <div class="controls">
-        <div class="stepper" role="group" aria-label="Difficulty">
-          <span class="stepper-label">Difficulty</span>
-          <button type="button" id="lvlDown" aria-label="Easier problems">−</button>
-          <output id="lvlOut" aria-live="polite">800</output>
-          <button type="button" id="lvlUp" aria-label="Harder problems">+</button>
-        </div>
-        <label class="check"><input type="checkbox" id="hideSolved" checked> Hide problems I've solved</label>
-      </div>
-      <div class="chips" id="tagFilters" role="group" aria-label="Topic"></div>
-      <p class="taghelp" id="tagHelp" aria-live="polite"></p>
-      <div class="plist" id="problems"></div>
-    </section>
-
-    <!-- CONTESTS -->
-    <section id="contests" role="tabpanel" aria-labelledby="tab-contests" hidden>
-      <h2>Upcoming contests</h2>
-      <p class="sub" id="contestSub">Times are in your time zone. Each round says whether it changes your rating.</p>
-      <div class="clist" id="contestList"></div>
-    </section>
-
-    <!-- LEARN -->
-    <section id="learn" role="tabpanel" aria-labelledby="tab-learn" hidden>
-      <h2>Your first contest</h2>
-      <p class="sub">A rated round is a timed set of problems, usually two hours long. Here's how one goes.</p>
-      <ol class="timeline">
-        <li><h3>Register before it starts</h3><p>Open the round from the Contests tab and register. Registration usually closes five minutes before the start. Pick Div. 4 or Div. 3 rounds first: they're written for newer people.</p></li>
-        <li><h3>Read problem A first</h3><p>Problems go from A, the easiest, upward. Solving A and B in your first round is a great result. Read the input format and the examples before you write any code.</p></li>
-        <li><h3>Submit and read the verdict</h3><p>Your code runs on hidden tests. If it fails you get a verdict like <span class="v bad">Wrong answer on test 2</span>. Fix it and resubmit; a wrong try usually costs only a small penalty.</p></li>
-        <li><h3>Wait for system tests</h3><p>After the round, every accepted solution runs again on more tests. Final results and rating changes appear an hour or two later.</p></li>
-        <li><h3>Read the editorial and upsolve</h3><p>The editorial explains each problem's solution. Solving the ones you missed after the round is how most people improve.</p></li>
-      </ol>
-
-      <h2 class="spaced">What the judge is telling you</h2>
-      <p class="sub">Every submission gets a verdict. Here's what each one means and what to try.</p>
-      <dl class="verdicts" id="verdictList"></dl>
-
-      <h2 class="spaced">Which rounds count for you</h2>
-      <p class="sub">Your rating changes only in rounds rated for your level. You can join any other round just for practice.</p>
-      <div class="table-wrap">
-        <table class="divs">
-          <thead><tr><th scope="col">Round</th><th scope="col">Changes rating for</th><th scope="col">Good for</th></tr></thead>
-          <tbody>
-            <tr><td>Div. 4</td><td class="mono">under 1400</td><td>Your very first rounds</td></tr>
-            <tr><td>Div. 3</td><td class="mono">under 1600</td><td>Newbies and Pupils</td></tr>
-            <tr><td>Educational</td><td class="mono">under 2100</td><td>Learning classic techniques</td></tr>
-            <tr><td>Div. 2</td><td class="mono">under 2100</td><td>Once A and B feel comfortable</td></tr>
-            <tr><td>Div. 1 + 2</td><td class="mono">everyone</td><td>Big combined rounds</td></tr>
-            <tr><td>Div. 1</td><td class="mono">1900 and up</td><td>Candidate Masters and above</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="sub after">Your first six rated rounds lift your rating quickly toward your real level, so an early drop is normal and doesn't last.</p>
-    </section>
-  </main>
-</div>
-
-<footer class="foot">
-  <span>Rungs is open source and isn't affiliated with Codeforces. Data comes from the public <a href="https://codeforces.com/apiHelp" target="_blank" rel="noopener">Codeforces API</a>.</span>
-  <a href="https://github.com/TheVoidJulius/rungs" target="_blank" rel="noopener">Source on GitHub</a>
-</footer>
-
-<script type="module" src="/src/main.ts"></script>
+<div id="root"></div>
+<script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

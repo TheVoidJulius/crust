@@ -1,13 +1,13 @@
-# Contributing to Rungs
+# Contributing to Crust
 
-Thanks for helping. Rungs exists to make Codeforces less confusing for new people,
+Thanks for helping. Crust exists to make Codeforces less confusing for new people,
 so the best contributions come from noticing where newcomers get stuck.
 
 ## Getting set up
 
 ```sh
 git clone <your fork>
-cd rungs
+cd crust
 npm install
 npm run dev
 ```
@@ -33,15 +33,14 @@ CI runs the same three commands.
 
 - **Plain words.** Write for someone in their first month of competitive programming.
   Sentence case, active voice, no jargon without an explanation.
-- **Logic goes in `src/lib/`, with tests.** Views in `src/views/` should only turn
-  data into HTML.
-- **Escape API data.** Anything that came from Codeforces goes through `esc()` before
-  it's put into HTML.
+- **Logic goes in `src/lib/`, with tests.** Components in `src/pages/` and
+  `src/components/` should only turn data into UI.
+- **Never use `dangerouslySetInnerHTML` on API data.** Let React escape it.
 - **Be kind to the API.** Go through `api` in `src/api/codeforces.ts`, which spaces out
   calls and caches big responses. Don't add calls that run on every keystroke.
 - **Accessibility.** Keep keyboard focus visible, use real buttons and links, and
   respect `prefers-reduced-motion`.
-- **No Codeforces branding.** Don't copy their logo or make Rungs look like an
+- **No Codeforces branding.** Don't copy their logo or make Crust look like an
   official Codeforces page.
 
 ## Pull requests
