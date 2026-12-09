@@ -23,7 +23,7 @@ Your handle is saved in your own browser.
 
 ## Run it locally
 
-You need Node.js 20 or newer.
+You need Node.js 22 or newer.
 
 ```sh
 npm install
