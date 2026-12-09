@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { api, links, problemKey, type Problem } from "../api/codeforces";
 import { useStore } from "../app/store";
 import { cssVars } from "../components/parts";
+import { RunPanel, type RunState } from "../components/RunPanel";
 import { colorOf } from "../data/bands";
 import { LANGUAGES, languageById } from "../data/languages";
 import { TAG_HELP } from "../data/tags";
@@ -11,6 +12,7 @@ import { useAsync } from "../hooks/useAsync";
 import { useNow } from "../hooks/useNow";
 import { codeFor, loadDraft, saveDraft, type Draft, type TestCase } from "../lib/drafts";
 import { fmt } from "../lib/format";
+import { canRun, runOnce } from "../run/runner";
 
 const SPLIT_KEY = "crust.split";
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
@@ -134,7 +136,52 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
     setToast({ text: "Code copied. Paste it into the Submit box on the Codeforces problem page." });
   }, [flush, contestId, index]);
 
+  // Running the examples. Starting a new run stops the one before it.
+  const [run, setRun] = useState<RunState | null>(null);
+  const runCtl = useRef<AbortController | null>(null);
+  useEffect(() => () => runCtl.current?.abort(), []);
+
+  const stopRun = useCallback(() => runCtl.current?.abort(), []);
+  const runExamples = useCallback(async () => {
+    flush();
+    const d = draftRef.current;
+    const lang = languageById(d.language);
+    if (!canRun(lang.id)) {
+      setToast({ text: `Crust can't run ${lang.name} yet. Switch to C++, Python or JavaScript to run the examples here.` });
+      return;
+    }
+    // With no examples, run once on empty input so you still see what the program prints.
+    const tests = d.tests.length ? d.tests.map((t) => ({ ...t })) : [{ input: "", expected: "" }];
+    runCtl.current?.abort();
+    const ctl = new AbortController();
+    runCtl.current = ctl;
+    const source = codeFor(d);
+    setRun({ language: lang.id, tests, results: tests.map(() => null), phase: "running", done: false });
+    try {
+      for (let i = 0; i < tests.length; i++) {
+        const result = await runOnce(lang.id, source, tests[i].input, ctl.signal, (phase) =>
+          setRun((s) => (s && runCtl.current === ctl ? { ...s, phase } : s)),
+        );
+        if (runCtl.current !== ctl) return;
+        setRun((s) => s && { ...s, phase: "running", results: s.results.map((r, j) => (j === i ? result : r)) });
+        // A compile error is the same for every example, so there's no point running the rest.
+        if (result.status === "compile-error") break;
+      }
+      setRun((s) => s && { ...s, done: true });
+    } catch (err) {
+      if ((err as Error).name !== "AbortError") throw err;
+      if (runCtl.current === ctl) setRun((s) => s && { ...s, done: true, stopped: true });
+    }
+  }, [flush]);
+  const running = run != null && !run.done;
+  // Results belong to the language they ran in, so switching language clears them.
+  useEffect(() => {
+    runCtl.current?.abort();
+    setRun(null);
+  }, [draft.language]);
+
   const shortcuts: Shortcut[] = [
+    { keys: monaco.KeyMod.CtrlCmd | monaco.KeyCode.Enter, run: () => void runExamples() },
     {
       keys: monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS,
       run: () => {
@@ -231,9 +278,24 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             Reset to starter code
           </button>
           <SavedLabel at={savedAt} />
-          <button type="button" className="btn ws-submit" onClick={copyAndOpen}>
-            Copy and submit on Codeforces
+          <button type="button" className="btn quiet ws-submit" onClick={copyAndOpen}>
+            Copy and submit
           </button>
+          {running ? (
+            <button type="button" className="btn ws-run" onClick={stopRun}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+              </svg>
+              Stop
+            </button>
+          ) : (
+            <button type="button" className="btn ws-run" onClick={() => void runExamples()}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
+              </svg>
+              Run examples
+            </button>
+          )}
         </div>
         <CodeEditor
           docKey={`${key}:${draft.language}`}
@@ -243,7 +305,11 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
           shortcuts={shortcuts}
           onReady={(ed) => (editorRef.current = ed)}
         />
+        {run && <RunPanel run={run} onClose={() => (stopRun(), setRun(null))} />}
         <div className="ws-foot">
+          <span>
+            <kbd>{MOD}</kbd>+<kbd>Enter</kbd> run
+          </span>
           <span>
             <kbd>{MOD}</kbd>+<kbd>S</kbd> save
           </span>
