@@ -2,11 +2,12 @@ import { api, CodeforcesError, links } from "../api/codeforces";
 import { bandOf, colorOf, nextBand, progressInBand } from "../data/bands";
 import { verdictInfo, verdictName, verdictTone } from "../data/verdicts";
 import { contestFit, upcoming } from "../lib/contests";
+import { firstSteps, nextStep, showFirstSteps, stepsDone, type Step } from "../lib/firstSteps";
 import { $, esc, fmt, plural } from "../lib/html";
 import { pickProblems, targetLevel } from "../lib/practice";
 import { commonestMiss, solvedByRating, solvedKeys, verdictCounts } from "../lib/stats";
 import { go } from "../router";
-import { saveHandle, state, update } from "../state";
+import { readGuide, saveHandle, state, update } from "../state";
 import { ratingChart } from "./chart";
 import { countdownEl, problemRows, skeleton } from "./parts";
 
@@ -126,14 +127,20 @@ export function renderClimb(): void {
   const verdicts = verdictCounts(subs).slice(0, 5);
   const miss = commonestMiss(subs);
   const missInfo = miss ? verdictInfo(miss) : undefined;
+  const progress = { hasSolved: solved.size > 0, hasRated: history.length > 0, readGuide: readGuide() };
+  const newcomer = showFirstSteps(progress);
 
   el.innerHTML = `
     <div class="status">
       <div>
         <div class="rank-name">${band ? band.name : "Unrated"}</div>
-        <div class="rank-num">${rating ?? "–"}${
-          delta != null ? `<span class="delta ${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : "−"}${Math.abs(delta)} last round</span>` : ""
-        }</div>
+        ${
+          rating != null
+            ? `<div class="rank-num">${rating}${
+                delta != null ? `<span class="delta ${delta >= 0 ? "up" : "down"}">${delta >= 0 ? "+" : "−"}${Math.abs(delta)} last round</span>` : ""
+              }</div>`
+            : ""
+        }
       </div>
       <p class="togo">${nextStepText(rating, history.length)}</p>
       ${
@@ -146,6 +153,8 @@ export function renderClimb(): void {
       }
     </div>
 
+    ${newcomer ? checklist(firstSteps(progress), user.handle, solved.size) : ""}
+
     <div class="next-up">
       <div>
         <div class="block-head"><h3>Solve these next</h3><button type="button" class="link" data-go="practice">More problems</button></div>
@@ -157,14 +166,16 @@ export function renderClimb(): void {
       </div>
     </div>
 
-    <div class="chart-wrap">
-      <div class="block-head"><h3>Rating over time</h3><span class="sub" style="margin:0">${
-        history.length ? plural(history.length, "rated round") : "Starts after your first rated round"
-      }</span></div>
-      ${ratingChart(history)}
-    </div>
+    ${
+      history.length
+        ? `<div class="chart-wrap">
+            <div class="block-head"><h3>Rating over time</h3><span class="sub" style="margin:0">${plural(history.length, "rated round")}</span></div>
+            ${ratingChart(history)}
+          </div>`
+        : ""
+    }
 
-    <div class="stats">
+    ${subs.length ? `<div class="stats">
       <div>
         <h3>Solved by difficulty</h3>
         <p class="sub" style="margin:4px 0 14px">${plural(solved.size, "problem")} solved. Aim to fill the row just above your rating.</p>
@@ -190,7 +201,7 @@ export function renderClimb(): void {
           .join("")}
         ${missInfo ? `<p class="tip"><b>Most common miss: ${missInfo.name.toLowerCase()}.</b> ${missInfo.help}</p>` : ""}
       </div>
-    </div>`;
+    </div>` : ""}`;
 
   el.querySelectorAll<HTMLElement>("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go!)));
   fillNextUp(rating, solved);
@@ -233,4 +244,53 @@ async function fillNextUp(rating: number | null, solved: Set<string>): Promise<v
       const box = document.getElementById("nextContest");
       if (box) box.innerHTML = `<p class="error">${esc(err.message)}</p>`;
     });
+}
+
+const STEP_TEXT: Record<Step["id"], { todo: string; done: string; action?: string }> = {
+  account: { todo: "", done: "Done. Codeforces knows you as {handle}." },
+  solve: {
+    todo: "Pick one from the list below. Read the statement, try the examples on your own computer, then submit. Watermelon is most people's first.",
+    done: "Done. {solved} solved so far.",
+    action: `<a class="btn" href="https://codeforces.com/problemset/problem/4/A" target="_blank" rel="noopener">Open Watermelon</a>`,
+  },
+  guide: {
+    todo: "A few minutes on how a round goes and what the judge's verdicts mean.",
+    done: "Done. Come back to it any time from the Learn tab.",
+    action: `<button type="button" class="btn quiet" data-go="learn">Read the guide</button>`,
+  },
+  round: {
+    todo: "Register for a Div. 3 or Div. 4 round; they're written for people starting out. Solving even one problem gets you on the ladder.",
+    done: "Done. You're on the ladder.",
+    action: `<button type="button" class="btn quiet" data-go="contests">See rounds for you</button>`,
+  },
+};
+
+/** "Your first steps": shown to new accounts in place of empty charts. */
+function checklist(steps: Step[], handle: string, solved: number): string {
+  const current = nextStep(steps);
+  const done = stepsDone(steps);
+  return `<section class="first-steps" aria-labelledby="fs-title">
+    <div class="block-head">
+      <h3 id="fs-title">Your first steps</h3>
+      <span class="fs-count">${done} of ${steps.length} done</span>
+    </div>
+    <div class="progress-bar fs-bar"><div style="--p:${done / steps.length}"></div></div>
+    <ol class="checklist">${steps
+      .map((step) => {
+        const t = STEP_TEXT[step.id];
+        const isCurrent = step === current;
+        const body = step.done
+          ? t.done.replace("{handle}", `<b>${esc(handle)}</b>`).replace("{solved}", plural(solved, "problem"))
+          : t.todo;
+        return `<li class="${step.done ? "done" : isCurrent ? "current" : "todo"}">
+          <span class="tick" aria-hidden="true">${step.done ? "✓" : ""}</span>
+          <div>
+            <h4>${step.title}<span class="sr">${step.done ? " (done)" : ""}</span></h4>
+            ${isCurrent || step.done ? `<p>${body}</p>` : ""}
+            ${isCurrent && t.action ? `<div class="fs-action">${t.action}</div>` : ""}
+          </div>
+        </li>`;
+      })
+      .join("")}</ol>
+  </section>`;
 }

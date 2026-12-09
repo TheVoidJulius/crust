@@ -1,6 +1,6 @@
 import "./styles.css";
 import { current, setupRouter, whenShown } from "./router";
-import { savedHandle, state, subscribe } from "./state";
+import { markGuideRead, savedHandle, state, subscribe } from "./state";
 import { setupTheme } from "./theme";
 import { loadHandle, renderClimb, setupClimb } from "./views/climb";
 import { renderContests } from "./views/contests";
@@ -18,6 +18,11 @@ startTicker();
 
 whenShown("practice", renderPractice);
 whenShown("contests", renderContests);
+whenShown("learn", markGuideRead);
+// Re-draw the climb page on return, so steps done on other tabs are ticked off.
+whenShown("climb", () => {
+  if (state.profile) renderClimb();
+});
 
 // Re-render whatever depends on state whenever it changes.
 subscribe(() => {
