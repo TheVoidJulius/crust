@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BANDS, bandOf, colorOf, ladderPosition, nextBand, UNRATED_COLOR } from "../src/data/bands";
+import { BANDS, bandOf, colorOf, ladderPosition, nextBand, progressInBand, UNRATED_COLOR } from "../src/data/bands";
 
 describe("bandOf", () => {
   it.each([
@@ -42,5 +42,21 @@ describe("ladderPosition", () => {
   });
   it("never leaves the ladder", () => {
     expect(ladderPosition(4999)).toBeLessThanOrEqual(1);
+  });
+});
+
+describe("progressInBand", () => {
+  it("measures the way to the next rank", () => {
+    expect(progressInBand(1200)).toBe(0);
+    expect(progressInBand(1300)).toBe(0.5);
+    expect(progressInBand(600)).toBe(0.5);
+  });
+  it("is full at the top of the ladder", () => expect(progressInBand(3500)).toBe(1));
+});
+
+describe("theme colours", () => {
+  it("gives every rank its own CSS variable", () => {
+    expect(new Set(BANDS.map((b) => b.color)).size).toBe(BANDS.length);
+    for (const b of BANDS) expect(b.color).toMatch(/^var\(--r-[a-z]+\)$/);
   });
 });

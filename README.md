@@ -10,6 +10,10 @@ newcomer has:
 - **What should I solve next?** Popular problems just above your level, with each topic explained in plain words.
 - **Which contest can I join?** Upcoming rounds with countdowns in your time zone, and whether each one counts for your rating.
 
+It comes in a day and a night theme, works on phones, and is useful even before you
+enter a handle: the landing page shows the next round for newcomers and three easy
+problems to start with.
+
 A "Learn the ropes" guide covers how a contest goes, what every verdict means, and
 how rating and divisions work.
 
@@ -56,7 +60,6 @@ Pushing to `main` builds the site and publishes it to GitHub Pages
 - [ ] Streaks and a weekly goal, stored locally
 - [ ] Contest reminders as a calendar file download
 - [ ] Compare two handles
-- [ ] Dark theme
 - [ ] Translations (Hindi, Russian, Spanish, Chinese)
 - [ ] Browser extension that adds hints on top of codeforces.com
 

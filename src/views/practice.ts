@@ -1,14 +1,18 @@
-import { api, links } from "../api/codeforces";
+import { api } from "../api/codeforces";
 import { colorOf } from "../data/bands";
 import { STARTER_TAGS, TAG_HELP } from "../data/tags";
-import { $, esc, fmt } from "../lib/html";
-import { LEVELS, pickProblems, targetLevel, visibleTags } from "../lib/practice";
+import { $, esc } from "../lib/html";
+import { MAX_LEVEL, MIN_LEVEL, pickProblems, targetLevel } from "../lib/practice";
 import { myRating, state, update } from "../state";
+import { problemRows, skeleton } from "./parts";
+
+const currentLevel = () => state.practice.level ?? targetLevel(myRating());
 
 export function setupPractice(): void {
-  const lvl = $<HTMLSelectElement>("#lvl");
-  lvl.innerHTML = LEVELS.map((v) => `<option value="${v}">${v}</option>`).join("");
-  lvl.addEventListener("change", () => update((s) => (s.practice.level = Number(lvl.value))));
+  const step = (by: number) =>
+    update((s) => (s.practice.level = Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, currentLevel() + by))));
+  $("#lvlDown").addEventListener("click", () => step(-100));
+  $("#lvlUp").addEventListener("click", () => step(100));
 
   const hide = $<HTMLInputElement>("#hideSolved");
   hide.addEventListener("change", () => update((s) => (s.practice.hideSolved = hide.checked)));
@@ -28,21 +32,34 @@ let renderId = 0;
 
 export async function renderPractice(): Promise<void> {
   const { tag, hideSolved } = state.practice;
-  const level = state.practice.level ?? targetLevel(myRating());
+  const level = currentLevel();
   const profile = state.profile;
 
-  $<HTMLSelectElement>("#lvl").value = String(level);
-  $<HTMLInputElement>("#hideSolved").checked = hideSolved;
+  const out = $<HTMLOutputElement>("#lvlOut");
+  out.textContent = String(level);
+  out.style.setProperty("--lvl", colorOf(level));
+  $<HTMLButtonElement>("#lvlDown").disabled = level <= MIN_LEVEL;
+  $<HTMLButtonElement>("#lvlUp").disabled = level >= MAX_LEVEL;
+
+  const hide = $<HTMLInputElement>("#hideSolved");
+  hide.checked = hideSolved && !!profile;
+  hide.disabled = !profile;
+
   document
     .querySelectorAll<HTMLElement>("#tagFilters .chip")
     .forEach((c) => c.setAttribute("aria-pressed", String((c.dataset.tag || null) === tag)));
   $("#tagHelp").textContent = tag ? (TAG_HELP[tag] ?? "") : "Pick a topic to see what it means and practise just that.";
+
+  const target = targetLevel(myRating());
   $("#practiceSub").textContent = profile
-    ? `Rated ${level}, picked for ${profile.user.handle}. These are popular problems: many people solved them, so the statements are clear and the tests are fair.`
-    : `Problems rated ${level}. Enter your handle on the first tab and Rungs will pick a level for you and hide what you've already solved.`;
+    ? level === target
+      ? `Picked for ${profile.user.handle}: a little above your rating. Popular problems come first, since many solvers usually means a clear statement and fair tests.`
+      : `Showing ${level}. Your suggested level is ${target}.`
+    : "Popular problems at each difficulty. Enter your handle on the first tab to get a level picked for you and hide what you've solved.";
 
   const box = $("#problems");
   const id = ++renderId;
+  if (!box.querySelector(".prow")) box.innerHTML = skeleton(8);
   try {
     const { problems, problemStatistics } = await api.problemset();
     if (id !== renderId) return; // a newer render started while we waited
@@ -52,17 +69,9 @@ export async function renderPractice(): Promise<void> {
       solved: hideSolved && profile ? profile.solved : new Set(),
     });
     box.innerHTML = picked.length
-      ? picked
-          .map(
-            (p) => `<a class="prob" style="--c:${colorOf(p.rating)}" href="${links.problem(p)}" target="_blank" rel="noopener">
-              <span class="top"><span>${esc(p.key)}</span><b>${p.rating}</b></span>
-              <h3>${esc(p.name)}</h3>
-              <span class="tags">${visibleTags(p.tags).map(esc).join(", ") || "no tags"}</span>
-              <span class="solved">Solved by ${fmt(p.solvedCount)} people</span>
-            </a>`,
-          )
-          .join("")
-      : `<p class="loading">No problems left here. Try another topic or one step up in difficulty.</p>`;
+      ? problemRows(picked)
+      : `<div class="empty"><p>No unsolved problems here${tag ? ` for ${esc(tag)}` : ""}. Nice work.</p><button type="button" class="btn quiet" id="harder">Try ${level + 100}</button></div>`;
+    document.getElementById("harder")?.addEventListener("click", () => update((s) => (s.practice.level = Math.min(MAX_LEVEL, level + 100))));
   } catch (err) {
     if (id === renderId) box.innerHTML = `<p class="error">${esc(err instanceof Error ? err.message : err)}</p>`;
   }
