@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Link } from "react-router";
 import { links, type Contest } from "../api/codeforces";
 import { colorOf } from "../data/bands";
 import { useNow } from "../hooks/useNow";
@@ -31,7 +32,7 @@ export function ProblemRows({ problems, compact = false }: { problems: PickedPro
   return (
     <div className={`plist${compact ? " compact" : ""}`}>
       {problems.map((p) => (
-        <a key={p.key} className="prow" href={links.problem(p)} target="_blank" rel="noopener">
+        <Link key={p.key} className="prow" to={`/problem/${p.contestId}/${p.index}`}>
           <span className="pcode">{p.key}</span>
           <span>
             <span className="pname">{p.name}</span>
@@ -43,7 +44,7 @@ export function ProblemRows({ problems, compact = false }: { problems: PickedPro
           <span className="prate" style={cssVars({ "--c": colorOf(p.rating) })}>
             {p.rating}
           </span>
-        </a>
+        </Link>
       ))}
     </div>
   );
