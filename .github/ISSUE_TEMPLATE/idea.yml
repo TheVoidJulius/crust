@@ -1,0 +1,13 @@
+name: Idea for newcomers
+description: Suggest something that would make Codeforces easier for new people.
+labels: [idea]
+body:
+  - type: textarea
+    attributes:
+      label: What's hard today?
+      description: Describe the moment where a newcomer gets stuck or confused.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What would help?
