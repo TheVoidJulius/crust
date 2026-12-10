@@ -1,3 +1,5 @@
+<img src="icons/icon128.png" alt="" width="64" height="64">
+
 # Crust for Codeforces (browser extension)
 
 This extension lets [Crust](https://thevoidjulius.github.io/crust/) do two things it can't do on its
@@ -46,5 +48,6 @@ for a ping, one problem's statement, or one submission of at most 64 KB of code.
 | `background.js` | Fetches statements and submits code |
 | `lib/validate.js` | Checks every request before acting on it |
 | `lib/languages.js` | Picks the newest matching compiler from Codeforces' own list |
+| `icons/` | The Crust logo at 16, 32, 48 and 128 pixels |
 
 The tests for `lib/` are in [`tests/extension.test.ts`](../tests/extension.test.ts).
