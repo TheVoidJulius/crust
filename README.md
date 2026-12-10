@@ -8,7 +8,7 @@ newcomer has:
 
 - **Where am I?** Your rank on the rating ladder, how many points to the next one, and your rating graph.
 - **What should I solve next?** Popular problems just above your level, with each topic explained in plain words.
-- **How do I solve it?** Open any problem in Crust's editor: C++, Python, Java and more, with your draft saved as you type. Run it on the examples and see which pass.
+- **How do I solve it?** Open any problem in Crust's editor: C++, Python, Java and more, with your draft saved as you type. Run it on the examples and see which pass. With the [Crust extension](extension/), read the statement right there and submit in one click.
 - **Which contest can I join?** Upcoming rounds with countdowns in your time zone, and whether each one counts for your rating.
 
 It comes in a day and a night theme, works on phones, and is useful even before you
@@ -42,12 +42,14 @@ src/
   pages/              one React component per tab
   components/         the ladder, the rating chart, problem and contest rows
   editor/             the Monaco code editor, trimmed to the languages Crust supports
+  ext/                talking to the Crust browser extension
   run/                running code on examples: browser workers for Python and JavaScript, Compiler Explorer for C++
   hooks/              small React hooks (async data, a shared clock)
   api/codeforces.ts   API client: types, rate limiting, retries, caching
   data/               ranks, topic explanations, verdict explanations
   lib/                pure logic (contest fit, problem picking, stats); fully unit-tested
-tests/                Vitest tests for everything in lib/ and data/
+extension/            the Crust browser extension (plain JavaScript, no build step)
+tests/                Vitest tests for everything in lib/ and data/, and the extension's checks
 ```
 
 It's React and TypeScript, built with Vite. Logic that isn't about the screen lives in
@@ -66,9 +68,9 @@ write and run your code, and submit, all from one screen. Your account, submissi
 and verdicts stay on Codeforces.
 
 - [x] Problem workspace: a Monaco code editor beside the problem and its examples, with drafts saved per problem
-- [ ] Show the statement inside Crust (needs the browser extension)
 - [x] Run your code on the examples: Python and JavaScript in the browser, C++ through Compiler Explorer
-- [ ] Crust browser extension to submit through your own codeforces.com session, with live verdicts
+- [x] Crust browser extension: statements inside Crust, and Submit through your own Codeforces login with live verdicts
+- [ ] Publish the extension on the Chrome Web Store and Firefox Add-ons
 - [ ] Contest mode: problem list, timer and solved status in one screen
 - [ ] Problem paths: short curated sequences per topic (first ten greedy problems, and so on)
 - [ ] Streaks and a weekly goal, stored locally

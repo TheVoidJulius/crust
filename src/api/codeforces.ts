@@ -37,8 +37,15 @@ export interface ProblemStatistics {
 
 export interface Submission {
   id: number;
+  contestId?: number;
+  creationTimeSeconds?: number;
   problem: Problem;
+  /** Missing while the submission waits in the queue. */
   verdict?: string;
+  passedTestCount?: number;
+  timeConsumedMillis?: number;
+  memoryConsumedBytes?: number;
+  programmingLanguage?: string;
 }
 
 export type ContestPhase =
@@ -111,6 +118,7 @@ export const api = {
   userInfo: (handle: string) => call<User[]>("user.info", { handles: handle }).then((r) => r[0]),
   userRating: (handle: string) => call<RatingChange[]>("user.rating", { handle }),
   userStatus: (handle: string) => call<Submission[]>("user.status", { handle, from: 1, count: 5000 }),
+  recentSubmissions: (handle: string, count = 10) => call<Submission[]>("user.status", { handle, from: 1, count }),
   problemset: () =>
     cached("problemset", () =>
       call<{ problems: Problem[]; problemStatistics: ProblemStatistics[] }>("problemset.problems"),
@@ -126,4 +134,5 @@ export const links = {
   problem: (p: Problem) => `https://codeforces.com/problemset/problem/${p.contestId}/${p.index}`,
   contestRegistration: (id: number) => `https://codeforces.com/contestRegistration/${id}`,
   apiHelp: "https://codeforces.com/apiHelp",
+  submission: (contestId: number, id: number) => `https://codeforces.com/contest/${contestId}/submission/${id}`,
 };

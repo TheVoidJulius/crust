@@ -415,7 +415,7 @@ body.dragging .code-editor { pointer-events: none; }
 .ws-handle:focus-visible { outline: none; }
 
 .ws-code {
-  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-columns: minmax(0, 1fr); min-width: 0;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; grid-template-columns: minmax(0, 1fr); min-width: 0;
   margin: 12px 12px 12px 0; border-radius: 16px; overflow: hidden;
   background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--rule);
 }
@@ -483,6 +483,43 @@ kbd { font: 600 11px var(--mono); padding: 1px 5px; border-radius: 4px; backgrou
 
 .toast a { color: inherit; text-decoration: underline; }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+
+/* ============ Statement (through the extension) ============ */
+.ws-statement.loading { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+.statement { margin: 18px 0 30px; font-size: 15.5px; line-height: 1.65; }
+.statement h3 { font: 700 17px var(--display); margin: 22px 0 6px; }
+.st-limits { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font: 500 13px var(--mono); color: var(--muted); margin-bottom: 10px; }
+.st-limits a { margin-left: auto; font-family: var(--body); color: var(--muted); }
+.st-body p { margin: 0 0 10px; }
+.st-body ul, .st-body ol { padding-left: 22px; margin: 0 0 10px; }
+.st-body img { max-width: 100%; height: auto; }
+.st-body pre { font: 13px/1.5 var(--mono); background: var(--soft); padding: 8px 10px; border-radius: 8px; overflow-x: auto; }
+.st-body table { border-collapse: collapse; margin: 8px 0; }
+.st-body td, .st-body th { border: 1px solid var(--rule); padding: 4px 8px; }
+.st-body .tex-font-style-tt { font-family: var(--mono); font-size: .92em; }
+.st-body .tex-font-style-bf { font-weight: 700; }
+.st-body .tex-font-style-it, .st-body .tex-span i { font-style: italic; }
+.st-body .tex-font-style-underline { text-decoration: underline; }
+.st-body .katex { font-size: 1.05em; }
+.st-body .katex-display { margin: 8px 0; overflow-x: auto; overflow-y: hidden; }
+
+.ext-setup { margin-top: 14px; font-size: 14px; }
+.ext-setup summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.ext-setup p, .ext-setup ol { margin: 10px 0 0; color: var(--muted); }
+.ext-setup ol { padding-left: 20px; display: grid; gap: 4px; }
+.ext-setup code { font: 500 12.5px var(--mono); background: var(--soft); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+.ext-fine { font-size: 13px; }
+
+/* ============ Submission status ============ */
+.submit-status { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--rule); font-size: 14px; }
+.submit-status.good { background: color-mix(in srgb, var(--ok) 10%, var(--surface)); }
+.submit-status.bad { background: color-mix(in srgb, var(--bad) 8%, var(--surface)); }
+.submit-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; flex: 1; min-width: 0; }
+.submit-status.good strong { color: var(--ok); }
+.submit-status.bad strong, .submit-status.bad .submit-text { color: var(--bad); }
+.sub-facts, .sub-who { font: 500 12.5px var(--mono); color: var(--muted); }
+.submit-status a { font-weight: 600; }
+.ws-submit:disabled { opacity: .6; cursor: progress; }
 
 /* ============ Smaller screens ============ */
 @media (max-width: 1000px) {

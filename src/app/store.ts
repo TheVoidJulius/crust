@@ -115,3 +115,10 @@ export function markGuideRead(): void {
 }
 
 export const savedHandle = () => read("handle");
+
+/** Records an Accepted from Crust's own submit, if it was the signed-in account. */
+export function markSolved(handle: string, key: string): void {
+  const p = state.profile;
+  if (!p || p.user.handle.toLowerCase() !== handle.toLowerCase() || p.solved.has(key)) return;
+  set({ profile: { ...p, solved: new Set([...p.solved, key]) } });
+}

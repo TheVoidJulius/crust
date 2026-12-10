@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Crust for Codeforces",
+  "version": "0.1.0",
+  "description": "Shows Codeforces problem statements inside Crust and submits your code through your own Codeforces login.",
+  "minimum_chrome_version": "116",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["scripting"],
+  "host_permissions": ["https://codeforces.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://thevoidjulius.github.io/crust/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
