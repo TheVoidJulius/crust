@@ -55,7 +55,7 @@ export function useSubmission(contestId: number, index: string) {
         if (sub) {
           setState((s) => (s?.phase === "judging" ? { ...s, sub } : s));
           if (describeVerdict(sub).final) {
-            if (sub.verdict === "OK") markSolved(judging.handle, `${contestId}${index}`);
+            if (sub.verdict === "OK") markSolved(judging.handle, sub);
             return;
           }
         }

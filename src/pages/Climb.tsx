@@ -1,3 +1,4 @@
+import { Habits } from "../components/Habits";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { api, links } from "../api/codeforces";
@@ -199,6 +200,8 @@ function ProfileView({ profile }: { profile: Profile }) {
       </div>
 
       {showFirstSteps(progress) && <Checklist steps={firstSteps(progress)} handle={user.handle} solved={solved.size} />}
+
+      <Habits subs={subs} />
 
       <NextUp rating={rating} solved={solved} />
 
