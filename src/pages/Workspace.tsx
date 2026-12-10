@@ -9,7 +9,9 @@ import { StatementView } from "../components/StatementView";
 import { SubmitStatus } from "../components/SubmitStatus";
 import { colorOf } from "../data/bands";
 import { LANGUAGES, languageById } from "../data/languages";
-import { TAG_HELP } from "../data/tags";
+import { tagHelp } from "../data/tags";
+import { pathTitle } from "../data/paths";
+import { dateFmt, t, tn } from "../i18n";
 import { CodeEditor, monaco, type Shortcut } from "../editor/CodeEditor";
 import { useExtension } from "../ext/extension";
 import { useAsync } from "../hooks/useAsync";
@@ -38,10 +40,10 @@ export function Workspace() {
 function NotAProblem() {
   return (
     <div className="ws-missing">
-      <h2>That isn't a problem address</h2>
-      <p className="sub">Problem pages look like /problem/4/A: the contest number, then the letter.</p>
+      <h2>{t("ws.notProblem")}</h2>
+      <p className="sub">{t("ws.notProblemSub")}</p>
       <Link className="btn" to="/practice">
-        Find a problem
+        {t("ws.find")}
       </Link>
     </div>
   );
@@ -149,7 +151,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
     const d = draftRef.current;
     const lang = languageById(d.language);
     if (isEmptyDraft({ ...d, tests: [] })) {
-      setToast({ text: `That's still the ${lang.name} starter code. Write your solution first.` });
+      setToast({ text: t("ws.stillStarter", { lang: lang.name }) });
       return;
     }
     void submission.submit(lang.id, codeFor(d));
@@ -172,11 +174,11 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
         ed.focus();
         ed.setSelection(model.getFullModelRange());
       }
-      setToast({ text: `Your browser blocked copying, so your code is selected. Press ${MOD}+C, then paste it on Codeforces.`, link: true });
+      setToast({ text: t("ws.copyBlocked", { mod: MOD }), link: true });
       return;
     }
     window.open(links.problem({ contestId, index, name: "", tags: [] }), "_blank", "noopener");
-    setToast({ text: "Code copied. Paste it into the Submit box on the Codeforces problem page." });
+    setToast({ text: t("ws.copied") });
   }, [flush, contestId, index]);
 
   // Running the examples. Starting a new run stops the one before it.
@@ -190,7 +192,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
     const d = draftRef.current;
     const lang = languageById(d.language);
     if (!canRun(lang.id)) {
-      setToast({ text: `Crust can't run ${lang.name} yet. Switch to C++, Python or JavaScript to run the examples here.` });
+      setToast({ text: t("ws.cantRun", { lang: lang.name }) });
       return;
     }
     // With no examples, run once on empty input so you still see what the program prints.
@@ -229,7 +231,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
       keys: monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS,
       run: () => {
         flush();
-        setToast({ text: "Saved in this browser." });
+        setToast({ text: t("ws.saved") });
       },
     },
     {
@@ -243,22 +245,22 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
 
   return (
     <div className="ws" style={cssVars({ "--split": split.ratio })} ref={split.container}>
-      <aside className="ws-brief" aria-label="Problem">
+      <aside className="ws-brief" aria-label={t("ws.problem")}>
         <div className="ws-crumbs">
           {fromContest ? (
             <>
-              <Link to="/contests">Contests</Link>
+              <Link to="/contests">{t("nav.contests")}</Link>
               <span aria-hidden="true">/</span>
               <Link to={`/contest/${fromContest.id}`}>{fromContest.name}</Link>
             </>
           ) : fromPath ? (
             <>
-              <Link to="/paths">Paths</Link>
+              <Link to="/paths">{t("paths.paths")}</Link>
               <span aria-hidden="true">/</span>
-              <Link to={`/paths/${fromPath.id}`}>{fromPath.title}</Link>
+              <Link to={`/paths/${fromPath.id}`}>{pathTitle(fromPath)}</Link>
             </>
           ) : (
-            <Link to="/practice">Practice</Link>
+            <Link to="/practice">{t("nav.practice")}</Link>
           )}
           <span aria-hidden="true">/</span>
           <span>{key}</span>
@@ -272,14 +274,14 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
                 {problem.rating}
               </span>
             )}
-            {solvedCount != null && <span>{fmt(solvedCount)} solved</span>}
-            {solvedByYou && <span className="ws-mine">✓ You solved this</span>}
+            {solvedCount != null && <span>{t("common.nSolved", { n: fmt(solvedCount) })}</span>}
+            {solvedByYou && <span className="ws-mine">✓ {t("ws.youSolved")}</span>}
           </div>
           {problem.tags.length > 0 && (
-            <ul className="ws-tags" aria-label="Topics">
-              {problem.tags.map((t) => (
-                <li key={t} title={TAG_HELP[t]}>
-                  {t}
+            <ul className="ws-tags" aria-label={t("ws.topics")}>
+              {problem.tags.map((tag) => (
+                <li key={tag} title={tagHelp(tag)}>
+                  {tag}
                 </li>
               ))}
             </ul>
@@ -290,26 +292,26 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
           <StatementView statement={statement.statement} url={statement.url} />
         ) : statement.status === "loading" ? (
           <div className="ws-statement loading" role="status">
-            <span className="spinner" aria-hidden="true" /> Loading the statement from Codeforces…
+            <span className="spinner" aria-hidden="true" /> {t("ws.loadingStatement")}
           </div>
         ) : (
           <div className="ws-statement">
             <a className="btn" href={links.problem(problem)} target="_blank" rel="noopener">
-              Read the statement
+              {t("ws.readStatement")}
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
               </svg>
             </a>
             {statement.status === "error" ? (
               <p>
-                Couldn't load the statement here: {statement.error}{" "}
+                {t("ws.statementError", { error: statement.error })}{" "}
                 <button type="button" className="link" onClick={retryStatement}>
-                  Try again
+                  {t("ws.tryAgain")}
                 </button>
               </p>
             ) : ext.status === "missing" ? (
               <>
-                <p>The statement opens on Codeforces. The Crust extension shows it right here instead.</p>
+                <p>{t("ws.opensOnCf")}</p>
                 <ExtensionSetup />
               </>
             ) : null}
@@ -327,7 +329,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
         className="ws-handle"
         role="separator"
         aria-orientation="vertical"
-        aria-label="Resize panels"
+        aria-label={t("ws.resize")}
         aria-valuenow={Math.round(split.ratio * 100)}
         aria-valuemin={25}
         aria-valuemax={65}
@@ -336,10 +338,10 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
         onKeyDown={split.key}
       />
 
-      <section className="ws-code" aria-label="Your solution">
+      <section className="ws-code" aria-label={t("ws.solution")}>
         <div className="ws-bar">
           <label className="ws-lang">
-            <span className="sr">Language</span>
+            <span className="sr">{t("ws.language")}</span>
             <select value={draft.language} onChange={(e) => update((d) => ({ ...d, language: e.target.value }))}>
               {LANGUAGES.map((l) => (
                 <option key={l.id} value={l.id}>
@@ -353,19 +355,19 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             className="ws-ghost"
             onClick={() => {
               update((d) => ({ ...d, code: { ...d.code, [d.language]: language.template } }));
-              setToast({ text: `Back to the starter code. ${MOD}+Z in the editor brings yours back.` });
+              setToast({ text: t("ws.backToStarter", { mod: MOD }) });
             }}
           >
-            Reset to starter code
+            {t("ws.reset")}
           </button>
           <SavedLabel at={savedAt} />
           {ext.status === "ready" ? (
             <button type="button" className="btn quiet ws-submit" onClick={submitHere} disabled={submission.busy}>
-              {submission.busy ? "Submitting…" : "Submit"}
+              {submission.busy ? t("ws.submitting") : t("ws.submit")}
             </button>
           ) : (
             <button type="button" className="btn quiet ws-submit" onClick={copyAndOpen}>
-              Copy and submit
+              {t("ws.copySubmit")}
             </button>
           )}
           {running ? (
@@ -373,14 +375,14 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="6" y="6" width="12" height="12" rx="2" />
               </svg>
-              Stop
+              {t("ws.stop")}
             </button>
           ) : (
             <button type="button" className="btn ws-run" onClick={() => void runExamples()}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" />
               </svg>
-              Run examples
+              {t("ws.runExamples")}
             </button>
           )}
         </div>
@@ -398,15 +400,15 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
         {run && <RunPanel run={run} onClose={() => (stopRun(), setRun(null))} />}
         <div className="ws-foot">
           <span>
-            <kbd>{MOD}</kbd>+<kbd>Enter</kbd> run
+            <kbd>{MOD}</kbd>+<kbd>Enter</kbd> {t("ws.kRun")}
           </span>
           <span>
-            <kbd>{MOD}</kbd>+<kbd>S</kbd> save
+            <kbd>{MOD}</kbd>+<kbd>S</kbd> {t("ws.kSave")}
           </span>
           <span>
-            <kbd>{MOD}</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> {ext.status === "ready" ? "submit" : "copy and submit"}
+            <kbd>{MOD}</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> {ext.status === "ready" ? t("ws.kSubmit") : t("ws.kCopySubmit")}
           </span>
-          <span className="ws-foot-note">Drafts stay in this browser.</span>
+          <span className="ws-foot-note">{t("ws.drafts")}</span>
         </div>
       </section>
 
@@ -417,7 +419,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             <>
               {" "}
               <a href={links.problem(problem)} target="_blank" rel="noopener">
-                Open the problem on Codeforces
+                {t("ws.openOnCf")}
               </a>
             </>
           )}
@@ -430,15 +432,15 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
 /** "Saved 2 min ago", kept current by the shared clock. */
 function SavedLabel({ at }: { at: number | null }) {
   const now = useNow();
-  return <span className="ws-saved">{at ? `Saved ${timeAgo(at, now)}` : "Not saved yet"}</span>;
+  return <span className="ws-saved">{at ? t("ws.savedAgo", { when: timeAgo(at, now) }) : t("ws.notSaved")}</span>;
 }
 
 function timeAgo(at: number, now: number): string {
   const s = Math.round((now - at) / 1000);
-  if (s < 10) return "just now";
-  if (s < 60) return `${s}s ago`;
-  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  return new Date(at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  if (s < 10) return t("ws.justNow");
+  if (s < 60) return t("ws.secAgo", { s: String(s) });
+  if (s < 3600) return t("ws.minAgo", { m: String(Math.floor(s / 60)) });
+  return dateFmt({ day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date(at));
 }
 
 function Examples({
@@ -457,51 +459,51 @@ function Examples({
   return (
     <section className="ws-examples" aria-labelledby="ex-title">
       <div className="block-head">
-        <h2 id="ex-title">Examples</h2>
+        <h2 id="ex-title">{t("ws.examples")}</h2>
         <button type="button" className="link" onClick={() => onChange([...tests, { input: "", expected: "" }])}>
-          Add example
+          {t("ws.addExample")}
         </button>
       </div>
       {fromStatement ? (
         <p className="sub">
-          These differ from the statement's examples.{" "}
-          <button type="button" className="link" onClick={() => onChange(fromStatement.map((t) => ({ ...t })))}>
-            Use the statement's {fromStatement.length === 1 ? "example" : `${fromStatement.length} examples`}
+          {t("ws.differ")}{" "}
+          <button type="button" className="link" onClick={() => onChange(fromStatement.map((x) => ({ ...x })))}>
+            {tn("ws.useStatement", fromStatement.length)}
           </button>
         </p>
       ) : (
-        <p className="sub">Your code runs on these. Add your own to check tricky cases.</p>
+        <p className="sub">{t("ws.examplesSub")}</p>
       )}
-      {tests.length === 0 && <p className="empty">No examples yet.</p>}
-      {tests.map((t, i) => (
+      {tests.length === 0 && <p className="empty">{t("ws.noExamples")}</p>}
+      {tests.map((test, i) => (
         <div key={i} className="ex">
           <div className="ex-head">
-            <span>Example {i + 1}</span>
+            <span>{t("ws.example", { n: i + 1 })}</span>
             <button
               type="button"
               className="ws-ghost"
-              aria-label={`Remove example ${i + 1}`}
+              aria-label={t("ws.removeExample", { n: i + 1 })}
               onClick={() => onChange(tests.filter((_, j) => j !== i))}
             >
-              Remove
+              {t("ws.remove")}
             </button>
           </div>
           <div className="ex-io">
             <label>
-              <span>Input</span>
+              <span>{t("ws.input")}</span>
               <textarea
-                value={t.input}
-                aria-label={`Example ${i + 1} input`}
+                value={test.input}
+                aria-label={`${t("ws.example", { n: i + 1 })}: ${t("ws.input")}`}
                 spellCheck={false}
                 rows={3}
                 onChange={(e) => edit(i, "input", e.target.value)}
               />
             </label>
             <label>
-              <span>Expected output</span>
+              <span>{t("ws.expected")}</span>
               <textarea
-                value={t.expected}
-                aria-label={`Example ${i + 1} expected output`}
+                value={test.expected}
+                aria-label={`${t("ws.example", { n: i + 1 })}: ${t("ws.expected")}`}
                 spellCheck={false}
                 rows={3}
                 onChange={(e) => edit(i, "expected", e.target.value)}

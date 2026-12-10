@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import type { RatingChange } from "../api/codeforces";
 import { BANDS, colorOf } from "../data/bands";
 
@@ -35,8 +36,8 @@ export function RatingChart({ history, compare = [] }: { history: RatingChange[]
       role="img"
       aria-label={
         compare.length
-          ? "Both accounts' ratings over time"
-          : `Rating went from ${history[0].newRating} to ${last.newRating} over ${history.length} contests`
+          ? t("chart.both")
+          : t("chart.label", { from: String(history[0].newRating), to: String(last.newRating), n: history.length })
       }
     >
       {BANDS.filter((b) => b.max >= lo && b.min <= hi).map((b) => {

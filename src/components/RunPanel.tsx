@@ -2,6 +2,7 @@ import { sameIgnoringCase, tokens, verdictFor } from "../run/compare";
 import { CPP_SERVICE } from "../run/cpp";
 import type { Phase } from "../run/runner";
 import type { RunResult, Verdict } from "../run/types";
+import { t, tn, tx } from "../i18n";
 import type { TestCase } from "../lib/drafts";
 
 export interface RunState {
@@ -14,23 +15,25 @@ export interface RunState {
   stopped?: boolean;
 }
 
-const LABEL: Record<Verdict, string> = {
-  passed: "Passed",
-  wrong: "Wrong answer",
-  "no-expected": "Ran",
-  ok: "Ran",
-  "compile-error": "Doesn't compile",
-  "runtime-error": "Crashed",
-  timeout: "Too slow",
-  failed: "Couldn't run",
-};
+const label = (v: Verdict): string =>
+  ({
+    passed: t("runp.passed"),
+    wrong: tx("verdict.WRONG_ANSWER", "Wrong answer"),
+    "no-expected": t("runp.ran"),
+    ok: t("runp.ran"),
+    "compile-error": t("runp.noCompile"),
+    "runtime-error": t("runp.crashed"),
+    timeout: t("runp.tooSlow"),
+    failed: t("runp.couldntRun"),
+  })[v];
 
-const EXPLAIN: Partial<Record<Verdict, string>> = {
-  "compile-error": "The compiler found a mistake before running anything. The first error is usually the one to fix.",
-  "runtime-error": "The program stopped with an error partway through.",
-  timeout: "It didn't finish in time. Look for a loop that never ends, or one doing far too much work.",
-  "no-expected": "There's no expected output for this example, so there's nothing to compare against.",
-};
+const explainFor = (v: Verdict): string | undefined =>
+  ({
+    "compile-error": t("runp.explainCompile"),
+    "runtime-error": t("runp.explainRuntime"),
+    timeout: t("runp.explainTimeout"),
+    "no-expected": t("runp.explainNoExpected"),
+  })[v as string];
 
 const verdictClass = (v: Verdict) =>
   v === "passed" ? "good" : v === "no-expected" || v === "ok" ? "plain" : "bad";
@@ -46,31 +49,31 @@ export function RunPanel({ run, onClose }: { run: RunState; onClose: () => void 
   if (!run.done) {
     summary =
       run.phase === "loading-python"
-        ? "Loading Python. The first run takes a few seconds…"
+        ? t("runp.loadingPython")
         : total > 1
-          ? `Running example ${Math.min(finished + 1, total)} of ${total}…`
-          : "Running…";
-  } else if (run.stopped) summary = "Stopped.";
-  else if (verdicts[0] === "compile-error") summary = "Your code doesn't compile yet.";
-  else if (compared === 0) summary = total > 1 ? `Ran ${total} examples.` : "Ran your code.";
-  else if (passed === compared) summary = compared === 1 ? "Passed the example." : `Passed all ${compared} examples.`;
-  else summary = `Passed ${passed} of ${compared} examples.`;
+          ? t("runp.runningN", { i: Math.min(finished + 1, total), n: total })
+          : t("run.running");
+  } else if (run.stopped) summary = t("runp.stopped");
+  else if (verdicts[0] === "compile-error") summary = t("runp.doesntCompile");
+  else if (compared === 0) summary = total > 1 ? t("runp.ranN", { n: total }) : t("runp.ranCode");
+  else if (passed === compared) summary = tn("runp.passedAll", compared);
+  else summary = t("runp.passedSome", { passed, n: compared });
 
   const allGood = run.done && !run.stopped && compared > 0 && passed === compared;
 
   return (
-    <section className="run-panel" aria-label="Results">
+    <section className="run-panel" aria-label={t("runp.results")}>
       <header className="run-head">
         <span className={`run-summary ${allGood ? "good" : ""}`} role="status">
           {!run.done && <span className="spinner" aria-hidden="true" />}
           {summary}
         </span>
-        <button type="button" className="ws-ghost" onClick={onClose} aria-label="Close results">
+        <button type="button" className="ws-ghost" onClick={onClose} aria-label={t("runp.close")}>
           ✕
         </button>
       </header>
 
-      {run.tests.map((t, i) => {
+      {run.tests.map((test, i) => {
         const r = run.results[i];
         const v = verdicts[i];
         // After a compile error, the other examples would show the same thing.
@@ -78,26 +81,26 @@ export function RunPanel({ run, onClose }: { run: RunState; onClose: () => void 
         return (
           <details key={i} className="run-case" open={v != null && v !== "passed"}>
             <summary>
-              <span>{run.tests.length > 1 ? `Example ${i + 1}` : "Example"}</span>
+              <span>{run.tests.length > 1 ? t("ws.example", { n: i + 1 }) : t("runp.example")}</span>
               {v ? (
-                <span className={`verdict ${verdictClass(v)}`}>{LABEL[v]}</span>
+                <span className={`verdict ${verdictClass(v)}`}>{label(v)}</span>
               ) : (
-                <span className="verdict plain">{run.done ? "Not run" : "Waiting"}</span>
+                <span className="verdict plain">{run.done ? t("runp.notRun") : t("runp.waiting")}</span>
               )}
               {r?.timeMs != null && r.status !== "timeout" && <span className="run-time">{r.timeMs} ms</span>}
             </summary>
-            {r && v && <CaseDetail result={r} test={t} verdict={v} />}
+            {r && v && <CaseDetail result={r} test={test} verdict={v} />}
           </details>
         );
       })}
 
       {run.language === "cpp" && (
         <p className="run-note">
-          C++ is compiled and run by{" "}
+          {t("runp.cpp1")}{" "}
           <a href={CPP_SERVICE.url} target="_blank" rel="noopener">
             {CPP_SERVICE.name}
           </a>
-          , a free public service, so your code is sent there. Python and JavaScript run inside your browser.
+          {t("runp.cpp2")}
         </p>
       )}
     </section>
@@ -105,12 +108,12 @@ export function RunPanel({ run, onClose }: { run: RunState; onClose: () => void 
 }
 
 function CaseDetail({ result, test, verdict }: { result: RunResult; test: TestCase; verdict: Verdict }) {
-  const explain = EXPLAIN[verdict];
+  const explain = explainFor(verdict);
   if (verdict === "compile-error" || verdict === "failed") {
     return (
       <div className="run-body">
         {explain && <p className="run-explain">{explain}</p>}
-        <pre className="run-err">{result.stderr || "No details were given."}</pre>
+        <pre className="run-err">{result.stderr || t("runp.noDetails")}</pre>
       </div>
     );
   }
@@ -120,21 +123,21 @@ function CaseDetail({ result, test, verdict }: { result: RunResult; test: TestCa
       {explain && <p className="run-explain">{explain}</p>}
       {caseOnly && (
         <p className="run-explain">
-          Only upper and lower case differ. Many problems accept any case (YES, yes, Yes), so check the statement.
+          {t("runp.caseOnly")}
         </p>
       )}
       <div className={test.expected.trim() ? "run-io" : "run-io single"}>
-        <Output title="Your output" text={result.stdout} against={verdict === "wrong" ? test.expected : undefined} />
-        {test.expected.trim() && <Output title="Expected" text={test.expected} />}
+        <Output title={t("runp.yourOutput")} text={result.stdout} against={verdict === "wrong" ? test.expected : undefined} />
+        {test.expected.trim() && <Output title={t("runp.expected")} text={test.expected} />}
       </div>
       {result.stderr && (
         <>
-          <h4 className="run-label">{result.status === "ok" ? "Debug output (stderr)" : "Error"}</h4>
+          <h4 className="run-label">{result.status === "ok" ? t("runp.debug") : t("runp.error")}</h4>
           <pre className="run-err">{result.stderr}</pre>
         </>
       )}
       {result.status === "runtime-error" && result.exitCode != null && result.exitCode !== 1 && (
-        <p className="run-explain">Exit code {result.exitCode}.</p>
+        <p className="run-explain">{t("runp.exit", { code: String(result.exitCode) })}</p>
       )}
     </div>
   );

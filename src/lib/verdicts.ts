@@ -1,4 +1,5 @@
 import type { Submission } from "../api/codeforces";
+import { t, tx } from "../i18n";
 
 /** How a Codeforces verdict reads in Crust, and whether it's still changing. */
 export interface VerdictView {
@@ -28,18 +29,18 @@ export function describeVerdict(sub: Submission): VerdictView {
   const test = (sub.passedTestCount ?? 0) + 1;
   switch (sub.verdict) {
     case undefined:
-      return { text: "In queue…", tone: "plain", final: false };
+      return { text: t("run.queue"), tone: "plain", final: false };
     case "TESTING":
-      return { text: sub.passedTestCount ? `Running on test ${test}…` : "Running…", tone: "plain", final: false };
+      return { text: sub.passedTestCount ? t("run.onTest", { test }) : t("run.running"), tone: "plain", final: false };
     case "OK":
-      return { text: "Accepted", tone: "good", final: true };
+      return { text: tx("verdict.OK", "Accepted"), tone: "good", final: true };
     case "COMPILATION_ERROR":
-      return { text: "Compilation error", tone: "bad", final: true };
+      return { text: tx("verdict.COMPILATION_ERROR", "Compilation error"), tone: "bad", final: true };
     default: {
-      const name = NAMES[sub.verdict] ?? sub.verdict.replaceAll("_", " ").toLowerCase();
+      const name = tx(`verdict.${sub.verdict}`, NAMES[sub.verdict] ?? sub.verdict.replaceAll("_", " ").toLowerCase());
       // These verdicts happen on one particular test, which is worth knowing.
       const onTest = /^(WRONG_ANSWER|TIME_LIMIT|MEMORY_LIMIT|RUNTIME_ERROR|IDLENESS|PRESENTATION)/.test(sub.verdict);
-      return { text: onTest ? `${name} on test ${test}` : name, tone: "bad", final: true };
+      return { text: onTest ? t("verdict.onTest", { name, test }) : name, tone: "bad", final: true };
     }
   }
 }

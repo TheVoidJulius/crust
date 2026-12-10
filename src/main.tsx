@@ -5,6 +5,7 @@ import { App } from "./app/App";
 import { migrateStorage } from "./app/storage";
 import { loadHandle, savedHandle } from "./app/store";
 import { setupTheme } from "./app/theme";
+import { setupLang, useLang } from "./i18n";
 import { Climb } from "./pages/Climb";
 import { Compare } from "./pages/Compare";
 import { ContestMode } from "./pages/ContestMode";
@@ -48,8 +49,16 @@ const router = createHashRouter([
 const handle = savedHandle();
 if (handle) loadHandle(handle);
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
+/** Changing language redraws the whole app, so no text is left in the old language. */
+function Root() {
+  const lang = useLang();
+  return <RouterProvider key={lang} router={router} />;
+}
+
+void setupLang().finally(() =>
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <Root />
+    </StrictMode>,
+  ),
 );

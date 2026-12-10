@@ -1,36 +1,36 @@
 const REPO = "https://github.com/TheVoidJulius/crust";
+import { t } from "../i18n";
 
 /** How to install the Crust extension, for Chrome, Edge, Brave and other Chromium browsers. */
 export function ExtensionSetup() {
   return (
     <details className="ext-setup">
-      <summary>Get the Crust extension</summary>
+      <summary>{t("ext.get")}</summary>
       <p>
-        With it, statements show right here and <b>Submit</b> sends your code through your own Codeforces login. It
-        works in Chrome, Edge, Brave and other Chromium browsers.
+        {t("ext.what1")} <b>{t("ws.submit")}</b> {t("ext.what2")}
       </p>
       <ol>
         <li>
-          Download Crust from{" "}
+          {t("ext.s1a")}{" "}
           <a href={`${REPO}/archive/refs/heads/main.zip`} rel="noopener">
-            GitHub as a ZIP
+            {t("ext.s1link")}
           </a>{" "}
-          and unzip it.
+          {t("ext.s1b")}
         </li>
         <li>
-          Open <code>chrome://extensions</code> (or <code>edge://extensions</code>) and turn on <b>Developer mode</b>.
+          {t("ext.s2a")} <code>chrome://extensions</code> ({t("ext.or")} <code>edge://extensions</code>) {t("ext.s2b")} <b>{t("ext.devMode")}</b>.
         </li>
         <li>
-          Choose <b>Load unpacked</b> and pick the <code>extension</code> folder inside the unzipped files.
+          {t("ext.s3a")} <b>{t("ext.loadUnpacked")}</b> {t("ext.s3b")} <code>extension</code> {t("ext.s3c")}
         </li>
-        <li>Reload this page, and make sure you're logged in on codeforces.com.</li>
+        <li>{t("ext.s4")}</li>
       </ol>
       <p className="ext-fine">
-        The extension only talks to codeforces.com and to Crust's own pages. It never sees your password.{" "}
+        {t("ext.fine")}{" "}
         <a href={`${REPO}/tree/main/extension`} target="_blank" rel="noopener">
-          Read its code
+          {t("ext.readCode")}
         </a>
-        .
+        {t("welcome.end")}
       </p>
     </details>
   );

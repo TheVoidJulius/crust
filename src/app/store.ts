@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { t } from "../i18n";
 import { api, CodeforcesError, problemKey, type RatingChange, type Submission, type User } from "../api/codeforces";
 import { clampGoal, DEFAULT_GOAL } from "../lib/habits";
 import { solvedKeys } from "../lib/stats";
@@ -77,7 +78,7 @@ export async function loadHandle(handle: string): Promise<void> {
     set({
       lookingUp: null,
       error: /not found/i.test(message)
-        ? `There's no Codeforces account called “${handle}”. Check the spelling; handles aren't case-sensitive.`
+        ? t("err.noAccount", { handle })
         : message,
     });
   }
@@ -91,9 +92,9 @@ export async function loadSampleHandle(): Promise<string | null> {
     const div3 = contests
       .filter((c) => c.phase === "FINISHED" && /div\. 3/i.test(c.name))
       .sort((a, b) => (b.startTimeSeconds ?? 0) - (a.startTimeSeconds ?? 0))[0];
-    if (!div3) throw new CodeforcesError("Couldn't find a recent Div. 3 round to pick a sample from.");
+    if (!div3) throw new CodeforcesError(t("err.noDiv3"));
     const pool = (await api.ratingChanges(div3.id)).filter((c) => c.newRating >= 1150 && c.newRating < 1400);
-    if (!pool.length) throw new CodeforcesError("Couldn't find a sample handle right now. Try typing one instead.");
+    if (!pool.length) throw new CodeforcesError(t("err.noSample"));
     const pick = pool[Math.floor(Math.random() * pool.length)].handle;
     await loadHandle(pick);
     return pick;

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 /**
  * A small client for the public Codeforces API (https://codeforces.com/apiHelp).
  * Calls are spaced out and retried, because the API allows only a few calls per second.
@@ -87,7 +88,7 @@ export async function call<T>(method: string, params: Record<string, string | nu
       data = await (await fetch(url)).json();
     } catch {
       throw new CodeforcesError(
-        "Couldn't reach Codeforces. Check your connection, or try again in a minute if Codeforces is down.",
+        t("err.offline"),
       );
     }
     if (data.status === "OK") return data.result as T;
@@ -95,9 +96,9 @@ export async function call<T>(method: string, params: Record<string, string | nu
       await sleep(RETRY_MS);
       continue;
     }
-    throw new CodeforcesError(data.comment ?? "Codeforces returned an error.");
+    throw new CodeforcesError(data.comment ?? t("err.cf"));
   }
-  throw new CodeforcesError("Codeforces is busy right now. Try again in a few seconds.");
+  throw new CodeforcesError(t("err.busy"));
 }
 
 /** Caches a promise by key; a failed call is forgotten so it can be retried. */

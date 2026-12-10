@@ -1,5 +1,6 @@
 import { links } from "../api/codeforces";
 import type { SubmitState } from "../hooks/useSubmission";
+import { t } from "../i18n";
 import { describeVerdict } from "../lib/verdicts";
 
 /** The strip under the editor that follows a submission from sending to its verdict. */
@@ -20,20 +21,17 @@ export function SubmitStatus({
     busy = true;
     body = state.waitingForYou ? (
       <>
-        <strong>Over to you in the Codeforces tab.</strong>
-        <span>
-          Codeforces wants to check you're a person. Your code is already filled in there: finish the check and press
-          Submit. Crust will pick up the verdict.
-        </span>
+        <strong>{t("sub.overToYou")}</strong>
+        <span>{t("sub.check")}</span>
       </>
     ) : (
-      "Submitting to Codeforces…"
+      t("sub.submitting")
     );
   } else if (state.phase === "error") {
     tone = "bad";
-    body = <>Not submitted. {state.error}</>;
+    body = <>{t("sub.notSubmitted")} {state.error}</>;
   } else {
-    const view = state.sub ? describeVerdict(state.sub) : { text: "Waiting for Codeforces…", tone: "plain", final: false };
+    const view = state.sub ? describeVerdict(state.sub) : { text: t("sub.waiting"), tone: "plain", final: false };
     tone = view.tone;
     busy = !view.final && !state.slow;
     const sub = state.sub;
@@ -48,19 +46,19 @@ export function SubmitStatus({
       <>
         <strong>{view.text}</strong>
         {facts.length > 0 && <span className="sub-facts">{facts.join(" · ")}</span>}
-        {state.slow && <span>Codeforces is taking a while.</span>}
+        {state.slow && <span>{t("sub.slow")}</span>}
         <span className="sub-who">
-          as {state.handle}
+          {t("sub.as", { handle: state.handle })}
           {state.compiler && ` · ${state.compiler}`}
         </span>
         {sub ? (
           <a href={links.submission(contestId, sub.id)} target="_blank" rel="noopener">
-            View on Codeforces
+            {t("sub.view")}
           </a>
         ) : (
           state.slow && (
             <a href={`https://codeforces.com/submissions/${encodeURIComponent(state.handle)}`} target="_blank" rel="noopener">
-              Your submissions
+              {t("sub.yours")}
             </a>
           )
         )}
@@ -73,7 +71,7 @@ export function SubmitStatus({
       {busy && <span className="spinner" aria-hidden="true" />}
       <span className="submit-text">{body}</span>
       {!busy && (
-        <button type="button" className="ws-ghost" onClick={onClose} aria-label="Close submission status">
+        <button type="button" className="ws-ghost" onClick={onClose} aria-label={t("sub.close")}>
           ✕
         </button>
       )}

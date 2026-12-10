@@ -3,14 +3,15 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 import { api, links } from "../api/codeforces";
 import { loadHandle, loadSampleHandle, savedHandle, useStore, type Profile } from "../app/store";
-import { ContestRow, Countdown, cssVars, ErrorNote, longDateFmt, ProblemRows, Skeleton } from "../components/parts";
+import { ContestRow, Countdown, cssVars, ErrorNote, longDate, ProblemRows, Skeleton } from "../components/parts";
+import { t, tn } from "../i18n";
 import { RatingChart } from "../components/RatingChart";
 import { bandOf, colorOf, nextBand, progressInBand } from "../data/bands";
 import { verdictInfo, verdictName, verdictTone } from "../data/verdicts";
 import { useAsync } from "../hooks/useAsync";
 import { contestFit, divisionOf, upcoming } from "../lib/contests";
 import { firstSteps, nextStep, showFirstSteps, stepsDone, type Step } from "../lib/firstSteps";
-import { fmt, plural } from "../lib/format";
+import { fmt } from "../lib/format";
 import { pickProblems, targetLevel } from "../lib/practice";
 import { commonestMiss, solvedByRating, verdictCounts } from "../lib/stats";
 
@@ -37,41 +38,39 @@ function Welcome() {
 
   return (
     <>
-      <h1>Get good at Codeforces, one rung at a time.</h1>
-      <p className="lede">
-        Enter your handle to see where you stand, which problems to solve next, and which contests count for you.
-      </p>
+      <h1>{t("welcome.title")}</h1>
+      <p className="lede">{t("welcome.lede")}</p>
       <form className="handle" onSubmit={submit}>
         <label className="sr" htmlFor="handleInput">
-          Codeforces handle
+          {t("welcome.handle")}
         </label>
         <input
           id="handleInput"
           value={handle}
           onChange={(e) => setHandle(e.target.value)}
-          placeholder="Your Codeforces handle"
+          placeholder={t("welcome.placeholder")}
           autoComplete="username"
           autoCapitalize="off"
           spellCheck={false}
           required
         />
         <button className="btn" type="submit" disabled={!!lookingUp}>
-          Show my climb
+          {t("welcome.go")}
         </button>
       </form>
       <p className="hint">
-        No account yet?{" "}
+        {t("welcome.noAccount")}{" "}
         <a href="https://codeforces.com/register" target="_blank" rel="noopener">
-          Register on Codeforces
+          {t("welcome.register")}
         </a>
-        , or{" "}
+        {t("welcome.or")}{" "}
         <button type="button" className="link" onClick={sample} disabled={!!lookingUp}>
-          look around with a sample handle
+          {t("welcome.sample")}
         </button>
-        .
+        {t("welcome.end")}
       </p>
       <div aria-live="polite">
-        {lookingUp ? <p className="status-line">Looking up {lookingUp}…</p> : error && <ErrorNote>{error}</ErrorNote>}
+        {lookingUp ? <p className="status-line">{t("welcome.looking", { handle: lookingUp })}</p> : error && <ErrorNote>{error}</ErrorNote>}
       </div>
       <Starter />
     </>
@@ -92,8 +91,8 @@ function Starter() {
   return (
     <div className="starter">
       <div>
-        <h3>Next round for newcomers</h3>
-        <p className="sub">Div. 3 and Div. 4 rounds are written for people starting out.</p>
+        <h3>{t("starter.round")}</h3>
+        <p className="sub">{t("starter.roundSub")}</p>
         {contests.error ? (
           <ErrorNote>{contests.error.message}</ErrorNote>
         ) : !contests.data ? (
@@ -103,12 +102,12 @@ function Starter() {
             <ContestRow contest={round} rating={undefined} />
           </div>
         ) : (
-          <p className="empty">None scheduled yet. Check the Contests tab for every upcoming round.</p>
+          <p className="empty">{t("starter.none")}</p>
         )}
       </div>
       <div>
-        <h3>Three problems to start with</h3>
-        <p className="sub">Short, friendly problems that thousands of people have solved.</p>
+        <h3>{t("starter.problems")}</h3>
+        <p className="sub">{t("starter.problemsSub")}</p>
         {problems.error ? (
           <ErrorNote>{problems.error.message}</ErrorNote>
         ) : !problems.data ? (
@@ -128,22 +127,15 @@ function Starter() {
 
 function NextStepText({ rating, rated }: { rating: number | null; rated: number }) {
   if (rating == null) {
-    return (
-      <>
-        You haven't played a rated contest yet. Join any Div. 4, Div. 3 or Educational round to get your first rating.
-      </>
-    );
+    return <>{t("next.unrated")}</>;
   }
   const next = nextBand(rating);
-  if (!next) return <>You're at the top of the ladder.</>;
-  const early = rated < 6 ? " Your first six rated rounds move your rating faster, so keep going." : "";
-  const tip =
-    rating < 1400
-      ? "Solving A and B quickly in Div. 3 and Div. 4 rounds is the fastest way up."
-      : "Solving one more problem per round than usual will get you there.";
+  if (!next) return <>{t("next.top")}</>;
+  const early = rated < 6 ? " " + t("next.early") : "";
+  const tip = rating < 1400 ? t("next.tipLow") : t("next.tipHigh");
   return (
     <>
-      <strong>{next.min - rating} points</strong> to {next.name}. {tip}
+      <strong>{tn("next.points", next.min - rating)}</strong> {t("next.to", { band: next.name })} {tip}
       {early}
     </>
   );
@@ -163,14 +155,14 @@ function ProfileView({ profile }: { profile: Profile }) {
     <>
       <div className="status">
         <div>
-          <div className="rank-name">{band ? band.name : "Unrated"}</div>
+          <div className="rank-name">{band ? band.name : t("common.unrated")}</div>
           {rating != null && (
             <div className="rank-num">
               {rating}
               {delta != null && (
                 <span className={`delta ${delta >= 0 ? "up" : "down"}`}>
                   {delta >= 0 ? "+" : "−"}
-                  {Math.abs(delta)} last round
+                  {Math.abs(delta)} {t("climb.lastRound")}
                 </span>
               )}
             </div>
@@ -182,7 +174,7 @@ function ProfileView({ profile }: { profile: Profile }) {
         {rating != null && band && next && (
           <div
             className="progress"
-            aria-label={`${Math.round(progressInBand(rating) * 100)}% of the way to ${next.name}`}
+            aria-label={t("climb.progress", { p: Math.round(progressInBand(rating) * 100), band: next.name })}
           >
             <div className="progress-bar">
               <div style={cssVars({ "--p": progressInBand(rating) })} />
@@ -204,10 +196,7 @@ function ProfileView({ profile }: { profile: Profile }) {
       <Habits subs={subs} />
 
       <p className="cmp-cta">
-        <Link to="/compare">
-          Compare with a friend
-        </Link>{" "}
-        to see who's ahead, and what they've solved that you haven't.
+        <Link to="/compare">{t("climb.compare")}</Link> {t("climb.compareRest")}
       </p>
 
       <NextUp rating={rating} solved={solved} />
@@ -215,9 +204,9 @@ function ProfileView({ profile }: { profile: Profile }) {
       {history.length > 0 && (
         <div className="chart-wrap">
           <div className="block-head">
-            <h3>Rating over time</h3>
+            <h3>{t("climb.ratingOverTime")}</h3>
             <span className="sub" style={{ margin: 0 }}>
-              {plural(history.length, "rated round")}
+              {tn("climb.ratedRounds", history.length)}
             </span>
           </div>
           <RatingChart history={history} />
@@ -245,9 +234,9 @@ function NextUp({ rating, solved }: { rating: number | null; solved: Set<string>
     <div className="next-up">
       <div>
         <div className="block-head">
-          <h3>Solve these next</h3>
+          <h3>{t("climb.solveNext")}</h3>
           <Link className="link" to="/practice">
-            More problems
+            {t("climb.moreProblems")}
           </Link>
         </div>
         {problems.error ? (
@@ -257,14 +246,14 @@ function NextUp({ rating, solved }: { rating: number | null; solved: Set<string>
         ) : picks.length ? (
           <ProblemRows compact problems={picks} />
         ) : (
-          <p className="empty">You've solved the popular ones at this level. Try one step harder on the Practice tab.</p>
+          <p className="empty">{t("climb.solvedPopular")}</p>
         )}
       </div>
       <div>
         <div className="block-head">
-          <h3>Your next rated round</h3>
+          <h3>{t("climb.nextRound")}</h3>
           <Link className="link" to="/contests">
-            All contests
+            {t("climb.allContests")}
           </Link>
         </div>
         {contests.error ? (
@@ -273,17 +262,15 @@ function NextUp({ rating, solved }: { rating: number | null; solved: Set<string>
           <Skeleton rows={1} />
         ) : round ? (
           <div className="next-contest">
-            <div className="when">{longDateFmt.format(new Date(round.startTimeSeconds! * 1000))}</div>
+            <div className="when">{longDate(new Date(round.startTimeSeconds! * 1000))}</div>
             <h3>{round.name}</h3>
             <Countdown start={round.startTimeSeconds!} />
             <a className="btn" href={links.contestRegistration(round.id)} target="_blank" rel="noopener">
-              Register
+              {t("contest.register")}
             </a>
           </div>
         ) : (
-          <p className="empty">
-            No rated round for your level is scheduled yet. New ones usually appear a week or two ahead.
-          </p>
+          <p className="empty">{t("climb.noRound")}</p>
         )}
       </div>
     </div>
@@ -300,9 +287,9 @@ function Stats({ profile: { subs, solved } }: { profile: Profile }) {
   return (
     <div className="stats">
       <div>
-        <h3>Solved by difficulty</h3>
+        <h3>{t("climb.byDifficulty")}</h3>
         <p className="sub" style={{ margin: "4px 0 14px" }}>
-          {plural(solved.size, "problem")} solved. Aim to fill the row just above your rating.
+          {tn("climb.solvedAim", solved.size)}
         </p>
         <div className="bars">
           {byRating.length ? (
@@ -314,14 +301,14 @@ function Stats({ profile: { subs, solved } }: { profile: Profile }) {
               </div>
             ))
           ) : (
-            <p className="empty">Nothing solved yet. Your first accepted problem will show up here.</p>
+            <p className="empty">{t("climb.nothingSolved")}</p>
           )}
         </div>
       </div>
       <div>
-        <h3>How your submissions went</h3>
+        <h3>{t("climb.howWent")}</h3>
         <p className="sub" style={{ margin: "4px 0 8px" }}>
-          {plural(subs.length, "submission")} in total.
+          {tn("climb.subsTotal", subs.length)}
         </p>
         {verdicts.map(({ verdict, count }) => (
           <div key={verdict} className="verd">
@@ -331,7 +318,7 @@ function Stats({ profile: { subs, solved } }: { profile: Profile }) {
         ))}
         {missInfo && (
           <p className="tip">
-            <b>Most common miss: {missInfo.name.toLowerCase()}.</b> {missInfo.help}
+            <b>{t("climb.commonMiss", { name: missInfo.name.toLowerCase() })}</b> {missInfo.help}
           </p>
         )}
       </div>
@@ -342,48 +329,48 @@ function Stats({ profile: { subs, solved } }: { profile: Profile }) {
 /* ---------- First steps for new accounts ---------- */
 
 interface StepText {
-  todo: string;
+  todo: () => string;
   done: (handle: string, solved: number) => React.ReactNode;
   action?: React.ReactNode;
 }
 
-const STEP_TEXT: Record<Step["id"], StepText> = {
+const stepText = (): Record<Step["id"], StepText> => ({
   account: {
-    todo: "",
+    todo: () => "",
     done: (handle) => (
       <>
-        Done. Codeforces knows you as <b>{handle}</b>.
+        {t("steps.accountDone")} <b>{handle}</b>.
       </>
     ),
   },
   solve: {
-    todo: "Pick one from the list below and write your solution in Crust's editor, then submit it on Codeforces. Watermelon is most people's first.",
-    done: (_, solved) => <>Done. {plural(solved, "problem")} solved so far.</>,
+    todo: () => t("steps.solveTodo"),
+    done: (_, solved) => <>{tn("steps.solveDone", solved)}</>,
     action: (
       <Link className="btn" to="/problem/4/A">
-        Open Watermelon
+        {t("steps.openWatermelon")}
       </Link>
     ),
   },
   guide: {
-    todo: "A few minutes on how a round goes and what the judge's verdicts mean.",
-    done: () => <>Done. Come back to it any time from the Learn tab.</>,
+    todo: () => t("steps.guideTodo"),
+    done: () => <>{t("steps.guideDone")}</>,
     action: (
       <Link className="btn quiet" to="/learn">
-        Read the guide
+        {t("steps.readGuide")}
       </Link>
     ),
   },
   round: {
-    todo: "Register for a Div. 3 or Div. 4 round; they're written for people starting out. Solving even one problem gets you on the ladder.",
-    done: () => <>Done. You're on the ladder.</>,
+    todo: () => t("steps.roundTodo"),
+    done: () => <>{t("steps.roundDone")}</>,
     action: (
       <Link className="btn quiet" to="/contests">
-        See rounds for you
+        {t("steps.seeRounds")}
       </Link>
     ),
   },
-};
+});
 
 /** "Your first steps": shown to new accounts in place of empty charts. */
 function Checklist({ steps, handle, solved }: { steps: Step[]; handle: string; solved: number }) {
@@ -392,17 +379,15 @@ function Checklist({ steps, handle, solved }: { steps: Step[]; handle: string; s
   return (
     <section className="first-steps" aria-labelledby="fs-title">
       <div className="block-head">
-        <h3 id="fs-title">Your first steps</h3>
-        <span className="fs-count">
-          {done} of {steps.length} done
-        </span>
+        <h3 id="fs-title">{t("steps.title")}</h3>
+        <span className="fs-count">{t("steps.count", { done, all: steps.length })}</span>
       </div>
       <div className="progress-bar fs-bar">
         <div style={cssVars({ "--p": done / steps.length })} />
       </div>
       <ol className="checklist">
         {steps.map((step) => {
-          const t = STEP_TEXT[step.id];
+          const text = stepText()[step.id];
           const isCurrent = step === current;
           return (
             <li key={step.id} className={step.done ? "done" : isCurrent ? "current" : "todo"}>
@@ -412,10 +397,10 @@ function Checklist({ steps, handle, solved }: { steps: Step[]; handle: string; s
               <div>
                 <h4>
                   {step.title}
-                  {step.done && <span className="sr"> (done)</span>}
+                  {step.done && <span className="sr"> ({t("steps.doneMark")})</span>}
                 </h4>
-                {step.done ? <p>{t.done(handle, solved)}</p> : isCurrent && <p>{t.todo}</p>}
-                {isCurrent && t.action && <div className="fs-action">{t.action}</div>}
+                {step.done ? <p>{text.done(handle, solved)}</p> : isCurrent && <p>{text.todo()}</p>}
+                {isCurrent && text.action && <div className="fs-action">{text.action}</div>}
               </div>
             </li>
           );

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useCallback, useEffect, useState } from "react";
 import { extension, type ExtensionStatus } from "../ext/extension";
 import { parseStatement, type Statement } from "../lib/statement";
@@ -37,7 +38,7 @@ export function useStatement(contestId: number, index: string, ext: ExtensionSta
         if (!live) return;
         const statement = parseStatement(html, url);
         if (!statement) {
-          setState({ status: "error", error: "Codeforces sent a page without a statement on it." });
+          setState({ status: "error", error: t("err.noStatement") });
           return;
         }
         seen.set(key, { statement, url });

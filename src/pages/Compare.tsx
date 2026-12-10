@@ -14,7 +14,8 @@ import {
   theySolvedYouHavent,
   topicCounts,
 } from "../lib/compareHandles";
-import { fmt, plural } from "../lib/format";
+import { fmt } from "../lib/format";
+import { dateFmt, t, tn } from "../i18n";
 import { solvedKeys } from "../lib/stats";
 
 interface Account {
@@ -34,7 +35,6 @@ function loadAccount(handle: string, mine: Account | null): Promise<Account> {
   });
 }
 
-const dateFmt = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
 
 export function Compare() {
   const { a = "", b = "" } = useParams();
@@ -46,7 +46,7 @@ export function Compare() {
 
   useEffect(() => {
     if (!a || !b) return;
-    document.title = `${a} vs ${b} · Crust`;
+    document.title = `${t("cmp.vsTitle", { a, b })} · Crust`;
     return () => {
       document.title = "Crust";
     };
@@ -54,20 +54,18 @@ export function Compare() {
 
   return (
     <div className="cmp">
-      <h2>Compare two handles</h2>
-      <p className="sub">
-        Ratings side by side, the rounds you both entered, and problems the other one solved near your level.
-      </p>
+      <h2>{t("cmp.title")}</h2>
+      <p className="sub">{t("cmp.sub")}</p>
       <CompareForm a={a || profile?.user.handle || ""} b={b} />
       {!a || !b ? null : accounts.error ? (
         <ErrorNote>
           {/not found/i.test(accounts.error.message)
-            ? "One of those handles doesn't exist on Codeforces. Check the spelling."
+            ? t("cmp.notFound")
             : accounts.error.message}
         </ErrorNote>
       ) : !accounts.data ? (
         <>
-          <p className="status-line">Loading both accounts. Busy accounts take a few seconds…</p>
+          <p className="status-line">{t("cmp.loading")}</p>
           <Skeleton rows={6} />
         </>
       ) : (
@@ -95,20 +93,20 @@ function CompareForm({ a, b }: { a: string; b: string }) {
   return (
     <form className="cmp-form" onSubmit={submit}>
       <label>
-        <span>You</span>
-        <input value={first} onChange={(e) => setFirst(e.target.value)} placeholder="Your handle" aria-invalid={bad && !parseHandle(first)} />
+        <span>{t("cmp.you")}</span>
+        <input value={first} onChange={(e) => setFirst(e.target.value)} placeholder={t("cmp.yourHandle")} aria-invalid={bad && !parseHandle(first)} />
       </label>
       <span className="cmp-vs" aria-hidden="true">
-        vs
+        {t("cmp.vs")}
       </span>
       <label>
-        <span>Them</span>
-        <input value={second} onChange={(e) => setSecond(e.target.value)} placeholder="A friend's handle" aria-invalid={bad && !parseHandle(second)} />
+        <span>{t("cmp.them")}</span>
+        <input value={second} onChange={(e) => setSecond(e.target.value)} placeholder={t("cmp.friendHandle")} aria-invalid={bad && !parseHandle(second)} />
       </label>
       <button className="btn" type="submit">
-        Compare
+        {t("cmp.go")}
       </button>
-      {bad && <p className="error">Type two Codeforces handles, or paste their profile links.</p>}
+      {bad && <p className="error">{t("cmp.bad")}</p>}
     </form>
   );
 }
@@ -123,15 +121,15 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
   const same = a.user.handle.toLowerCase() === b.user.handle.toLowerCase();
 
   const rows: Array<[string, (x: Account) => string | number]> = [
-    ["Rating", (x) => x.user.rating ?? "Unrated"],
-    ["Best rating", (x) => x.user.maxRating ?? "—"],
-    ["Rated rounds", (x) => fmt(x.history.length)],
-    ["Problems solved", (x) => fmt(x.solved.size)],
+    [t("cmp.rating"), (x) => x.user.rating ?? t("common.unrated")],
+    [t("cmp.best"), (x) => x.user.maxRating ?? "—"],
+    [t("cmp.rounds"), (x) => fmt(x.history.length)],
+    [t("cmp.solved"), (x) => fmt(x.solved.size)],
   ];
 
   return (
     <>
-      <div className="cmp-table" role="table" aria-label="Side by side">
+      <div className="cmp-table" role="table" aria-label={t("cmp.sideBySide")}>
         <div role="row" className="cmp-row cmp-names">
           <span role="columnheader" />
           {[a, b].map((x, i) => (
@@ -139,7 +137,7 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
               <a href={`https://codeforces.com/profile/${x.user.handle}`} target="_blank" rel="noopener" style={{ color: colorOf(x.user.rating) }}>
                 {x.user.handle}
               </a>
-              <small>{x.user.rating != null ? bandOf(x.user.rating).name : "Unrated"}</small>
+              <small>{x.user.rating != null ? bandOf(x.user.rating).name : t("common.unrated")}</small>
             </span>
           ))}
         </div>
@@ -155,7 +153,7 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
       {(a.history.length > 0 || b.history.length > 0) && (
         <div className="chart-wrap">
           <div className="block-head">
-            <h3>Rating over time</h3>
+            <h3>{t("climb.ratingOverTime")}</h3>
             <span className="cmp-legend">
               <i className="you" /> {a.user.handle} <i className="them" /> {b.user.handle}
             </span>
@@ -166,14 +164,14 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
 
       {!same && (
         <section className="cmp-section">
-          <h3>Head to head</h3>
+          <h3>{t("cmp.h2h")}</h3>
           {h2h.rounds.length ? (
             <>
               <p className="sub">
-                {plural(h2h.rounds.length, "rated round")} together.{" "}
+                {tn("cmp.together", h2h.rounds.length)}{" "}
                 <strong>
-                  Placed higher: {a.user.handle} {h2h.a}, {b.user.handle} {h2h.b}
-                  {h2h.ties ? `, tied ${h2h.ties}` : ""}.
+                  {t("cmp.higher", { a: a.user.handle, na: h2h.a, b: b.user.handle, nb: h2h.b })}
+                  {h2h.ties ? t("cmp.tied", { n: h2h.ties }) : ""}.
                 </strong>
               </p>
               <div className="h2h">
@@ -181,7 +179,7 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
                   <a key={r.contestId} className="h2h-row" href={links.contest(r.contestId)} target="_blank" rel="noopener">
                     <span>
                       <span className="pname">{r.contestName}</span>
-                      <span className="ptags">{dateFmt.format(new Date(r.time * 1000))}</span>
+                      <span className="ptags">{dateFmt({ day: "numeric", month: "short", year: "numeric" }).format(new Date(r.time * 1000))}</span>
                     </span>
                     <span className={r.rankA < r.rankB ? "win" : ""}>#{fmt(r.rankA)}</span>
                     <span className={r.rankB < r.rankA ? "win" : ""}>#{fmt(r.rankB)}</span>
@@ -190,21 +188,20 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
               </div>
               {h2h.rounds.length > 8 && (
                 <button type="button" className="link" onClick={() => setShowAll((v) => !v)}>
-                  {showAll ? "Show fewer" : `Show all ${h2h.rounds.length}`}
+                  {showAll ? t("cmp.fewer") : t("cmp.all", { n: h2h.rounds.length })}
                 </button>
               )}
             </>
           ) : (
-            <p className="sub">No rated rounds together yet. Pick one on the Contests tab and enter it together.</p>
+            <p className="sub">{t("cmp.noneTogether")}</p>
           )}
         </section>
       )}
 
       <section className="cmp-section">
-        <h3>Problems</h3>
+        <h3>{t("cmp.problems")}</h3>
         <p className="sub">
-          {fmt(split.both)} solved by both · {fmt(split.onlyA)} only by {a.user.handle} · {fmt(split.onlyB)} only by{" "}
-          {b.user.handle}
+          {t("cmp.split", { both: split.both, na: split.onlyA, a: a.user.handle, nb: split.onlyB, b: b.user.handle })}
         </p>
         <div className="cmp-topics">
           {topics.map((t) => (
@@ -224,10 +221,8 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
 
       {!same && (
         <section className="cmp-section">
-          <h3>
-            {b.user.handle} solved these, {a.user.handle} hasn't
-          </h3>
-          <p className="sub">Near {a.user.handle}'s level, easiest first. A good list to work through next.</p>
+          <h3>{t("cmp.ideas", { a: a.user.handle, b: b.user.handle })}</h3>
+          <p className="sub">{t("cmp.ideasSub", { a: a.user.handle })}</p>
           {ideas.length ? (
             <div className="plist">
               {ideas.map((p) => (
@@ -248,7 +243,7 @@ function Comparison({ a, b }: { a: Account; b: Account }) {
               ))}
             </div>
           ) : (
-            <p className="empty">Nothing near your level that you haven't solved. Try comparing with someone a bit stronger.</p>
+            <p className="empty">{t("cmp.noIdeas")}</p>
           )}
         </section>
       )}

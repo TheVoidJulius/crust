@@ -19,8 +19,9 @@ import {
 } from "../lib/contestMode";
 import { contestFit, countdown, durationText } from "../lib/contests";
 import { fmt } from "../lib/format";
+import { t, tn } from "../i18n";
 
-const tries = (n: number) => `${n} wrong ${n === 1 ? "try" : "tries"}`;
+const tries = (n: number) => tn("cm.tries", n);
 
 /** How often your results refresh while the clock is running. */
 const REFRESH_MS = 30_000;
@@ -84,14 +85,13 @@ export function ContestMode() {
     };
   }, [contest]);
 
-  if (!valid) return <ErrorNote>That isn't a contest number.</ErrorNote>;
+  if (!valid) return <ErrorNote>{t("cm.notNumber")}</ErrorNote>;
   if (list.error) return <ErrorNote>{list.error.message}</ErrorNote>;
   if (!contest) {
     if (list.data) {
       return (
         <ErrorNote>
-          There's no Codeforces contest {contestId}. Gym contests aren't supported yet.{" "}
-          <Link to="/contests">Back to contests</Link>
+          {t("cm.noContest", { id: String(contestId) })} <Link to="/contests">{t("cm.back")}</Link>
         </ErrorNote>
       );
     }
@@ -107,7 +107,7 @@ export function ContestMode() {
   return (
     <div className="cm">
       <div className="ws-crumbs">
-        <Link to="/contests">Contests</Link>
+        <Link to="/contests">{t("nav.contests")}</Link>
         <span aria-hidden="true">/</span>
         <span>{contestId}</span>
       </div>
@@ -116,7 +116,7 @@ export function ContestMode() {
         <p className="sub">
           {durationText(contest.durationSeconds)} · {fit.text}{" "}
           <a href={links.contest(contestId)} target="_blank" rel="noopener">
-            On Codeforces
+            {t("cm.onCf")}
           </a>
         </p>
       </header>
@@ -126,18 +126,16 @@ export function ContestMode() {
       )}
 
       {clock?.kind !== "before" && (
-        <section className="cm-problems" aria-label="Problems">
+        <section className="cm-problems" aria-label={t("cmp.problems")}>
           <div className="cm-score">
-            <h2>Problems</h2>
+            <h2>{t("cmp.problems")}</h2>
             {handle ? (
               <span className="cm-status">
                 {problems.length > 0 && (
-                  <strong>
-                    {solved} of {problems.length} solved
-                  </strong>
+                  <strong>{t("cm.score", { done: solved, all: problems.length })}</strong>
                 )}
                 {subs.error ? (
-                  <span className="bad"> · Couldn't check your submissions.</span>
+                  <span className="bad"> · {t("cm.couldntCheck")}</span>
                 ) : (
                   checkedAt && <Checked at={checkedAt} />
                 )}
@@ -147,12 +145,12 @@ export function ContestMode() {
                   onClick={() => setTick((t) => t + 1)}
                   disabled={subs.loading}
                 >
-                  {subs.loading ? "Checking…" : "Refresh"}
+                  {subs.loading ? t("cm.checking") : t("cm.refresh")}
                 </button>
               </span>
             ) : (
               <span className="cm-status">
-                <Link to="/">Enter your handle</Link> to see what you've solved here.
+                <Link to="/">{t("cm.enterHandle")}</Link> {t("cm.enterHandleRest")}
               </span>
             )}
           </div>
@@ -175,9 +173,7 @@ export function ContestMode() {
             </div>
           )}
           {clock?.kind === "live" && (
-            <p className="hint">
-              This is the real contest. Submit from Crust with the extension, or on Codeforces; both count.
-            </p>
+            <p className="hint">{t("cm.real")}</p>
           )}
         </section>
       )}
@@ -188,7 +184,7 @@ export function ContestMode() {
 function Checked({ at }: { at: number }) {
   const now = useNow();
   const s = Math.max(0, Math.round((now - at) / 1000));
-  return <span className="muted"> · checked {s < 5 ? "just now" : `${s}s ago`}</span>;
+  return <span className="muted"> · {s < 5 ? t("cm.checkedNow") : t("cm.checkedAgo", { s: String(s) })}</span>;
 }
 
 function ClockPanel({
@@ -214,11 +210,11 @@ function ClockPanel({
     case "before":
       return (
         <div className="cm-clock">
-          <span className="cm-label">Starts in</span>
+          <span className="cm-label">{t("cm.startsIn")}</span>
           <span className="cm-time">{clock.startsIn == null ? "—" : countdown(clock.startsIn)}</span>
-          <p>The problems appear here the moment it starts. Register on Codeforces first.</p>
+          <p>{t("cm.appear")}</p>
           <a className="btn" href={links.contestRegistration(contest.id)} target="_blank" rel="noopener">
-            Register
+            {t("contest.register")}
           </a>
         </div>
       );
@@ -227,7 +223,7 @@ function ClockPanel({
       const share = clock.elapsed / contest.durationSeconds;
       return (
         <div className={`cm-clock ${clock.kind}`}>
-          <span className="cm-label">{clock.kind === "live" ? "Live · time left" : "Your run · time left"}</span>
+          <span className="cm-label">{clock.kind === "live" ? t("cm.liveLeft") : t("cm.runLeft")}</span>
           <span className={`cm-time${clock.left < 600 ? " soon" : ""}`} role="timer">
             {clockText(clock.left)}
           </span>
@@ -236,7 +232,7 @@ function ClockPanel({
           </div>
           {clock.kind === "run" && (
             <button type="button" className="btn quiet" onClick={() => run && onRun({ start: run.start, end: nowSec() })}>
-              End run now
+              {t("cm.endRun")}
             </button>
           )}
         </div>
@@ -245,24 +241,22 @@ function ClockPanel({
     case "testing":
       return (
         <div className="cm-clock">
-          <span className="cm-label">Time's up</span>
-          <p>Codeforces is running the full tests now. Final results and rating changes follow, usually within a few hours.</p>
+          <span className="cm-label">{t("cm.timesUp")}</span>
+          <p>{t("cm.testing")}</p>
         </div>
       );
     case "runOver":
       return (
         <div className="cm-clock">
-          <span className="cm-label">Run over</span>
-          <span className="cm-time">
-            {solved} of {total}
-          </span>
-          <p>Solved in this run. Keep going on the rest: anything you solve now won't count toward it.</p>
+          <span className="cm-label">{t("cm.runOver")}</span>
+          <span className="cm-time">{t("paths.progress", { done: solved, all: total })}</span>
+          <p>{t("cm.runOverP")}</p>
           <div className="cm-actions">
             <button type="button" className="btn" onClick={start}>
-              Start a new run
+              {t("cm.newRun")}
             </button>
             <button type="button" className="btn quiet" onClick={() => onRun(null)}>
-              Clear
+              {t("cm.clear")}
             </button>
           </div>
         </div>
@@ -270,17 +264,14 @@ function ClockPanel({
     case "finished":
       return (
         <div className="cm-clock">
-          <span className="cm-label">Practise it</span>
-          <p>
-            This contest is over. Do it as a timed run: you get {length}, and only what you solve in that time counts here.
-            Ratings stay hidden until the run ends.
-          </p>
+          <span className="cm-label">{t("cm.practise")}</span>
+          <p>{t("cm.over", { length })}</p>
           <div className="cm-actions">
             <button type="button" className="btn" onClick={start}>
-              Start a {length} run
+              {t("cm.startRun", { length })}
             </button>
             <a className="btn quiet" href={links.virtual(contest.id)} target="_blank" rel="noopener">
-              Virtual contest on Codeforces
+              {t("cm.virtual")}
             </a>
           </div>
         </div>
@@ -304,10 +295,10 @@ function ProblemLine({
   const state = result?.solved ? "solved" : result?.judging ? "judging" : result?.wrong ? "tried" : "none";
   const status = result?.solved
     ? timed && result.solvedAfter != null
-      ? `Solved at ${clockText(result.solvedAfter, false)}${result.wrong ? ` · ${tries(result.wrong)}` : ""}`
-      : "Solved"
+      ? `${t("cm.solvedAt", { time: clockText(result.solvedAfter, false) })}${result.wrong ? ` · ${tries(result.wrong)}` : ""}`
+      : t("cm.solved")
     : result?.judging
-      ? "Judging…"
+      ? t("cm.judging")
       : result?.wrong
         ? tries(result.wrong)
         : "";
