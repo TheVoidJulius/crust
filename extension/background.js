@@ -10,18 +10,28 @@ const NOT_LOGGED_IN = "You're not logged in to Codeforces in this browser. Log i
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   // Only the bridge script running in a tab may ask for things.
   if (sender.id !== chrome.runtime.id || !sender.tab) return false;
-  handle(msg).then(
+  handle(msg, sender.tab).then(
     (data) => sendResponse({ ok: true, data }),
     (err) => sendResponse({ ok: false, error: String(err?.message ?? err) }),
   );
   return true; // the answer comes later
 });
 
-async function handle(msg) {
+async function handle(msg, crustTab) {
   const req = checkRequest(msg);
   if (req.type === "ping") return { version: chrome.runtime.getManifest().version };
   if (req.type === "problem") return getProblem(req);
-  return submit(req);
+  return submit(req, crustTab);
+}
+
+/** Tells the Crust page how a submission is going, so it can say what to do. */
+function progress(crustTab, stage) {
+  chrome.tabs.sendMessage(crustTab.id, { crust: "progress", stage }).catch(() => {});
+}
+
+async function focusTab(tab) {
+  await chrome.tabs.update(tab.id, { active: true });
+  if (tab.windowId != null) await chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -50,7 +60,7 @@ async function getProblem({ contestId, index }) {
 
 // ---------- Submitting ----------
 
-async function submit({ contestId, index, language, source }) {
+async function submit({ contestId, index, language, source }, crustTab) {
   const tab = await chrome.tabs.create({ url: `${CF}/contest/${contestId}/submit`, active: false });
   const tabId = tab.id;
   let keepTab = false;
@@ -61,7 +71,7 @@ async function submit({ contestId, index, language, source }) {
     const [{ result: page }] = await chrome.scripting.executeScript({ target: { tabId }, func: readSubmitPage });
     if (page.challenge) {
       keepTab = true;
-      await chrome.tabs.update(tabId, { active: true });
+      await focusTab(tab);
       throw new Error("Codeforces wants to check you're a person. Finish the check in the tab that just opened, then submit again.");
     }
     if (!page.handle) throw new Error(NOT_LOGGED_IN);
@@ -71,27 +81,88 @@ async function submit({ contestId, index, language, source }) {
     }
     const programTypeId = pickLanguage(page.languages, language);
     if (!programTypeId) throw new Error("Codeforces doesn't offer this language for this problem.");
+    const compiler = page.languages.find((l) => l.id === programTypeId)?.name ?? "";
+    const done = () => ({ handle: page.handle, compiler, submittedAt: Math.floor(Date.now() / 1000) - 5 });
+    const fill = (press) =>
+      chrome.scripting.executeScript({
+        target: { tabId },
+        world: "MAIN", // the page's own editor has to be filled in, not just the hidden text box
+        func: fillAndSubmit,
+        args: [index, programTypeId, source, press],
+      });
+
+    // An anti-bot check on the form is yours to complete: fill everything in, show you the
+    // tab, and wait for you to press Submit there. The extension never answers it itself.
+    if (page.antiBot) {
+      await fill(false);
+      return await handOver(tab, crustTab, done);
+    }
 
     const navigated = pageLoaded(tabId, { afterNavigation: true });
-    await chrome.scripting.executeScript({
-      target: { tabId },
-      world: "MAIN", // the page's own editor has to be filled in, not just the hidden text box
-      func: fillAndSubmit,
-      args: [index, programTypeId, source],
-    });
+    await fill(true);
     await Promise.race([navigated, sleep(20000)]);
 
     // Success takes you to your submissions; staying on the submit page means it was refused.
-    const after = (await chrome.tabs.get(tabId)).url ?? "";
-    if (/\/submit/.test(after)) {
+    if (/\/submit/.test((await chrome.tabs.get(tabId)).url ?? "")) {
       const [{ result: errors }] = await chrome.scripting.executeScript({ target: { tabId }, func: readErrors });
+      if (/anti-?bot|verification|captcha|robot/i.test(errors)) {
+        // The check only showed up on submitting. Fill the form in again and hand it over.
+        await fill(false);
+        return await handOver(tab, crustTab, done);
+      }
       throw new Error(errors || "Codeforces didn't accept the submission. Try submitting on codeforces.com.");
     }
-    const language_ = page.languages.find((l) => l.id === programTypeId)?.name ?? "";
-    return { handle: page.handle, compiler: language_, submittedAt: Math.floor(Date.now() / 1000) };
+    return done();
+  } catch (err) {
+    if (err instanceof HandedOver) keepTab = err.keepTab;
+    throw err;
   } finally {
     if (!keepTab) chrome.tabs.remove(tabId).catch(() => {});
   }
+}
+
+class HandedOver extends Error {
+  constructor(message, keepTab) {
+    super(message);
+    this.keepTab = keepTab;
+  }
+}
+
+/** Shows you the filled-in Codeforces tab and waits until you've submitted from it. */
+async function handOver(tab, crustTab, done) {
+  progress(crustTab, "verify");
+  await focusTab(tab);
+  try {
+    await submittedByYou(tab.id);
+  } catch (err) {
+    // Leave the tab open if it's still there, so nothing you typed is lost.
+    throw new HandedOver(err.message, true);
+  }
+  await focusTab(crustTab).catch(() => {});
+  return done();
+}
+
+/** Resolves when the tab leaves the submit page (Codeforces shows your submissions). */
+function submittedByYou(tabId) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(
+      () => finish(new Error("Stopped waiting after 5 minutes. If you did submit, the verdict is on Codeforces.")),
+      5 * 60_000,
+    );
+    const updated = (id, info, t) => {
+      if (id !== tabId || info.status !== "complete") return;
+      if (!/\/submit/.test(t.url ?? "")) finish();
+    };
+    const closed = (id) => id === tabId && finish(new Error("The Codeforces tab was closed before submitting."));
+    function finish(err) {
+      clearTimeout(timer);
+      chrome.tabs.onUpdated.removeListener(updated);
+      chrome.tabs.onRemoved.removeListener(closed);
+      err ? reject(err) : resolve();
+    }
+    chrome.tabs.onUpdated.addListener(updated);
+    chrome.tabs.onRemoved.addListener(closed);
+  });
 }
 
 /** Runs in the submit page: what's on it, and who's logged in. */
@@ -105,11 +176,17 @@ function readSubmitPage() {
     languages: languages ? [...languages.options].map((o) => ({ id: o.value, name: o.textContent.trim() })) : [],
     indices: indices ? [...indices.options].map((o) => o.value).filter(Boolean) : [],
     handle: profile ? profile.textContent.trim() : null,
+    // Cloudflare Turnstile, reCAPTCHA or hCaptcha on the form itself.
+    antiBot: Boolean(
+      document.querySelector(
+        '.cf-turnstile, [name="cf-turnstile-response"], iframe[src*="challenges.cloudflare.com"], .g-recaptcha, iframe[src*="recaptcha"], .h-captcha, iframe[src*="hcaptcha"]',
+      ),
+    ),
   };
 }
 
-/** Runs in the submit page's own context: fills in the form and presses Submit. */
-function fillAndSubmit(index, programTypeId, source) {
+/** Runs in the submit page's own context: fills in the form, and presses Submit if asked. */
+function fillAndSubmit(index, programTypeId, source, press) {
   const choose = (el, value) => {
     if (!el) return;
     el.value = value;
@@ -126,6 +203,10 @@ function fillAndSubmit(index, programTypeId, source) {
     // The text box alone is enough when the editor is switched off.
   }
   const form = textarea.closest("form");
+  if (!press) {
+    textarea.scrollIntoView({ block: "center" });
+    return;
+  }
   const button = form?.querySelector('input[type="submit"], button[type="submit"]');
   if (button) button.click();
   else form?.requestSubmit();

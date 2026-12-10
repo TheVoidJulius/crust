@@ -18,7 +18,17 @@ export function SubmitStatus({
 
   if (state.phase === "sending") {
     busy = true;
-    body = "Submitting to Codeforces…";
+    body = state.waitingForYou ? (
+      <>
+        <strong>Over to you in the Codeforces tab.</strong>
+        <span>
+          Codeforces wants to check you're a person. Your code is already filled in there: finish the check and press
+          Submit. Crust will pick up the verdict.
+        </span>
+      </>
+    ) : (
+      "Submitting to Codeforces…"
+    );
   } else if (state.phase === "error") {
     tone = "bad";
     body = <>Not submitted. {state.error}</>;

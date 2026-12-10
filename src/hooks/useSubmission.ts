@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Submission } from "../api/codeforces";
 import { markSolved } from "../app/store";
-import { extension } from "../ext/extension";
+import { extension, onProgress } from "../ext/extension";
 import { describeVerdict, findSubmission } from "../lib/verdicts";
 
 export type SubmitState =
-  | { phase: "sending" }
+  /** waitingForYou: Codeforces' anti-bot check is open in its tab for you to finish. */
+  | { phase: "sending"; waitingForYou?: boolean }
   | { phase: "judging"; handle: string; compiler: string; submittedAt: number; sub?: Submission; slow?: boolean }
   | { phase: "error"; error: string };
 
@@ -22,11 +23,16 @@ export function useSubmission(contestId: number, index: string) {
     async (language: string, source: string) => {
       const gen = ++generation.current;
       setState({ phase: "sending" });
+      const stop = onProgress((stage) => {
+        if (stage === "verify" && gen === generation.current) setState({ phase: "sending", waitingForYou: true });
+      });
       try {
         const r = await extension.submit(contestId, index, language, source);
         if (gen === generation.current) setState({ phase: "judging", ...r });
       } catch (err) {
         if (gen === generation.current) setState({ phase: "error", error: (err as Error).message });
+      } finally {
+        stop();
       }
     },
     [contestId, index],

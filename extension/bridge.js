@@ -18,5 +18,11 @@ window.addEventListener("message", (event) => {
     );
 });
 
+// Progress from the extension, such as "finish the check in the Codeforces tab".
+chrome.runtime.onMessage.addListener((msg, sender) => {
+  if (sender.id !== chrome.runtime.id || msg?.crust !== "progress") return;
+  reply({ type: "progress", stage: String(msg.stage) });
+});
+
 // Say hello, so Crust knows the extension is installed.
 reply({ type: "hello", version: VERSION });

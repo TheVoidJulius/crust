@@ -19,7 +19,7 @@ export interface Submitted {
   submittedAt: number;
 }
 
-type Reply = { source: "crust-extension"; id?: number; type?: string; version?: string } & (
+type Reply = { source: "crust-extension"; id?: number; type?: string; version?: string; stage?: string } & (
   | { ok: true; data: unknown }
   | { ok: false; error: string }
 );
@@ -29,6 +29,13 @@ let version: string | null = null;
 const subscribers = new Set<() => void>();
 const pending = new Map<number, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
 let nextId = 0;
+const progressListeners = new Set<(stage: string) => void>();
+
+/** Hears progress from a submission in flight, e.g. "verify" when you need to finish a check. */
+export function onProgress(fn: (stage: string) => void): () => void {
+  progressListeners.add(fn);
+  return () => progressListeners.delete(fn);
+}
 
 function setStatus(next: ExtensionStatus, v: string | null = version) {
   if (next === status && v === version) return;
@@ -44,6 +51,10 @@ if (typeof window !== "undefined") {
     if (!msg || msg.source !== "crust-extension") return;
     if (msg.type === "hello") {
       setStatus("ready", msg.version ?? null);
+      return;
+    }
+    if (msg.type === "progress") {
+      progressListeners.forEach((fn) => fn(msg.stage ?? ""));
       return;
     }
     const waiting = msg.id != null ? pending.get(msg.id) : undefined;
@@ -77,7 +88,8 @@ function send<T>(type: string, payload: unknown, timeoutMs: number): Promise<T> 
 export const extension = {
   problem: (contestId: number, index: string) => send<ProblemPage>("problem", { contestId, index }, 45_000),
   submit: (contestId: number, index: string, language: string, source: string) =>
-    send<Submitted>("submit", { contestId, index, language, source }, 90_000),
+    // Long, because you may be finishing Codeforces' check before submitting.
+    send<Submitted>("submit", { contestId, index, language, source }, 6 * 60_000),
 };
 
 export function useExtension(): { status: ExtensionStatus; version: string | null } {
