@@ -4,8 +4,9 @@ import { api, type Problem, type ProblemStatistics } from "../api/codeforces";
 import { useStore } from "../app/store";
 import { cssVars, ErrorNote, Skeleton } from "../components/parts";
 import { colorOf } from "../data/bands";
-import { pathById, PATHS, type PathDef } from "../data/paths";
-import { TAG_HELP } from "../data/tags";
+import { pathById, pathIntro, PATHS, pathTitle, type PathDef } from "../data/paths";
+import { t } from "../i18n";
+import { tagHelp } from "../data/tags";
 import { useAsync } from "../hooks/useAsync";
 import { fmt } from "../lib/format";
 import { buildPath, pathProgress, type PathProgress } from "../lib/paths";
@@ -24,12 +25,12 @@ function usePaths(data?: { problems: Problem[]; problemStatistics: ProblemStatis
 /** Practice's two ways in: by level, or by path. */
 export function PracticeNav() {
   return (
-    <nav className="subnav" aria-label="Practice">
+    <nav className="subnav" aria-label={t("nav.practice")}>
       <NavLink to="/practice" className="subnav-link" end>
-        By level
+        {t("paths.byLevel")}
       </NavLink>
       <NavLink to="/paths" className="subnav-link">
-        Paths
+        {t("paths.paths")}
       </NavLink>
     </nav>
   );
@@ -47,7 +48,7 @@ export function Paths() {
     if (!def) {
       return (
         <ErrorNote>
-          There's no path called “{pathId}”. <Link to="/paths">See all paths</Link>
+          {t("paths.noPath", { id: pathId })} <Link to="/paths">{t("paths.seeAll")}</Link>
         </ErrorNote>
       );
     }
@@ -65,10 +66,9 @@ export function Paths() {
   return (
     <>
       <PracticeNav />
-      <h2>Problem paths</h2>
+      <h2>{t("paths.title")}</h2>
       <p className="sub">
-        Ten problems on one topic, from easy to a bit harder. Each step is the most-solved problem at its level, so
-        statements are clear and the tests are fair. {profile ? "" : "Enter your handle on the first tab to track your progress."}
+        {t("paths.sub")} {profile ? "" : t("paths.track")}
       </p>
       {set.error ? (
         <ErrorNote>{set.error.message}</ErrorNote>
@@ -91,18 +91,18 @@ function PathCard({ def, progress, signedIn }: { def: PathDef; progress: PathPro
   return (
     <Link className={`path-card${finished ? " done" : ""}`} to={`/paths/${def.id}`}>
       <span className="path-topic">{def.tag}</span>
-      <span className="path-title">{def.title}</span>
-      <span className="path-help">{TAG_HELP[def.tag]}</span>
+      <span className="path-title">{pathTitle(def)}</span>
+      <span className="path-help">{tagHelp(def.tag)}</span>
       <span className="path-range">
         <span style={cssVars({ "--c": colorOf(def.from) })}>{def.from}</span> →{" "}
-        <span style={cssVars({ "--c": colorOf(def.to) })}>{def.to}</span> · {progress.total} problems
+        <span style={cssVars({ "--c": colorOf(def.to) })}>{def.to}</span> · {t("paths.nProblems", { n: progress.total })}
       </span>
       {signedIn && (
         <span className="path-progress">
           <span className="path-bar" aria-hidden="true">
             <i style={cssVars({ "--p": progress.total ? progress.done / progress.total : 0 })} />
           </span>
-          {finished ? "Finished" : `${progress.done} of ${progress.total}`}
+          {finished ? t("paths.finished") : t("paths.progress", { done: progress.done, all: progress.total })}
         </span>
       )}
     </Link>
@@ -123,7 +123,7 @@ function PathDetail({
   signedIn: boolean;
 }) {
   useEffect(() => {
-    document.title = `${def.title} · Crust`;
+    document.title = `${pathTitle(def)} · Crust`;
     return () => {
       document.title = "Crust";
     };
@@ -133,17 +133,17 @@ function PathDetail({
   return (
     <div className="path">
       <div className="ws-crumbs">
-        <Link to="/paths">Paths</Link>
+        <Link to="/paths">{t("paths.paths")}</Link>
         <span aria-hidden="true">/</span>
         <span>{def.tag}</span>
       </div>
-      <h1>{def.title}</h1>
-      <p className="sub">{def.intro}</p>
+      <h1>{pathTitle(def)}</h1>
+      <p className="sub">{pathIntro(def)}</p>
       {signedIn && progress && (
         <p className="path-status">
           {progress.next == null
-            ? `All ${progress.total} solved. On to the next path!`
-            : `${progress.done} of ${progress.total} solved.`}
+            ? t("paths.allSolved", { n: progress.total })
+            : t("paths.nSolved", { done: progress.done, all: progress.total })}
         </p>
       )}
       {error ? (
@@ -166,12 +166,12 @@ function PathDetail({
                   <span>
                     <span className="pname">{p.name}</span>
                     <span className="ptags">
-                      {next ? "Next up · " : ""}
+                      {next ? `${t("paths.nextUp")} · ` : ""}
                       {p.key}
                     </span>
                   </span>
-                  <span className="psolved" title="People who solved it">
-                    {fmt(p.solvedCount)} solved
+                  <span className="psolved" title={t("common.solvedBy")}>
+                    {t("common.nSolved", { n: fmt(p.solvedCount) })}
                   </span>
                   <span className="prate" style={cssVars({ "--c": colorOf(p.rating) })}>
                     {p.rating}
@@ -182,10 +182,7 @@ function PathDetail({
           })}
         </ol>
       )}
-      <p className="hint">
-        Stuck for more than half an hour? Read the editorial, then write the solution yourself without looking. That's
-        how the idea sticks.
-      </p>
+      <p className="hint">{t("paths.stuck")}</p>
     </div>
   );
 }

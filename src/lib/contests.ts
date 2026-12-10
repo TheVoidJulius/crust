@@ -1,4 +1,5 @@
 import type { Contest } from "../api/codeforces";
+import { t, tn } from "../i18n";
 
 export interface Division {
   label: string;
@@ -12,10 +13,10 @@ export interface Division {
 /** Works out the division of a round from its name. Returns null when the name doesn't say. */
 export function divisionOf(name: string): Division | null {
   const n = name.toLowerCase();
-  if (n.includes("unrated")) return { label: "Unrated round", unrated: true };
+  if (n.includes("unrated")) return { label: t("div.unrated"), unrated: true };
   if (n.includes("div. 4")) return { label: "Div. 4", below: 1400 };
   if (n.includes("div. 3")) return { label: "Div. 3", below: 1600 };
-  if (n.includes("educational")) return { label: "Educational", below: 2100 };
+  if (n.includes("educational")) return { label: t("div.educational"), below: 2100 };
   if (n.includes("div. 1") && n.includes("div. 2")) return { label: "Div. 1 + 2" };
   if (n.includes("div. 2")) return { label: "Div. 2", below: 2100 };
   if (n.includes("div. 1")) return { label: "Div. 1", atLeast: 1900 };
@@ -35,29 +36,34 @@ export interface Fit {
  */
 export function contestFit(contest: Pick<Contest, "name">, rating: number | null | undefined): Fit {
   const d = divisionOf(contest.name);
-  if (!d) return { level: "unknown", text: "Check the announcement for who it's rated for." };
-  if (d.unrated) return { level: "practice", text: "Unrated: anyone can join for practice and your rating won't change." };
+  if (!d) return { level: "unknown", text: t("fit.unknown") };
+  if (d.unrated) return { level: "practice", text: t("fit.unrated") };
 
   const range =
-    d.atLeast != null ? `rated for ${d.atLeast} and above` : d.below != null ? `rated for under ${d.below}` : "rated for everyone";
+    d.atLeast != null
+      ? t("fit.atLeast", { r: String(d.atLeast) })
+      : d.below != null
+        ? t("fit.below", { r: String(d.below) })
+        : t("fit.everyone");
+  const head = t("fit.head", { div: d.label, range });
   const beginnerFriendly = d.below != null && d.below <= 1600;
 
   if (rating === undefined) {
     return {
       level: beginnerFriendly ? "counts" : "unknown",
-      text: `${d.label}, ${range}.${beginnerFriendly ? " A good first contest." : ""}`,
+      text: head + (beginnerFriendly ? " " + t("fit.goodFirst") : ""),
     };
   }
   const r = rating ?? 0;
   if (d.atLeast != null && r < d.atLeast) {
-    return { level: "closed", text: `${d.label}, ${range}. You can't register for this one yet.` };
+    return { level: "closed", text: `${head} ${t("fit.closed")}` };
   }
   if (d.below != null && r >= d.below) {
-    return { level: "practice", text: `${d.label}, ${range}. You can join, but it won't change your rating.` };
+    return { level: "practice", text: `${head} ${t("fit.practice")}` };
   }
   return {
     level: "counts",
-    text: `${d.label}, ${range}. This counts for you.${beginnerFriendly ? " Written with newer people in mind." : ""}`,
+    text: `${head} ${t("fit.counts")}${beginnerFriendly ? " " + t("fit.newer") : ""}`,
   };
 }
 
@@ -76,13 +82,15 @@ export function countdown(secondsLeft: number): string {
   const m = Math.floor((s % 3600) / 60);
   const sec = s % 60;
   const pad = (n: number) => String(n).padStart(2, "0");
-  return d ? `${d}d ${h}h ${m}m` : `${h}h ${pad(m)}m ${pad(sec)}s`;
+  return d
+    ? t("time.dhm", { d: String(d), h: String(h), m: String(m) })
+    : t("time.hms", { h: String(h), m: pad(m), s: pad(sec) });
 }
 
 export function durationText(seconds: number): string {
   const h = Math.floor(seconds / 3600);
   const m = Math.round((seconds % 3600) / 60);
-  const hours = h ? `${h} hour${h === 1 ? "" : "s"}` : "";
-  const mins = m ? `${m} minutes` : "";
-  return [hours, mins].filter(Boolean).join(" ") || "0 minutes";
+  const hours = h ? tn("time.hours", h) : "";
+  const mins = m ? tn("time.minutes", m) : "";
+  return [hours, mins].filter(Boolean).join(" ") || tn("time.minutes", 0);
 }

@@ -1,3 +1,5 @@
+import { tx } from "../i18n";
+
 export type Tone = "ok" | "bad" | "warn" | "muted";
 
 export interface VerdictInfo {
@@ -74,14 +76,26 @@ export const VERDICTS: readonly VerdictInfo[] = [
 
 const byCode = new Map(VERDICTS.map((v) => [v.code, v]));
 
+/** A verdict's name and help in the current language. */
 export function verdictInfo(code: string): VerdictInfo | undefined {
-  return byCode.get(code);
+  const v = byCode.get(code);
+  return (
+    v && {
+      ...v,
+      name: tx(`verdict.${v.code}`, v.name),
+      sample: tx(`verdict.${v.code}.sample`, v.sample),
+      help: tx(`verdict.${v.code}.help`, v.help),
+    }
+  );
 }
+
+/** Every verdict, in the current language. */
+export const verdictList = (): VerdictInfo[] => VERDICTS.map((v) => verdictInfo(v.code)!);
 
 /** Readable name for any verdict code, including ones not in the list. */
 export function verdictName(code: string): string {
   const known = byCode.get(code);
-  if (known) return known.name;
+  if (known) return tx(`verdict.${code}`, known.name);
   const words = code.replace(/_/g, " ").toLowerCase();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }

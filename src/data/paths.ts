@@ -1,3 +1,5 @@
+import { tx } from "../i18n";
+
 /** Problem paths: ten problems on one topic, from easy to a bit harder. The problems are picked from Codeforces' data (see lib/paths.ts). */
 export interface PathDef {
   id: string;
@@ -119,3 +121,7 @@ export const PATHS: PathDef[] = [
 ];
 
 export const pathById = (id: string) => PATHS.find((p) => p.id === id);
+
+/** A path's title and intro in the current language. */
+export const pathTitle = (p: Pick<PathDef, "id" | "title">) => tx(`path.${p.id}.title`, pathById(p.id)?.title ?? p.title);
+export const pathIntro = (p: PathDef) => tx(`path.${p.id}.intro`, p.intro);

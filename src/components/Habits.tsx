@@ -4,9 +4,7 @@ import { setWeeklyGoal, useStore } from "../app/store";
 import { useNow } from "../hooks/useNow";
 import { calendar, dayKey, MAX_GOAL, MIN_GOAL, shade, solvesPerDay, streak, weekProgress } from "../lib/habits";
 import { cssVars } from "./parts";
-
-const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short" });
-const monthFmt = new Intl.DateTimeFormat(undefined, { month: "short" });
+import { dateFmt, t, tn } from "../i18n";
 /** A month name over the first week of each month, skipping any that would crowd the one before. */
 function monthLabels(weekStarts: Date[]): string[] {
   let lastShown = -3;
@@ -16,11 +14,11 @@ function monthLabels(weekStarts: Date[]): string[] {
     const crowded = i - lastShown < 3 || (i === 0 && weekStarts.slice(1, 3).some((n) => n.getMonth() !== d.getMonth()));
     if (!starts || crowded) return "";
     lastShown = i;
-    return monthFmt.format(d);
+    return dateFmt({ month: "short" }).format(d);
   });
 }
 
-const days = (n: number) => `${n} day${n === 1 ? "" : "s"}`;
+const days = (n: number) => tn("time.days", n);
 
 /** Your streak, this week's goal, and the last 16 weeks of solving. */
 export function Habits({ subs }: { subs: Submission[] }) {
@@ -37,25 +35,21 @@ export function Habits({ subs }: { subs: Submission[] }) {
   const left = Math.max(0, week.goal - week.solved);
   return (
     <section className="habits" aria-labelledby="habits-title">
-      <h3 id="habits-title">Keep it going</h3>
+      <h3 id="habits-title">{t("habits.title")}</h3>
       <div className="habit-cards">
         <div className="habit">
-          <span className="habit-label">Streak</span>
+          <span className="habit-label">{t("habits.streak")}</span>
           <span className="habit-big">{days(run.current)}</span>
           <span className="habit-note">
-            {run.current === 0
-              ? "Solve a problem today to start one."
-              : run.today
-                ? "Solved today. See you tomorrow."
-                : "Solve one today to keep it going."}
-            {run.longest > 1 && ` Longest: ${days(run.longest)}.`}
+            {run.current === 0 ? t("habits.start") : run.today ? t("habits.today") : t("habits.keep")}
+            {run.longest > 1 && " " + t("habits.longest", { n: days(run.longest) })}
           </span>
         </div>
 
         <div className={`habit${left === 0 ? " met" : ""}`}>
-          <span className="habit-label">This week</span>
+          <span className="habit-label">{t("habits.week")}</span>
           <span className="habit-big">
-            {week.solved} <small>of {week.goal} new problems</small>
+            {week.solved} <small>{tn("habits.ofGoal", week.goal)}</small>
           </span>
           <span className="goal-bar" aria-hidden="true">
             <i style={cssVars({ "--p": Math.min(1, week.solved / week.goal) })} />
@@ -63,25 +57,26 @@ export function Habits({ subs }: { subs: Submission[] }) {
           <span className="habit-note">
             {left === 0
               ? week.weeksInARow > 1
-                ? `Goal met, ${week.weeksInARow} weeks in a row.`
-                : "Goal met. Nice work."
-              : `${left} to go, ${days(week.daysLeft)} left.${week.weeksInARow ? ` Goal met ${week.weeksInARow} week${week.weeksInARow === 1 ? "" : "s"} in a row so far.` : ""}`}
+                ? tn("habits.metRow", week.weeksInARow)
+                : t("habits.met")
+              : t("habits.toGo", { left, days: days(week.daysLeft) }) +
+                (week.weeksInARow ? " " + tn("habits.soFar", week.weeksInARow) : "")}
           </span>
-          <span className="goal-set" role="group" aria-label="Weekly goal">
-            Goal
-            <button type="button" aria-label="Lower the goal" disabled={goal <= MIN_GOAL} onClick={() => setWeeklyGoal(goal - 1)}>
+          <span className="goal-set" role="group" aria-label={t("habits.weeklyGoal")}>
+            {t("habits.goal")}
+            <button type="button" aria-label={t("habits.lower")} disabled={goal <= MIN_GOAL} onClick={() => setWeeklyGoal(goal - 1)}>
               −
             </button>
             <output aria-live="polite">{goal}</output>
-            <button type="button" aria-label="Raise the goal" disabled={goal >= MAX_GOAL} onClick={() => setWeeklyGoal(goal + 1)}>
+            <button type="button" aria-label={t("habits.raise")} disabled={goal >= MAX_GOAL} onClick={() => setWeeklyGoal(goal + 1)}>
               +
             </button>
-            a week
+            {t("habits.aWeek")}
           </span>
         </div>
       </div>
 
-      <div className="cal" role="img" aria-label="Days you solved problems over the last 16 weeks">
+      <div className="cal" role="img" aria-label={t("habits.calLabel")}>
         <div className="cal-months" aria-hidden="true">
           {monthLabels(cal.map((w) => w[0].date)).map((label, i) => (
             <span key={cal[i][0].key}>{label}</span>
@@ -94,17 +89,21 @@ export function Habits({ subs }: { subs: Submission[] }) {
                 <i
                   key={d.key}
                   className={`s${shade(d.count)}${d.future ? " future" : ""}${d.key === today ? " today" : ""}`}
-                  title={d.future ? undefined : `${dayFmt.format(d.date)}: ${d.count ? `${d.count} solved` : "nothing solved"}`}
+                  title={
+                    d.future
+                      ? undefined
+                      : `${dateFmt({ weekday: "short", day: "numeric", month: "short" }).format(d.date)}: ${d.count ? t("habits.daySolved", { n: d.count }) : t("habits.nothing")}`
+                  }
                 />
               ))}
             </div>
           ))}
         </div>
         <div className="cal-key" aria-hidden="true">
-          Less <i className="s0" />
+          {t("habits.less")} <i className="s0" />
           <i className="s1" />
           <i className="s2" />
-          <i className="s3" /> More
+          <i className="s3" /> {t("habits.more")}
         </div>
       </div>
     </section>

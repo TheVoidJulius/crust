@@ -2,10 +2,11 @@ import { api } from "../api/codeforces";
 import { ratingOf, setPractice, useStore } from "../app/store";
 import { cssVars, ErrorNote, ProblemRows, Skeleton } from "../components/parts";
 import { colorOf } from "../data/bands";
-import { STARTER_TAGS, TAG_HELP } from "../data/tags";
+import { STARTER_TAGS, tagHelp } from "../data/tags";
 import { useAsync } from "../hooks/useAsync";
 import { MAX_LEVEL, MIN_LEVEL, pickProblems, targetLevel } from "../lib/practice";
 import { PracticeNav } from "./Paths";
+import { t } from "../i18n";
 
 const clamp = (n: number) => Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, n));
 
@@ -28,21 +29,21 @@ export function Practice() {
   return (
     <>
       <PracticeNav />
-      <h2>Practice</h2>
+      <h2>{t("nav.practice")}</h2>
       <p className="sub">
         {profile
           ? level === target
-            ? `Picked for ${profile.user.handle}: a little above your rating. Popular problems come first, since many solvers usually means a clear statement and fair tests.`
-            : `Showing ${level}. Your suggested level is ${target}.`
-          : "Popular problems at each difficulty. Enter your handle on the first tab to get a level picked for you and hide what you've solved."}
+            ? t("practice.picked", { handle: profile.user.handle })
+            : t("practice.showing", { level: String(level), target: String(target) })
+          : t("practice.anon")}
       </p>
 
       <div className="controls">
-        <div className="stepper" role="group" aria-label="Difficulty">
-          <span className="stepper-label">Difficulty</span>
+        <div className="stepper" role="group" aria-label={t("practice.difficulty")}>
+          <span className="stepper-label">{t("practice.difficulty")}</span>
           <button
             type="button"
-            aria-label="Easier problems"
+            aria-label={t("practice.easier")}
             disabled={level <= MIN_LEVEL}
             onClick={() => setPractice({ level: clamp(level - 100) })}
           >
@@ -53,7 +54,7 @@ export function Practice() {
           </output>
           <button
             type="button"
-            aria-label="Harder problems"
+            aria-label={t("practice.harder")}
             disabled={level >= MAX_LEVEL}
             onClick={() => setPractice({ level: clamp(level + 100) })}
           >
@@ -67,22 +68,22 @@ export function Practice() {
             disabled={!profile}
             onChange={(e) => setPractice({ hideSolved: e.target.checked })}
           />{" "}
-          Hide problems I've solved
+          {t("practice.hideSolved")}
         </label>
       </div>
 
-      <div className="chips" role="group" aria-label="Topic">
+      <div className="chips" role="group" aria-label={t("practice.topic")}>
         <button type="button" className="chip" aria-pressed={tag === null} onClick={() => setPractice({ tag: null })}>
-          Any topic
+          {t("practice.anyTopic")}
         </button>
-        {STARTER_TAGS.map((t) => (
-          <button key={t} type="button" className="chip" aria-pressed={tag === t} onClick={() => setPractice({ tag: t })}>
-            {t}
+        {STARTER_TAGS.map((name) => (
+          <button key={name} type="button" className="chip" aria-pressed={tag === name} onClick={() => setPractice({ tag: name })}>
+            {name}
           </button>
         ))}
       </div>
       <p className="taghelp" aria-live="polite">
-        {tag ? (TAG_HELP[tag] ?? "") : "Pick a topic to see what it means and practise just that."}
+        {tag ? tagHelp(tag) : t("practice.pickTopic")}
       </p>
 
       {set.error ? (
@@ -93,9 +94,9 @@ export function Practice() {
         <ProblemRows problems={picked} />
       ) : (
         <div className="empty">
-          <p>No unsolved problems here{tag ? ` for ${tag}` : ""}. Nice work.</p>
+          <p>{tag ? t("practice.noneTag", { tag }) : t("practice.none")}</p>
           <button type="button" className="btn quiet" onClick={() => setPractice({ level: clamp(level + 100) })}>
-            Try {level + 100}
+            {t("practice.try", { level: String(level + 100) })}
           </button>
         </div>
       )}

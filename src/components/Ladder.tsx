@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useEffect, useState, type CSSProperties } from "react";
 import { ratingOf, useStore } from "../app/store";
 import { BANDS, bandOf, colorOf, ladderPosition, rungHeights } from "../data/bands";
@@ -26,7 +27,7 @@ export function Ladder() {
 
   const top = BANDS[BANDS.length - 1];
   return (
-    <aside className="rail" aria-label="Codeforces rating ladder">
+    <aside className="rail" aria-label={t("ladder.label")}>
       <div className="ladder">
         {here && (
           <div
@@ -48,19 +49,19 @@ export function Ladder() {
           </div>
         ))}
         {rating != null && (
-          <div className="marker" style={vars({ "--pos": markerPos })} aria-label={`You are at ${rating}`}>
+          <div className="marker" style={vars({ "--pos": markerPos })} aria-label={t("ladder.youAt", { r: String(rating) })}>
             <span>{rating}</span>
           </div>
         )}
       </div>
       <p className="rail-note">
         {!user ? (
-          "Every account starts unrated. Your first rated contest puts you on the ladder."
+          t("ladder.none")
         ) : user.rating == null ? (
-          "You're not on the ladder yet. One rated contest puts you there."
+          t("ladder.unrated")
         ) : user.maxRating != null ? (
           <>
-            Your best: <b style={{ color: colorOf(user.maxRating) }}>{user.maxRating}</b>, {bandOf(user.maxRating).name}.
+            {t("ladder.best")} <b style={{ color: colorOf(user.maxRating) }}>{user.maxRating}</b>, {bandOf(user.maxRating).name}.
           </>
         ) : null}
       </p>

@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { failed, type RunResult } from "./types";
 
 /**
@@ -53,7 +54,7 @@ export async function runCpp(code: string, input: string, signal?: AbortSignal):
     });
   } catch (err) {
     if ((err as Error).name === "AbortError") throw err;
-    return failed(`Couldn't reach ${CPP_SERVICE.name} to run C++. Check your internet connection and try again.`);
+    return failed(t("err.cppOffline", { service: CPP_SERVICE.name }));
   }
   if (res.status === 429) return failed(`${CPP_SERVICE.name} is busy. Wait a minute and run again.`);
   if (!res.ok) return failed(`${CPP_SERVICE.name} couldn't run the code right now (error ${res.status}). Try again soon.`);
@@ -71,7 +72,7 @@ export async function runCpp(code: string, input: string, signal?: AbortSignal):
     timeMs: r.execTime == null ? undefined : Number(r.execTime),
   };
   if (r.timedOut) return { ...result, status: "timeout" };
-  if (!r.didExecute) return { ...result, status: "failed", stderr: result.stderr || "The program didn't run." };
+  if (!r.didExecute) return { ...result, status: "failed", stderr: result.stderr || t("err.didntRun") };
   if (r.code !== 0) return { ...result, status: "runtime-error" };
   return result;
 }

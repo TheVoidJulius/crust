@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { runCpp } from "./cpp";
 import JsWorker from "./js.worker?worker";
 import PythonWorker from "./python.worker?worker";
@@ -52,7 +53,7 @@ class WorkerRunner {
             worker.removeEventListener("message", listen);
           };
           worker.addEventListener("message", listen);
-          worker.addEventListener("error", () => reject(new Error("The Python runner couldn't start.")), { once: true });
+          worker.addEventListener("error", () => reject(new Error(t("err.pyStart"))), { once: true });
         })
       : Promise.resolve();
     this.ready.catch(() => this.stop());
@@ -114,7 +115,7 @@ export async function runOnce(
   onPhase?: (phase: Phase) => void,
 ): Promise<RunResult> {
   const limit = RUNNABLE[language]?.limitMs;
-  if (!limit) return failed("Crust can't run this language yet.");
+  if (!limit) return failed(t("err.cantRunLang"));
   if (language === "cpp") {
     onPhase?.("running");
     const timeout = AbortSignal.timeout(limit);
@@ -135,7 +136,7 @@ export async function runOnce(
     if ((err as Error).name === "AbortError") throw err;
     return failed(
       language === "python"
-        ? `Python couldn't load: ${(err as Error).message}. Check your internet connection and try again.`
+        ? t("err.pyLoad", { message: (err as Error).message })
         : String((err as Error).message),
     );
   }

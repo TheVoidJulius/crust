@@ -1,3 +1,4 @@
+import { t, tn } from "../i18n";
 import type { Contest } from "../api/codeforces";
 
 /**
@@ -55,10 +56,10 @@ const duration = (seconds: number) => {
 
 const alarmText = (minutes: number) =>
   minutes >= 1440 && minutes % 1440 === 0
-    ? `${minutes / 1440} day${minutes === 1440 ? "" : "s"}`
+    ? tn("time.days", minutes / 1440)
     : minutes >= 60 && minutes % 60 === 0
-      ? `${minutes / 60} hour${minutes === 60 ? "" : "s"}`
-      : `${minutes} minutes`;
+      ? tn("time.hours", minutes / 60)
+      : tn("time.minutes", minutes);
 
 export function contestsToIcs(contests: Contest[], opts: ReminderOptions = {}): string {
   const { alarms = DEFAULT_ALARMS, note, now = new Date() } = opts;
@@ -66,7 +67,7 @@ export function contestsToIcs(contests: Contest[], opts: ReminderOptions = {}): 
   for (const c of contests) {
     if (c.startTimeSeconds == null) continue;
     const url = `https://codeforces.com/contests/${c.id}`;
-    const description = [note?.(c), `Register: https://codeforces.com/contestRegistration/${c.id}`, `Contest: ${url}`]
+    const description = [note?.(c), `${t("ics.register")} https://codeforces.com/contestRegistration/${c.id}`, `${t("ics.contest")} ${url}`]
       .filter(Boolean)
       .join("\n");
     lines.push(
@@ -83,7 +84,7 @@ export function contestsToIcs(contests: Contest[], opts: ReminderOptions = {}): 
       lines.push(
         "BEGIN:VALARM",
         "ACTION:DISPLAY",
-        `DESCRIPTION:${icsText(`${c.name} starts in ${alarmText(m)}`)}`,
+        `DESCRIPTION:${icsText(t("ics.startsIn", { name: c.name, when: alarmText(m) }))}`,
         `TRIGGER:-PT${m}M`,
         "END:VALARM",
       );

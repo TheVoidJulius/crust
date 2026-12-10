@@ -1,3 +1,5 @@
+import { tx } from "../i18n";
+
 /** One-line, beginner-friendly explanations of Codeforces problem tags. */
 export const TAG_HELP: Record<string, string> = {
   implementation: "Do exactly what the statement says. The challenge is careful coding, not a clever idea.",
@@ -35,3 +37,6 @@ export const STARTER_TAGS = [
   "binary search",
   "dp",
 ] as const;
+
+/** A topic's one-line explanation in the current language ("" if there isn't one). */
+export const tagHelp = (tag: string): string => (TAG_HELP[tag] ? tx(`tag.${tag}`, TAG_HELP[tag]) : "");

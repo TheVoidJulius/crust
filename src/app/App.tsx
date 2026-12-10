@@ -3,21 +3,23 @@ import { Link, NavLink, Outlet, useLocation, useMatch } from "react-router";
 import { Ladder, useAccent } from "../components/Ladder";
 import { toggleTheme, useTheme } from "./theme";
 import { signOut, useStore } from "./store";
+import { LANGUAGES, setLang, t, useLang, type Lang } from "../i18n";
+import type { MessageKey } from "../i18n/en";
 
-const TABS = [
+const TABS: Array<{ to: string; label: MessageKey; className?: string; icon: React.ReactNode }> = [
   {
     to: "/",
-    label: "Your climb",
+    label: "nav.climb",
     icon: <path d="M7 3v18M17 3v18M7 8h10M7 13h10M7 18h10" />,
   },
   {
     to: "/practice",
-    label: "Practice",
+    label: "nav.practice",
     icon: <path d="M8 6l-5 6 5 6M16 6l5 6-5 6" />,
   },
   {
     to: "/contests",
-    label: "Contests",
+    label: "nav.contests",
     icon: (
       <>
         <rect x="3.5" y="5" width="17" height="15" rx="2" />
@@ -27,7 +29,7 @@ const TABS = [
   },
   {
     to: "/learn",
-    label: "Learn the ropes",
+    label: "nav.learn",
     className: "tab-learn",
     icon: <path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z M12 6v13.5" />,
   },
@@ -41,6 +43,25 @@ export function Logo() {
       <path d="M52 28H90a9 9 0 0 1 0 18H60L44 58V70L60 82H90a9 9 0 0 1 0 18H52L30 78V50Z" fill="var(--paper)" />
       <path d="M52 28L56 49L30 68.5V50Z" fill="var(--paper)" opacity=".6" />
     </svg>
+  );
+}
+
+function LanguagePicker() {
+  const lang = useLang();
+  return (
+    <label className="lang-pick">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
+      </svg>
+      <select value={lang} onChange={(e) => void setLang(e.target.value as Lang)} aria-label={t("nav.language")}>
+        {LANGUAGES.map((l) => (
+          <option key={l.code} value={l.code} lang={l.code}>
+            {l.name}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -64,26 +85,26 @@ export function App() {
   return (
     <>
       <a className="skip" href="#main">
-        Skip to content
+        {t("nav.skip")}
       </a>
       <header className="top">
-        <Link className="brand" to="/" aria-label="Crust home">
+        <Link className="brand" to="/" aria-label={t("nav.home")}>
           <Logo />
           Crust
         </Link>
-        <nav className="tabs" aria-label="Sections">
-          {TABS.map((t) => (
+        <nav className="tabs" aria-label={t("nav.sections")}>
+          {TABS.map((tab) => (
             <NavLink
-              key={t.to}
-              to={t.to}
+              key={tab.to}
+              to={tab.to}
               end
               // Pages under a tab keep that tab lit: problems under Practice, contest mode under Contests.
-              className={[t.className, t.to === lit && "current"].filter(Boolean).join(" ")}
+              className={[tab.className, tab.to === lit && "current"].filter(Boolean).join(" ")}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
-                {t.icon}
+                {tab.icon}
               </svg>
-              <span>{t.label}</span>
+              <span>{t(tab.label)}</span>
             </NavLink>
           ))}
         </nav>
@@ -92,16 +113,17 @@ export function App() {
             <>
               <span className="handle-name">{user.handle}</span>
               <button type="button" onClick={signOut}>
-                Switch
+                {t("nav.switch")}
               </button>
             </>
           )}
         </div>
+        <LanguagePicker />
         <button
           className="theme-toggle"
           type="button"
           onClick={toggleTheme}
-          aria-label={theme === "day" ? "Switch to night theme" : "Switch to day theme"}
+          aria-label={theme === "day" ? t("nav.toNight") : t("nav.toDay")}
         >
           <svg className="sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4.5" />
@@ -130,14 +152,14 @@ export function App() {
 
       <footer className="foot" hidden={fullBleed}>
         <span>
-          Crust is open source and isn't affiliated with Codeforces. Data comes from the public{" "}
+          {t("foot.about")}{" "}
           <a href="https://codeforces.com/apiHelp" target="_blank" rel="noopener">
-            Codeforces API
+            {t("foot.api")}
           </a>
-          .
+          {t("foot.end")}
         </span>
         <a href="https://github.com/TheVoidJulius/crust" target="_blank" rel="noopener">
-          Source on GitHub
+          {t("foot.source")}
         </a>
       </footer>
     </>

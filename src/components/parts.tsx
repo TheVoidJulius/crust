@@ -5,6 +5,7 @@ import { colorOf } from "../data/bands";
 import { useNow } from "../hooks/useNow";
 import { contestFit, countdown, durationText, type FitLevel } from "../lib/contests";
 import { fmt } from "../lib/format";
+import { dateFmt, t } from "../i18n";
 import { contestsToIcs, downloadIcs, icsFileName } from "../lib/ics";
 import { visibleTags, type PickedProblem } from "../lib/practice";
 
@@ -12,7 +13,7 @@ export const cssVars = (v: Record<string, string | number>) => v as CSSPropertie
 
 export function Skeleton({ rows = 6 }: { rows?: number }) {
   return (
-    <div className="skeleton" aria-label="Loading">
+    <div className="skeleton" aria-label={t("common.loading")}>
       {Array.from({ length: rows }, (_, i) => (
         <i key={i} />
       ))}
@@ -37,10 +38,10 @@ export function ProblemRows({ problems, compact = false }: { problems: PickedPro
           <span className="pcode">{p.key}</span>
           <span>
             <span className="pname">{p.name}</span>
-            <span className="ptags">{visibleTags(p.tags).join(", ") || "no topic listed"}</span>
+            <span className="ptags">{visibleTags(p.tags).join(", ") || t("common.noTopic")}</span>
           </span>
-          <span className="psolved" title="People who solved it">
-            {fmt(p.solvedCount)} solved
+          <span className="psolved" title={t("common.solvedBy")}>
+            {t("common.nSolved", { n: fmt(p.solvedCount) })}
           </span>
           <span className="prate" style={cssVars({ "--c": colorOf(p.rating) })}>
             {p.rating}
@@ -55,7 +56,7 @@ export function ProblemRows({ problems, compact = false }: { problems: PickedPro
 export function Countdown({ start }: { start: number }) {
   const now = useNow();
   const left = start - now / 1000;
-  return <div className={`count${left > 0 && left < 3600 ? " soon" : ""}`}>{left > 0 ? countdown(left) : "Started"}</div>;
+  return <div className={`count${left > 0 && left < 3600 ? " soon" : ""}`}>{left > 0 ? countdown(left) : t("contest.started")}</div>;
 }
 
 const FIT_COLOR: Record<FitLevel, string> = {
@@ -65,16 +66,11 @@ const FIT_COLOR: Record<FitLevel, string> = {
   unknown: "var(--r-unrated)",
 };
 
-const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: "short" });
-const monFmt = new Intl.DateTimeFormat(undefined, { month: "short" });
-const timeFmt = new Intl.DateTimeFormat(undefined, { weekday: "long", hour: "numeric", minute: "2-digit" });
-export const longDateFmt = new Intl.DateTimeFormat(undefined, {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  hour: "numeric",
-  minute: "2-digit",
-});
+const dayFmt = () => dateFmt({ weekday: "short" });
+const monFmt = () => dateFmt({ month: "short" });
+const timeFmt = () => dateFmt({ weekday: "long", hour: "numeric", minute: "2-digit" });
+/** "Saturday, 14 December, 17:35" in the current language. */
+export const longDate = (d: Date) => dateFmt({ weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }).format(d);
 
 export function ContestRow({ contest, rating }: { contest: Contest; rating: number | null | undefined }) {
   const start = new Date(contest.startTimeSeconds! * 1000);
@@ -82,14 +78,14 @@ export function ContestRow({ contest, rating }: { contest: Contest; rating: numb
   return (
     <article className="crow">
       <div className="date-tile" aria-hidden="true">
-        <span className="dow">{dayFmt.format(start)}</span>
+        <span className="dow">{dayFmt().format(start)}</span>
         <span className="day">{start.getDate()}</span>
-        <span className="mon">{monFmt.format(start)}</span>
+        <span className="mon">{monFmt().format(start)}</span>
       </div>
       <div>
         <h3>{contest.name}</h3>
         <div className="when">
-          {timeFmt.format(start)}, {durationText(contest.durationSeconds)}
+          {timeFmt().format(start)}, {durationText(contest.durationSeconds)}
         </div>
         <div className="fit" style={cssVars({ "--c": FIT_COLOR[fit.level] })}>
           {fit.text}
@@ -99,7 +95,7 @@ export function ContestRow({ contest, rating }: { contest: Contest; rating: numb
         <Countdown start={contest.startTimeSeconds!} />
         {fit.level !== "closed" && (
           <a className="btn quiet" href={links.contestRegistration(contest.id)} target="_blank" rel="noopener">
-            Register
+            {t("contest.register")}
           </a>
         )}
         <span className="cside-links">
@@ -110,10 +106,10 @@ export function ContestRow({ contest, rating }: { contest: Contest; rating: numb
               downloadIcs(icsFileName(contest.name), contestsToIcs([contest], { note: () => fit.text }))
             }
           >
-            Add to calendar
+            {t("contest.addCal")}
           </button>
           <Link className="cm-link" to={`/contest/${contest.id}`}>
-            Contest mode
+            {t("contest.mode")}
           </Link>
         </span>
       </div>

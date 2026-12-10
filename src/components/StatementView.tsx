@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useEffect, useRef } from "react";
 import type { Statement } from "../lib/statement";
 
@@ -53,36 +54,36 @@ function Html({ html }: { html: string }) {
 export function StatementView({ statement, url }: { statement: Statement; url: string }) {
   const s = statement;
   return (
-    <article className="statement" aria-label="Problem statement">
+    <article className="statement" aria-label={t("ws.statement")}>
       <div className="st-limits">
         {s.timeLimit && <span>⏱ {s.timeLimit}</span>}
         {s.memoryLimit && <span>💾 {s.memoryLimit}</span>}
         <a href={url} target="_blank" rel="noopener">
-          On Codeforces
+          {t("cm.onCf")}
         </a>
       </div>
       {s.legend && <Html html={s.legend} />}
       {s.input && (
         <>
-          <h3>Input</h3>
+          <h3>{t("st.input")}</h3>
           <Html html={s.input} />
         </>
       )}
       {s.output && (
         <>
-          <h3>Output</h3>
+          <h3>{t("st.output")}</h3>
           <Html html={s.output} />
         </>
       )}
       {s.interaction && (
         <>
-          <h3>Interaction</h3>
+          <h3>{t("st.interaction")}</h3>
           <Html html={s.interaction} />
         </>
       )}
       {s.note && (
         <>
-          <h3>Note</h3>
+          <h3>{t("st.note")}</h3>
           <Html html={s.note} />
         </>
       )}

@@ -1,3 +1,5 @@
+import { t } from "../i18n";
+
 export type StepId = "account" | "solve" | "guide" | "round";
 
 export interface Step {
@@ -21,10 +23,10 @@ export interface Progress {
  */
 export function firstSteps(p: Progress): Step[] {
   return [
-    { id: "account", title: "Make a Codeforces account", done: true },
-    { id: "solve", title: "Solve your first problem", done: p.hasSolved },
-    { id: "guide", title: "Learn how a contest works", done: p.readGuide },
-    { id: "round", title: "Play your first rated round", done: p.hasRated },
+    { id: "account", title: t("steps.account"), done: true },
+    { id: "solve", title: t("steps.solve"), done: p.hasSolved },
+    { id: "guide", title: t("steps.guide"), done: p.readGuide },
+    { id: "round", title: t("steps.round"), done: p.hasRated },
   ];
 }
 

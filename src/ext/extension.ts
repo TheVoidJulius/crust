@@ -1,3 +1,4 @@
+import { t } from "../i18n";
 import { useSyncExternalStore } from "react";
 
 /**
@@ -75,7 +76,7 @@ function send<T>(type: string, payload: unknown, timeoutMs: number): Promise<T> 
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(() => {
       pending.delete(id);
-      reject(new Error("The Crust extension didn't answer. Reload the page and try again."));
+      reject(new Error(t("err.extSilent")));
     }, timeoutMs);
     pending.set(id, {
       resolve: (v) => (clearTimeout(timer), resolve(v as T)),
