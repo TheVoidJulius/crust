@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Crust for Codeforces",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shows Codeforces problem statements inside Crust and submits your code through your own Codeforces login.",
   "minimum_chrome_version": "116",
   "background": {

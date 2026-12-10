@@ -9,7 +9,7 @@ newcomer has:
 - **Where am I?** Your rank on the rating ladder, how many points to the next one, and your rating graph.
 - **What should I solve next?** Popular problems just above your level, with each topic explained in plain words.
 - **How do I solve it?** Open any problem in Crust's editor: C++, Python, Java and more, with your draft saved as you type. Run it on the examples and see which pass. With the [Crust extension](extension/), read the statement right there and submit in one click.
-- **Which contest can I join?** Upcoming rounds with countdowns in your time zone, and whether each one counts for your rating.
+- **Which contest can I join?** Upcoming rounds with countdowns in your time zone, and whether each one counts for your rating. Contest mode puts a round's problems, its clock and what you've solved on one screen, live or as a timed run of a past round.
 
 It comes in a day and a night theme, works on phones, and is useful even before you
 enter a handle: the landing page shows the next round for newcomers and three easy
@@ -71,7 +71,7 @@ and verdicts stay on Codeforces.
 - [x] Run your code on the examples: Python and JavaScript in the browser, C++ through Compiler Explorer
 - [x] Crust browser extension: statements inside Crust, and Submit through your own Codeforces login with live verdicts
 - [ ] Publish the extension on the Chrome Web Store and Firefox Add-ons
-- [ ] Contest mode: problem list, timer and solved status in one screen
+- [x] Contest mode: problem list, timer and solved status in one screen, plus timed runs of past contests
 - [ ] Problem paths: short curated sequences per topic (first ten greedy problems, and so on)
 - [ ] Streaks and a weekly goal, stored locally
 - [ ] Contest reminders as a calendar file download

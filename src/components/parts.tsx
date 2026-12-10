@@ -101,6 +101,9 @@ export function ContestRow({ contest, rating }: { contest: Contest; rating: numb
             Register
           </a>
         )}
+        <Link className="cm-link" to={`/contest/${contest.id}`}>
+          Contest mode
+        </Link>
       </div>
     </article>
   );

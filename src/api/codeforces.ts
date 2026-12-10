@@ -125,6 +125,21 @@ export const api = {
     ),
   contests: () => cached("contests", () => call<Contest[]>("contest.list", { gym: false })),
   ratingChanges: (contestId: number) => call<RatingChange[]>("contest.ratingChanges", { contestId }),
+  /**
+   * A contest's problems, once it has started. They come from the problem list when it has them;
+   * a live or brand-new round needs its standings, which Codeforces only sends whole (megabytes).
+   */
+  contestProblems: (contestId: number) =>
+    cached(`problems:${contestId}`, async () => {
+      const listed = (await api.problemset()).problems.filter((p) => p.contestId === contestId);
+      const problems = listed.length
+        ? listed
+        : (await call<{ problems: Problem[] }>("contest.standings", { contestId })).problems;
+      return [...problems].sort((a, b) => a.index.localeCompare(b.index, "en", { numeric: true }));
+    }),
+  /** One person's submissions in one contest. */
+  contestSubmissions: (contestId: number, handle: string) =>
+    call<Submission[]>("contest.status", { contestId, handle, from: 1, count: 500 }),
 };
 
 export const problemKey = (p: { contestId?: number; index: string }) => `${p.contestId ?? ""}${p.index}`;
@@ -133,6 +148,8 @@ export const links = {
   register: "https://codeforces.com/register",
   problem: (p: Problem) => `https://codeforces.com/problemset/problem/${p.contestId}/${p.index}`,
   contestRegistration: (id: number) => `https://codeforces.com/contestRegistration/${id}`,
+  contest: (id: number) => `https://codeforces.com/contest/${id}`,
+  virtual: (id: number) => `https://codeforces.com/contest/${id}/virtual`,
   apiHelp: "https://codeforces.com/apiHelp",
   submission: (contestId: number, id: number) => `https://codeforces.com/contest/${contestId}/submission/${id}`,
 };

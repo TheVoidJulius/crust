@@ -61,7 +61,15 @@ async function getProblem({ contestId, index }) {
 // ---------- Submitting ----------
 
 async function submit({ contestId, index, language, source }, crustTab) {
-  const tab = await chrome.tabs.create({ url: `${CF}/contest/${contestId}/submit`, active: false });
+  // Opened in front, right beside Crust: Codeforces' anti-bot check runs while you can see it
+  // (it often passes by itself when the tab is visible), and the tab closes once you've submitted.
+  const tab = await chrome.tabs.create({
+    url: `${CF}/contest/${contestId}/submit`,
+    active: true,
+    index: crustTab.index + 1,
+    openerTabId: crustTab.id,
+    windowId: crustTab.windowId,
+  });
   const tabId = tab.id;
   let keepTab = false;
   try {
@@ -112,6 +120,7 @@ async function submit({ contestId, index, language, source }, crustTab) {
       }
       throw new Error(errors || "Codeforces didn't accept the submission. Try submitting on codeforces.com.");
     }
+    await focusTab(crustTab).catch(() => {});
     return done();
   } catch (err) {
     if (err instanceof HandedOver) keepTab = err.keepTab;
@@ -204,7 +213,11 @@ function fillAndSubmit(index, programTypeId, source, press) {
   }
   const form = textarea.closest("form");
   if (!press) {
-    textarea.scrollIntoView({ block: "center" });
+    // Put the check (or, failing that, the Submit button) where you can see it.
+    const check = document.querySelector(
+      '.cf-turnstile, iframe[src*="challenges.cloudflare.com"], .g-recaptcha, .h-captcha, input[type="submit"]',
+    );
+    (check ?? textarea).scrollIntoView({ block: "center" });
     return;
   }
   const button = form?.querySelector('input[type="submit"], button[type="submit"]');
