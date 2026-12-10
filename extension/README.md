@@ -26,12 +26,13 @@ extension's card.
   and only talks to `codeforces.com`.
 - **Statements:** it fetches the problem page with your Codeforces login and hands the HTML to
   Crust, which strips everything except plain formatting before showing it.
-- **Submitting:** it opens Codeforces' own submit page in a background tab, fills in the problem,
-  language and code, and presses Submit. Then it closes the tab. Crust follows the verdict through
-  the public Codeforces API.
+- **Submitting:** it opens Codeforces' own submit page in a tab beside Crust, fills in the problem,
+  language and code, and presses Submit. Then it closes the tab and takes you back to Crust, which
+  follows the verdict through the public Codeforces API.
 - It never sees or stores your password, and it keeps no data of its own.
-- If Codeforces asks you to prove you're a person, the extension brings that tab forward for you
-  to finish. It never tries to get past those checks itself.
+- If Codeforces asks you to prove you're a person, the form is already filled in and the check is
+  in front of you: finish it and press Submit. The extension never tries to get past those checks
+  itself.
 
 Every request from the page is checked in [`lib/validate.js`](lib/validate.js): a page can only ask
 for a ping, one problem's statement, or one submission of at most 64 KB of code.

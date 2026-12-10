@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useParams } from "react-router";
 import { api, links, problemKey, type Problem } from "../api/codeforces";
 import { useStore } from "../app/store";
 import { cssVars } from "../components/parts";
@@ -85,6 +85,8 @@ function useDraft(key: string) {
 }
 
 function ProblemWorkspace({ contestId, index }: { contestId: number; index: string }) {
+  // Opened from contest mode: the way back goes to the contest.
+  const fromContest = (useLocation().state as { contest?: { id: number; name: string } } | null)?.contest;
   const key = `${contestId}${index}`;
   const set = useAsync(api.problemset, []);
   const problem: Problem =
@@ -238,7 +240,15 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
     <div className="ws" style={cssVars({ "--split": split.ratio })} ref={split.container}>
       <aside className="ws-brief" aria-label="Problem">
         <div className="ws-crumbs">
-          <Link to="/practice">Practice</Link>
+          {fromContest ? (
+            <>
+              <Link to="/contests">Contests</Link>
+              <span aria-hidden="true">/</span>
+              <Link to={`/contest/${fromContest.id}`}>{fromContest.name}</Link>
+            </>
+          ) : (
+            <Link to="/practice">Practice</Link>
+          )}
           <span aria-hidden="true">/</span>
           <span>{key}</span>
         </div>

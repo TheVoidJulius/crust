@@ -47,9 +47,12 @@ export function App() {
   useAccent();
   const theme = useTheme();
   const user = useStore((s) => s.profile?.user);
-  const { pathname } = useLocation();
+  const { pathname, state } = useLocation();
   // The problem page uses the whole window: no ladder, no footer.
   const fullBleed = useMatch("/problem/*") != null;
+  // A problem opened from contest mode, and contest mode itself, belong to Contests.
+  const inContest = useMatch("/contest/*") != null || (fullBleed && (state as { contest?: unknown } | null)?.contest != null);
+  const lit = inContest ? "/contests" : fullBleed ? "/practice" : null;
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
@@ -71,8 +74,8 @@ export function App() {
               key={t.to}
               to={t.to}
               end
-              // The problem page belongs to Practice, so that tab stays lit there.
-              className={[t.className, t.to === "/practice" && fullBleed && "current"].filter(Boolean).join(" ")}
+              // Pages under a tab keep that tab lit: problems under Practice, contest mode under Contests.
+              className={[t.className, t.to === lit && "current"].filter(Boolean).join(" ")}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 {t.icon}

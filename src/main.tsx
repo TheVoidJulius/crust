@@ -6,6 +6,7 @@ import { migrateStorage } from "./app/storage";
 import { loadHandle, savedHandle } from "./app/store";
 import { setupTheme } from "./app/theme";
 import { Climb } from "./pages/Climb";
+import { ContestMode } from "./pages/ContestMode";
 import { Contests } from "./pages/Contests";
 import { Learn } from "./pages/Learn";
 import { Practice } from "./pages/Practice";
@@ -27,6 +28,7 @@ const router = createHashRouter([
       { path: "practice", element: <Practice /> },
       { path: "contests", element: <Contests /> },
       { path: "learn", element: <Learn /> },
+      { path: "contest/:contestId", element: <ContestMode /> },
       {
         // The editor is big, so it loads only when a problem is opened.
         path: "problem/:contestId/:index",
