@@ -53,7 +53,8 @@ export function App() {
   const fullBleed = useMatch("/problem/*") != null;
   // A problem opened from contest mode, and contest mode itself, belong to Contests.
   const inContest = useMatch("/contest/*") != null || (fullBleed && (state as { contest?: unknown } | null)?.contest != null);
-  const lit = inContest ? "/contests" : fullBleed ? "/practice" : null;
+  const inPaths = useMatch("/paths/*") != null;
+  const lit = inContest ? "/contests" : fullBleed || inPaths ? "/practice" : null;
 
   useEffect(() => {
     window.scrollTo({ top: 0 });

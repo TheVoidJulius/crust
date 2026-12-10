@@ -5,6 +5,7 @@ import { colorOf } from "../data/bands";
 import { STARTER_TAGS, TAG_HELP } from "../data/tags";
 import { useAsync } from "../hooks/useAsync";
 import { MAX_LEVEL, MIN_LEVEL, pickProblems, targetLevel } from "../lib/practice";
+import { PracticeNav } from "./Paths";
 
 const clamp = (n: number) => Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, n));
 
@@ -26,6 +27,7 @@ export function Practice() {
 
   return (
     <>
+      <PracticeNav />
       <h2>Practice</h2>
       <p className="sub">
         {profile
