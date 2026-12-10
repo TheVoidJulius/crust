@@ -3,15 +3,22 @@ import { Link, useParams } from "react-router";
 import { api, links, problemKey, type Problem } from "../api/codeforces";
 import { useStore } from "../app/store";
 import { cssVars } from "../components/parts";
+import { ExtensionSetup } from "../components/ExtensionSetup";
 import { RunPanel, type RunState } from "../components/RunPanel";
+import { StatementView } from "../components/StatementView";
+import { SubmitStatus } from "../components/SubmitStatus";
 import { colorOf } from "../data/bands";
 import { LANGUAGES, languageById } from "../data/languages";
 import { TAG_HELP } from "../data/tags";
 import { CodeEditor, monaco, type Shortcut } from "../editor/CodeEditor";
+import { useExtension } from "../ext/extension";
 import { useAsync } from "../hooks/useAsync";
 import { useNow } from "../hooks/useNow";
-import { codeFor, loadDraft, saveDraft, type Draft, type TestCase } from "../lib/drafts";
+import { useStatement } from "../hooks/useStatement";
+import { useSubmission } from "../hooks/useSubmission";
+import { codeFor, isEmptyDraft, loadDraft, saveDraft, type Draft, type TestCase } from "../lib/drafts";
 import { fmt } from "../lib/format";
+import { sameSamples } from "../lib/statement";
 import { canRun, runOnce } from "../run/runner";
 
 const SPLIT_KEY = "crust.split";
@@ -94,12 +101,6 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
   const code = codeFor(draft);
   const [toast, setToast] = useState<{ text: string; link?: boolean } | null>(null);
 
-  useEffect(() => {
-    document.title = `${key}. ${problem.name} · Crust`;
-    return () => {
-      document.title = "Crust";
-    };
-  }, [key, problem.name]);
 
   useEffect(() => {
     if (!toast) return;
@@ -111,6 +112,41 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
   const draftRef = useRef(draft);
   draftRef.current = draft;
   const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
+
+  // With the extension: the statement right here, and submitting from Crust.
+  const ext = useExtension();
+  const { state: statement, retry: retryStatement } = useStatement(contestId, index, ext.status);
+  const samples = statement.status === "ready" ? statement.statement.samples : null;
+  // Fill in the examples from the statement when you haven't typed any of your own.
+  useEffect(() => {
+    if (!samples?.length) return;
+    const blank = draftRef.current.tests.every((t) => !t.input.trim() && !t.expected.trim());
+    if (blank) update((d) => ({ ...d, tests: samples.map((t) => ({ ...t })) }));
+  }, [samples, update]);
+
+  // New contests aren't in the problem list yet; the statement still knows the name.
+  const listed = set.data?.problems.some((p) => p.contestId === contestId && p.index === index) ?? false;
+  const statementName =
+    statement.status === "ready" ? statement.statement.title.replace(/^[A-Z][0-9]?\.\s*/, "") : "";
+  const name = listed || !statementName ? problem.name : statementName;
+  useEffect(() => {
+    document.title = `${key}. ${name} · Crust`;
+    return () => {
+      document.title = "Crust";
+    };
+  }, [key, name]);
+
+  const submission = useSubmission(contestId, index);
+  const submitHere = useCallback(() => {
+    flush();
+    const d = draftRef.current;
+    const lang = languageById(d.language);
+    if (isEmptyDraft({ ...d, tests: [] })) {
+      setToast({ text: `That's still the ${lang.name} starter code. Write your solution first.` });
+      return;
+    }
+    void submission.submit(lang.id, codeFor(d));
+  }, [flush, submission]);
 
   const copyAndOpen = useCallback(async () => {
     flush();
@@ -189,7 +225,10 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
         setToast({ text: "Saved in this browser." });
       },
     },
-    { keys: monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.Enter, run: copyAndOpen },
+    {
+      keys: monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.Enter,
+      run: () => (ext.status === "ready" ? submission.busy || submitHere() : void copyAndOpen()),
+    },
   ];
 
   const language = languageById(draft.language);
@@ -205,7 +244,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
         </div>
         <header className="ws-head">
           <span className="pcode">{key}</span>
-          <h1>{problem.name}</h1>
+          <h1>{name}</h1>
           <div className="ws-facts">
             {problem.rating != null && (
               <span className="prate" style={cssVars({ "--c": colorOf(problem.rating) })}>
@@ -226,20 +265,41 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
           )}
         </header>
 
-        <div className="ws-statement">
-          <a className="btn" href={links.problem(problem)} target="_blank" rel="noopener">
-            Read the statement
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
-            </svg>
-          </a>
-          <p>
-            The statement opens on Codeforces. Showing it right here needs the Crust browser extension, which is on its
-            way.
-          </p>
-        </div>
+        {statement.status === "ready" ? (
+          <StatementView statement={statement.statement} url={statement.url} />
+        ) : statement.status === "loading" ? (
+          <div className="ws-statement loading" role="status">
+            <span className="spinner" aria-hidden="true" /> Loading the statement from Codeforces…
+          </div>
+        ) : (
+          <div className="ws-statement">
+            <a className="btn" href={links.problem(problem)} target="_blank" rel="noopener">
+              Read the statement
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+              </svg>
+            </a>
+            {statement.status === "error" ? (
+              <p>
+                Couldn't load the statement here: {statement.error}{" "}
+                <button type="button" className="link" onClick={retryStatement}>
+                  Try again
+                </button>
+              </p>
+            ) : ext.status === "missing" ? (
+              <>
+                <p>The statement opens on Codeforces. The Crust extension shows it right here instead.</p>
+                <ExtensionSetup />
+              </>
+            ) : null}
+          </div>
+        )}
 
-        <Examples tests={draft.tests} onChange={(tests) => update((d) => ({ ...d, tests }))} />
+        <Examples
+          tests={draft.tests}
+          onChange={(tests) => update((d) => ({ ...d, tests }))}
+          fromStatement={samples && samples.length && !sameSamples(draft.tests, samples) ? samples : null}
+        />
       </aside>
 
       <div
@@ -278,9 +338,15 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             Reset to starter code
           </button>
           <SavedLabel at={savedAt} />
-          <button type="button" className="btn quiet ws-submit" onClick={copyAndOpen}>
-            Copy and submit
-          </button>
+          {ext.status === "ready" ? (
+            <button type="button" className="btn quiet ws-submit" onClick={submitHere} disabled={submission.busy}>
+              {submission.busy ? "Submitting…" : "Submit"}
+            </button>
+          ) : (
+            <button type="button" className="btn quiet ws-submit" onClick={copyAndOpen}>
+              Copy and submit
+            </button>
+          )}
           {running ? (
             <button type="button" className="btn ws-run" onClick={stopRun}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -305,6 +371,9 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
           shortcuts={shortcuts}
           onReady={(ed) => (editorRef.current = ed)}
         />
+        {submission.state && (
+          <SubmitStatus state={submission.state} contestId={contestId} onClose={submission.clear} />
+        )}
         {run && <RunPanel run={run} onClose={() => (stopRun(), setRun(null))} />}
         <div className="ws-foot">
           <span>
@@ -314,7 +383,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             <kbd>{MOD}</kbd>+<kbd>S</kbd> save
           </span>
           <span>
-            <kbd>{MOD}</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> copy and submit
+            <kbd>{MOD}</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd> {ext.status === "ready" ? "submit" : "copy and submit"}
           </span>
           <span className="ws-foot-note">Drafts stay in this browser.</span>
         </div>
@@ -351,7 +420,16 @@ function timeAgo(at: number, now: number): string {
   return new Date(at).toLocaleString(undefined, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 }
 
-function Examples({ tests, onChange }: { tests: TestCase[]; onChange: (tests: TestCase[]) => void }) {
+function Examples({
+  tests,
+  onChange,
+  fromStatement,
+}: {
+  tests: TestCase[];
+  onChange: (tests: TestCase[]) => void;
+  /** The statement's examples, when they differ from what's here. */
+  fromStatement: TestCase[] | null;
+}) {
   const edit = (i: number, field: keyof TestCase, value: string) =>
     onChange(tests.map((t, j) => (j === i ? { ...t, [field]: value } : t)));
 
@@ -363,7 +441,16 @@ function Examples({ tests, onChange }: { tests: TestCase[]; onChange: (tests: Te
           Add example
         </button>
       </div>
-      <p className="sub">Paste the examples from the statement, so they're here while you code.</p>
+      {fromStatement ? (
+        <p className="sub">
+          These differ from the statement's examples.{" "}
+          <button type="button" className="link" onClick={() => onChange(fromStatement.map((t) => ({ ...t })))}>
+            Use the statement's {fromStatement.length === 1 ? "example" : `${fromStatement.length} examples`}
+          </button>
+        </p>
+      ) : (
+        <p className="sub">Your code runs on these. Add your own to check tricky cases.</p>
+      )}
       {tests.length === 0 && <p className="empty">No examples yet.</p>}
       {tests.map((t, i) => (
         <div key={i} className="ex">
