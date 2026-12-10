@@ -1,20 +1,45 @@
 {
   "manifest_version": 3,
   "name": "Crust for Codeforces",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Shows Codeforces problem statements inside Crust and submits your code through your own Codeforces login.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "minimum_chrome_version": "116",
   "background": {
     "service_worker": "background.js",
     "type": "module"
   },
-  "permissions": ["scripting"],
-  "host_permissions": ["https://codeforces.com/*"],
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://codeforces.com/*"
+  ],
   "content_scripts": [
     {
-      "matches": ["https://thevoidjulius.github.io/crust/*", "http://localhost/*", "http://127.0.0.1/*"],
-      "js": ["bridge.js"],
+      "matches": [
+        "https://thevoidjulius.github.io/crust/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Crust for Codeforces"
+  }
 }

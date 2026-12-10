@@ -1,3 +1,5 @@
+<img src="logo.svg" alt="" width="72" height="72">
+
 # Crust
 
 A friendlier way to practise on Codeforces. Open source.

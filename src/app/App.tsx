@@ -34,11 +34,12 @@ const TABS = [
 ];
 
 export function Logo() {
-  // A loaf in profile: a crust with a bite-sized rung of light across it.
+  // Crust's mark: a folded C on a rounded square. It follows the theme (dark square on light, light on dark).
   return (
-    <svg width="24" height="22" viewBox="0 0 24 22" aria-hidden="true">
-      <path d="M2 20V10a10 9 0 0 1 20 0v10z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M7 13h10" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
+    <svg className="logo" width="26" height="26" viewBox="0 0 128 128" aria-hidden="true">
+      <rect width="128" height="128" rx="28" fill="currentColor" />
+      <path d="M52 28H90a9 9 0 0 1 0 18H60L44 58V70L60 82H90a9 9 0 0 1 0 18H52L30 78V50Z" fill="var(--paper)" />
+      <path d="M52 28L56 49L30 68.5V50Z" fill="var(--paper)" opacity=".6" />
     </svg>
   );
 }

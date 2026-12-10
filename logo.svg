@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Crust</title>
+  <rect width="128" height="128" rx="28" fill="#0B0B0F"/>
+  <path d="M52 28H90a9 9 0 0 1 0 18H60L44 58V70L60 82H90a9 9 0 0 1 0 18H52L30 78V50Z" fill="#F2F2F2"/>
+  <path d="M52 28L56 49L30 68.5V50Z" fill="#9A9AA0"/>
+</svg>
