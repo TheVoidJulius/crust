@@ -203,6 +203,13 @@ function ProfileView({ profile }: { profile: Profile }) {
 
       <Habits subs={subs} />
 
+      <p className="cmp-cta">
+        <Link to="/compare">
+          Compare with a friend
+        </Link>{" "}
+        to see who's ahead, and what they've solved that you haven't.
+      </p>
+
       <NextUp rating={rating} solved={solved} />
 
       {history.length > 0 && (

@@ -6,6 +6,7 @@ import { migrateStorage } from "./app/storage";
 import { loadHandle, savedHandle } from "./app/store";
 import { setupTheme } from "./app/theme";
 import { Climb } from "./pages/Climb";
+import { Compare } from "./pages/Compare";
 import { ContestMode } from "./pages/ContestMode";
 import { Contests } from "./pages/Contests";
 import { Learn } from "./pages/Learn";
@@ -27,6 +28,8 @@ const router = createHashRouter([
     children: [
       { index: true, element: <Climb /> },
       { path: "practice", element: <Practice /> },
+      { path: "compare", element: <Compare /> },
+      { path: "compare/:a/:b", element: <Compare /> },
       { path: "paths", element: <Paths /> },
       { path: "paths/:pathId", element: <Paths /> },
       { path: "contests", element: <Contests /> },
