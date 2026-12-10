@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
-import { api, CodeforcesError, type RatingChange, type Submission, type User } from "../api/codeforces";
+import { api, CodeforcesError, problemKey, type RatingChange, type Submission, type User } from "../api/codeforces";
+import { clampGoal, DEFAULT_GOAL } from "../lib/habits";
 import { solvedKeys } from "../lib/stats";
 import { read, write } from "./storage";
 
@@ -24,6 +25,8 @@ export interface State {
   error: string | null;
   practice: PracticeFilters;
   guideRead: boolean;
+  /** New problems to solve each week. */
+  weeklyGoal: number;
 }
 
 let state: State = {
@@ -32,6 +35,7 @@ let state: State = {
   error: null,
   practice: { level: null, tag: null, hideSolved: true },
   guideRead: read("guideRead") === "1",
+  weeklyGoal: read("weeklyGoal") ? clampGoal(Number(read("weeklyGoal"))) : DEFAULT_GOAL,
 };
 
 const listeners = new Set<() => void>();
@@ -116,9 +120,17 @@ export function markGuideRead(): void {
 
 export const savedHandle = () => read("handle");
 
-/** Records an Accepted from Crust's own submit, if it was the signed-in account. */
-export function markSolved(handle: string, key: string): void {
+/** Records an Accepted from Crust's own submit, if it was the signed-in account, so streaks and goals update now. */
+export function markSolved(handle: string, sub: Submission): void {
   const p = state.profile;
-  if (!p || p.user.handle.toLowerCase() !== handle.toLowerCase() || p.solved.has(key)) return;
-  set({ profile: { ...p, solved: new Set([...p.solved, key]) } });
+  if (!p || p.user.handle.toLowerCase() !== handle.toLowerCase() || p.subs.some((s) => s.id === sub.id)) return;
+  set({
+    profile: { ...p, subs: [sub, ...p.subs], solved: new Set([...p.solved, problemKey(sub.problem)]) },
+  });
+}
+
+export function setWeeklyGoal(goal: number): void {
+  const g = clampGoal(goal);
+  write("weeklyGoal", String(g));
+  set({ weeklyGoal: g });
 }

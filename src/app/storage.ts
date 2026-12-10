@@ -3,6 +3,7 @@ export const KEYS = {
   handle: "crust.handle",
   theme: "crust.theme",
   guideRead: "crust.guideRead",
+  weeklyGoal: "crust.weeklyGoal",
 } as const;
 
 /** Before Crust was called Crust it was called Rungs; carry people's settings over. */
@@ -10,6 +11,7 @@ const OLD_KEYS: Record<keyof typeof KEYS, string> = {
   handle: "rungs.handle",
   theme: "rungs.theme",
   guideRead: "rungs.readGuide",
+  weeklyGoal: "rungs.weeklyGoal",
 };
 
 export function migrateStorage(): void {
