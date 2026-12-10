@@ -7,6 +7,7 @@ import { useAsync } from "../hooks/useAsync";
 import { useNow } from "../hooks/useNow";
 import { parseContestId, recentFinished } from "../lib/contestMode";
 import { contestFit, countdown, durationText, upcoming } from "../lib/contests";
+import { contestsToIcs, downloadIcs } from "../lib/ics";
 
 const dateFmt = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short", year: "numeric" });
 
@@ -53,10 +54,28 @@ export function Contests() {
         </section>
       )}
 
-      <h2>Upcoming contests</h2>
+      <div className="head-row">
+        <h2>Upcoming contests</h2>
+        {list.some((c) => contestFit(c, rating).level !== "closed") && (
+          <button
+            type="button"
+            className="btn quiet small"
+            onClick={() => {
+              const open = list.filter((c) => contestFit(c, rating).level !== "closed");
+              downloadIcs(
+                "codeforces-contests.ics",
+                contestsToIcs(open, { note: (c) => contestFit(c, rating).text }),
+              );
+            }}
+          >
+            Add all to calendar
+          </button>
+        )}
+      </div>
       <p className="sub">
         Times are in your time zone. Each round says whether it changes your rating. Open one in contest mode to get its
-        problems the moment it starts.
+        problems the moment it starts. Calendar files remind you a day and half an hour before; adding a round again
+        updates it instead of making a copy.
       </p>
       {contests.error ? (
         <ErrorNote>{contests.error.message}</ErrorNote>

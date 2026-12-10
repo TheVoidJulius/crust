@@ -5,6 +5,7 @@ import { colorOf } from "../data/bands";
 import { useNow } from "../hooks/useNow";
 import { contestFit, countdown, durationText, type FitLevel } from "../lib/contests";
 import { fmt } from "../lib/format";
+import { contestsToIcs, downloadIcs, icsFileName } from "../lib/ics";
 import { visibleTags, type PickedProblem } from "../lib/practice";
 
 export const cssVars = (v: Record<string, string | number>) => v as CSSProperties;
@@ -101,9 +102,20 @@ export function ContestRow({ contest, rating }: { contest: Contest; rating: numb
             Register
           </a>
         )}
-        <Link className="cm-link" to={`/contest/${contest.id}`}>
-          Contest mode
-        </Link>
+        <span className="cside-links">
+          <button
+            type="button"
+            className="link"
+            onClick={() =>
+              downloadIcs(icsFileName(contest.name), contestsToIcs([contest], { note: () => fit.text }))
+            }
+          >
+            Add to calendar
+          </button>
+          <Link className="cm-link" to={`/contest/${contest.id}`}>
+            Contest mode
+          </Link>
+        </span>
       </div>
     </article>
   );
