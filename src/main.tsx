@@ -9,6 +9,7 @@ import { Climb } from "./pages/Climb";
 import { ContestMode } from "./pages/ContestMode";
 import { Contests } from "./pages/Contests";
 import { Learn } from "./pages/Learn";
+import { Paths } from "./pages/Paths";
 import { Practice } from "./pages/Practice";
 import "./styles.css";
 
@@ -26,6 +27,8 @@ const router = createHashRouter([
     children: [
       { index: true, element: <Climb /> },
       { path: "practice", element: <Practice /> },
+      { path: "paths", element: <Paths /> },
+      { path: "paths/:pathId", element: <Paths /> },
       { path: "contests", element: <Contests /> },
       { path: "learn", element: <Learn /> },
       { path: "contest/:contestId", element: <ContestMode /> },

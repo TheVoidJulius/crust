@@ -86,7 +86,12 @@ function useDraft(key: string) {
 
 function ProblemWorkspace({ contestId, index }: { contestId: number; index: string }) {
   // Opened from contest mode: the way back goes to the contest.
-  const fromContest = (useLocation().state as { contest?: { id: number; name: string } } | null)?.contest;
+  const from = useLocation().state as {
+    contest?: { id: number; name: string };
+    path?: { id: string; title: string };
+  } | null;
+  const fromContest = from?.contest;
+  const fromPath = from?.path;
   const key = `${contestId}${index}`;
   const set = useAsync(api.problemset, []);
   const problem: Problem =
@@ -245,6 +250,12 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
               <Link to="/contests">Contests</Link>
               <span aria-hidden="true">/</span>
               <Link to={`/contest/${fromContest.id}`}>{fromContest.name}</Link>
+            </>
+          ) : fromPath ? (
+            <>
+              <Link to="/paths">Paths</Link>
+              <span aria-hidden="true">/</span>
+              <Link to={`/paths/${fromPath.id}`}>{fromPath.title}</Link>
             </>
           ) : (
             <Link to="/practice">Practice</Link>
