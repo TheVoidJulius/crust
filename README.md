@@ -11,7 +11,7 @@ newcomer has:
 - **Where am I?** Your rank on the rating ladder, how many points to the next one, and your rating graph, plus your daily streak and a weekly goal for new problems.
 - **What should I solve next?** Popular problems just above your level, with each topic explained in plain words. Or follow a path: ten problems on one topic, from easy to a bit harder.
 - **How do I solve it?** Open any problem in Crust's editor: C++, Python, Java and more, with your draft saved as you type. Run it on the examples and see which pass. With the [Crust extension](extension/), read the statement right there and submit in one click.
-- **Which contest can I join?** Upcoming rounds with countdowns in your time zone, and whether each one counts for your rating. Contest mode puts a round's problems, its clock and what you've solved on one screen, live or as a timed run of a past round.
+- **Which contest can I join?** Upcoming rounds with countdowns in your time zone, and whether each one counts for your rating. Add rounds to your calendar with a reminder a day and half an hour before. Contest mode puts a round's problems, its clock and what you've solved on one screen, live or as a timed run of a past round.
 
 It comes in a day and a night theme, works on phones, and is useful even before you
 enter a handle: the landing page shows the next round for newcomers and three easy
@@ -76,7 +76,7 @@ and verdicts stay on Codeforces.
 - [x] Contest mode: problem list, timer and solved status in one screen, plus timed runs of past contests
 - [x] Problem paths: ten problems per topic from easy to harder (first ten greedy problems, and so on), with your progress
 - [x] Streaks and a weekly goal, with 16 weeks of solving at a glance (the goal is stored in your browser)
-- [ ] Contest reminders as a calendar file download
+- [x] Contest reminders as a calendar file download, one round or all of them
 - [ ] Compare two handles
 - [ ] Translations (Hindi, Russian, Spanish, Chinese)
 

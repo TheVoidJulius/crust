@@ -715,3 +715,9 @@ kbd { font: 600 11px var(--mono); padding: 1px 5px; border-radius: 4px; backgrou
 .cal i.future { background: transparent; box-shadow: inset 0 0 0 1px var(--soft); }
 .cal i.today { outline: 2px solid var(--ink); outline-offset: 1px; }
 .cal-key { display: flex; align-items: center; gap: 4px; justify-content: flex-end; font: 500 11px var(--mono); color: var(--muted); margin-top: 4px; }
+
+/* ============ Contest reminders ============ */
+.cside-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; font-size: 14px; }
+.cside-links .link { color: var(--ink); font-size: 14px; }
+.head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; }
+.head-row .btn { flex: none; }
