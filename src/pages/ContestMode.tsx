@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { api, links, type Contest, type Problem } from "../api/codeforces";
 import { ratingOf, useStore } from "../app/store";
 import { cssVars, ErrorNote, Skeleton } from "../components/parts";
+import { canPredict, Predict } from "../components/Predict";
 import { colorOf } from "../data/bands";
 import { useAsync } from "../hooks/useAsync";
 import { useNow } from "../hooks/useNow";
@@ -31,6 +32,7 @@ export function ContestMode() {
   const valid = Number.isInteger(contestId) && contestId > 0;
   const handle = useStore((s) => s.profile?.user.handle ?? null);
   const rating = useStore(ratingOf);
+  const profile = useStore((s) => s.profile);
   const nowSec = Math.floor(useNow() / 1000);
 
   const list = useAsync(api.contests, []);
@@ -123,6 +125,10 @@ export function ContestMode() {
 
       {clock && (
         <ClockPanel clock={clock} contest={contest} run={run} solved={solved} total={problems.length} onRun={setRun} />
+      )}
+
+      {profile && canPredict(contest, profile, nowSec, fit.level === "counts") && (
+        <Predict contest={contest} profile={profile} problems={problems} results={results} />
       )}
 
       {clock?.kind !== "before" && (

@@ -461,6 +461,17 @@ export const en = {
   "weak.nums": "{first} of {tried} accepted on the first try, {solved} solved in the end",
   "weak.path": "Follow the “{title}” path",
   "weak.practise": "Practise {tag} problems",
+  // Rating estimate
+  "pred.title": "Rating change estimate",
+  "pred.explain": "Works out your rating change from the current standings with Codeforces' own formula. It downloads about 1.5 MB of ratings from recent rounds.",
+  "pred.go": "Estimate my change",
+  "pred.loading": "Downloading standings and ratings… (about 10 seconds)",
+  "pred.about": "About {delta}",
+  "pred.place": "place {rank} of {field} rated participants",
+  "pred.bonus": "Includes the +{bonus} that new accounts get in each of their first six rated rounds.",
+  "pred.note": "An estimate: Codeforces leaves part of the field out of the public standings, mostly new accounts, so it's usually within about 10 points. The real change comes after system tests.",
+  "pred.again": "Update",
+  "pred.notYet": "You're not in the standings yet. Submit something and try again.",
   // @@MORE@@
 } as const;
 

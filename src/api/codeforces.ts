@@ -28,6 +28,8 @@ export interface Problem {
   name: string;
   rating?: number;
   tags: string[];
+  /** Most points the problem gives, in rounds scored by points. */
+  points?: number;
 }
 
 export interface ProblemStatistics {
@@ -67,6 +69,15 @@ export interface Contest {
   phase: ContestPhase;
   durationSeconds: number;
   startTimeSeconds?: number;
+  /** How the round is scored: points falling over time (CF), solved count and penalty (ICPC), or partial (IOI). */
+  type?: "CF" | "ICPC" | "IOI";
+}
+
+export interface StandingsRow {
+  party: { members: Array<{ handle: string }>; participantType: ParticipantType };
+  rank: number;
+  points: number;
+  penalty: number;
 }
 
 export class CodeforcesError extends Error {}
@@ -142,6 +153,33 @@ export const api = {
         ? listed
         : (await call<{ problems: Problem[] }>("contest.standings", { contestId })).problems;
       return [...problems].sort((a, b) => a.index.localeCompare(b.index, "en", { numeric: true }));
+    }),
+  /** Everyone's place right now. Codeforces sends it only without options, and leaves part of the field out. */
+  standingsRows: (contestId: number) =>
+    call<{ rows: StandingsRow[] }>("contest.standings", { contestId }).then((r) => r.rows),
+  /**
+   * Shown ratings by lower-case handle, from the last `count` rated rounds that started before
+   * `before` (about 1.5 MB). Codeforces' full rating list can't be read from a web page.
+   */
+  recentRatings: (before: number, count = 12) =>
+    cached(`ratings:${before}:${count}`, async () => {
+      const rounds = (await api.contests())
+        .filter(
+          (c) =>
+            c.phase === "FINISHED" &&
+            (c.startTimeSeconds ?? Infinity) < before &&
+            /div\. [1-4]|educational/i.test(c.name) &&
+            !/unrated/i.test(c.name),
+        )
+        .sort((a, b) => b.startTimeSeconds! - a.startTimeSeconds!)
+        .slice(0, count);
+      const ratings = new Map<string, number>();
+      // Oldest first, so the newest rating wins.
+      for (const c of rounds.reverse()) {
+        const changes = await api.ratingChanges(c.id).catch(() => [] as RatingChange[]);
+        for (const ch of changes) ratings.set(ch.handle.toLowerCase(), ch.newRating);
+      }
+      return ratings;
     }),
   /** One person's submissions in one contest. */
   contestSubmissions: (contestId: number, handle: string) =>

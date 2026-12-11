@@ -82,7 +82,7 @@ and verdicts stay on Codeforces.
 - [x] Translations (Hindi, Russian, Spanish, Chinese)
 - [x] Upsolve list: unsolved problems from rounds you took part in
 - [x] Weak-topic finder: topics where your first try fails more than usual, with what to practise
-- [ ] Rating predictor during a round
+- [x] Rating change estimate during and right after a round, with Codeforces' own formula
 - [ ] Virtual race against a friend
 
 ## Contributing

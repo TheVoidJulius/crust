@@ -460,6 +460,17 @@ const messages: Messages = {
   "weak.nums": "{first} de {tried} aceptados al primer intento, {solved} resueltos al final",
   "weak.path": "Sigue la ruta «{title}»",
   "weak.practise": "Practica problemas de {tag}",
+  // Rating estimate
+  "pred.title": "Estimación del cambio de rating",
+  "pred.explain": "Calcula tu cambio de rating con la clasificación actual y la fórmula del propio Codeforces. Descarga unos 1,5 MB de ratings de rondas recientes.",
+  "pred.go": "Estimar mi cambio",
+  "pred.loading": "Descargando clasificación y ratings… (unos 10 segundos)",
+  "pred.about": "Unos {delta}",
+  "pred.place": "puesto {rank} de {field} participantes con rating",
+  "pred.bonus": "Incluye los +{bonus} que reciben las cuentas nuevas en cada una de sus seis primeras rondas con rating.",
+  "pred.note": "Es una estimación: Codeforces deja fuera de la clasificación pública a parte de los participantes, sobre todo cuentas nuevas, así que suele acertar con unos 10 puntos de margen. El cambio real llega tras las pruebas del sistema.",
+  "pred.again": "Actualizar",
+  "pred.notYet": "Aún no estás en la clasificación. Envía algo y vuelve a intentarlo.",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",

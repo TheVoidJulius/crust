@@ -433,6 +433,17 @@ const messages: Messages = {
   "weak.nums": "{tried} 道中 {first} 道一次通过，最终做出 {solved} 道",
   "weak.path": "走“{title}”路线",
   "weak.practise": "练习 {tag} 题",
+  // Rating estimate
+  "pred.title": "rating 变化预估",
+  "pred.explain": "根据当前排名，用 Codeforces 自己的公式算出你的 rating 变化。需要下载最近比赛约 1.5 MB 的 rating 数据。",
+  "pred.go": "预估我的变化",
+  "pred.loading": "正在下载排名和 rating…（约 10 秒）",
+  "pred.about": "约 {delta}",
+  "pred.place": "在 {field} 名计分选手中排第 {rank}",
+  "pred.bonus": "包含新账号在前六场 Rated 比赛中每场获得的 +{bonus}。",
+  "pred.note": "这只是预估：Codeforces 的公开排名漏掉了一部分选手（主要是新账号），所以误差通常在 10 分左右以内。真正的变化在系统测试之后公布。",
+  "pred.again": "更新",
+  "pred.notYet": "你还不在排名里。先提交一次再试。",
   // Statement
   "st.input": "输入",
   "st.output": "输出",
