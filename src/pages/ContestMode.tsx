@@ -4,6 +4,7 @@ import { api, links, type Contest, type Problem } from "../api/codeforces";
 import { ratingOf, useStore } from "../app/store";
 import { cssVars, ErrorNote, Skeleton } from "../components/parts";
 import { canPredict, Predict } from "../components/Predict";
+import { Race } from "../components/Race";
 import { colorOf } from "../data/bands";
 import { useAsync } from "../hooks/useAsync";
 import { useNow } from "../hooks/useNow";
@@ -125,6 +126,10 @@ export function ContestMode() {
 
       {clock && (
         <ClockPanel clock={clock} contest={contest} run={run} solved={solved} total={problems.length} onRun={setRun} />
+      )}
+
+      {handle && clock && (clock.kind === "finished" || clock.kind === "run" || clock.kind === "runOver") && standings.data && (
+        <Race contest={contest} clock={clock} problems={problems} results={results} you={handle} />
       )}
 
       {profile && canPredict(contest, profile, nowSec, fit.level === "counts") && (

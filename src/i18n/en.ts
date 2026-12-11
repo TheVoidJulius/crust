@@ -472,6 +472,22 @@ export const en = {
   "pred.note": "An estimate: Codeforces leaves part of the field out of the public standings, mostly new accounts, so it's usually within about 10 points. The real change comes after system tests.",
   "pred.again": "Update",
   "pred.notYet": "You're not in the standings yet. Submit something and try again.",
+  // Virtual race
+  "race.title": "Race a friend",
+  "race.sub": "Pick someone who took part in this round. During your run, their solves appear at the moment they happened in theirs, right beside yours.",
+  "race.go": "Race",
+  "race.bad": "Enter a friend's Codeforces handle or profile link (not your own).",
+  "race.vs": "Your race against {friend}",
+  "race.change": "Change",
+  "race.absent": "{friend} didn't take part in this round, live or virtually. Pick someone else.",
+  "race.readyLive": "{friend} took part live.",
+  "race.readyVirtual": "{friend} did this round as a virtual contest.",
+  "race.theySolved.one": "They solved {n} problem. Start your run to race them; their solves stay hidden until the moment they happened.",
+  "race.theySolved.other": "They solved {n} problems. Start your run to race them; their solves stay hidden until the moment they happened.",
+  "race.youLead": "You lead, {a} to {b}.",
+  "race.theyLead": "{friend} leads, {b} to {a}.",
+  "race.level": "Level at {a} each.",
+  "race.final": "Final:",
   // @@MORE@@
 } as const;
 

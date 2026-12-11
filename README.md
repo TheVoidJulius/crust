@@ -83,7 +83,7 @@ and verdicts stay on Codeforces.
 - [x] Upsolve list: unsolved problems from rounds you took part in
 - [x] Weak-topic finder: topics where your first try fails more than usual, with what to practise
 - [x] Rating change estimate during and right after a round, with Codeforces' own formula
-- [ ] Virtual race against a friend
+- [x] Virtual race: run a past round against a friend, with their solves appearing when they happened
 
 ## Contributing
 
