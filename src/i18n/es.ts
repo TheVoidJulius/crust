@@ -437,6 +437,22 @@ const messages: Messages = {
   // Rating chart
   "chart.both": "Ratings de ambas cuentas a lo largo del tiempo",
   "chart.label": "El rating pasó de {from} a {to} en {n} concursos",
+  // Upsolve
+  "up.nav": "Upsolve",
+  "up.title": "Termina tus rondas",
+  "up.sub": "Problemas de rondas en las que participaste y que aún no has resuelto, hasta {reach} por encima de tu rating. Resolverlos después de la ronda es como más se mejora.",
+  "up.noHandle": "Escribe tu usuario en la primera pestaña para ver los problemas que te quedaron de tus rondas.",
+  "up.none": "No queda nada a tu alcance. Participa en una ronda y vuelve aquí.",
+  "up.tried": "intentado",
+  "up.openRound": "Abrir en modo concurso",
+  "up.left.one": "Queda {n} problema",
+  "up.left.many": "Quedan {n} problemas",
+  "up.left.other": "Quedan {n} problemas",
+  "up.teaser.one": "Te espera {n} problema de tus últimas rondas.",
+  "up.teaser.many": "Te esperan {n} problemas de tus últimas rondas.",
+  "up.teaser.other": "Te esperan {n} problemas de tus últimas rondas.",
+  "up.teaserNext": "Empieza por {key}",
+  "up.seeAll": "Verlos todos",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",

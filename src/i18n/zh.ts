@@ -414,6 +414,18 @@ const messages: Messages = {
   // Rating chart
   "chart.both": "两个账号的 rating 变化",
   "chart.label": "{n} 场比赛中 rating 从 {from} 变为 {to}",
+  // Upsolve
+  "up.nav": "补题",
+  "up.title": "补完你参加过的比赛",
+  "up.sub": "你参加过的比赛里还没做出的题，难度最高到比你的 rating 高 {reach}。赛后补题是大多数人进步的方式。",
+  "up.noHandle": "在第一个标签页输入用户名，就能看到你参加过的比赛里剩下的题。",
+  "up.none": "你能力范围内没有需要补的题了。参加一场比赛后再回来看看。",
+  "up.tried": "尝试过",
+  "up.openRound": "用比赛模式打开",
+  "up.left.other": "还剩 {n} 道题",
+  "up.teaser.other": "你最近的比赛里还有 {n} 道题等你补。",
+  "up.teaserNext": "从 {key} 开始",
+  "up.seeAll": "查看全部",
   // Statement
   "st.input": "输入",
   "st.output": "输出",

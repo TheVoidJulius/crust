@@ -13,6 +13,7 @@ import { Contests } from "./pages/Contests";
 import { Learn } from "./pages/Learn";
 import { Paths } from "./pages/Paths";
 import { Practice } from "./pages/Practice";
+import { Upsolve } from "./pages/Upsolve";
 import "./styles.css";
 
 migrateStorage();
@@ -29,6 +30,7 @@ const router = createHashRouter([
     children: [
       { index: true, element: <Climb /> },
       { path: "practice", element: <Practice /> },
+      { path: "upsolve", element: <Upsolve /> },
       { path: "compare", element: <Compare /> },
       { path: "compare/:a/:b", element: <Compare /> },
       { path: "paths", element: <Paths /> },
