@@ -76,7 +76,7 @@ export function Practice() {
         <button type="button" className="chip" aria-pressed={tag === null} onClick={() => setPractice({ tag: null })}>
           {t("practice.anyTopic")}
         </button>
-        {STARTER_TAGS.map((name) => (
+        {[...STARTER_TAGS, ...(tag && !(STARTER_TAGS as readonly string[]).includes(tag) ? [tag] : [])].map((name) => (
           <button key={name} type="button" className="chip" aria-pressed={tag === name} onClick={() => setPractice({ tag: name })}>
             {name}
           </button>

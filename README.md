@@ -81,7 +81,7 @@ and verdicts stay on Codeforces.
 - [x] Compare two handles: ratings, head to head, topics, and what they solved that you haven't
 - [x] Translations (Hindi, Russian, Spanish, Chinese)
 - [x] Upsolve list: unsolved problems from rounds you took part in
-- [ ] Weak-topic finder
+- [x] Weak-topic finder: topics where your first try fails more than usual, with what to practise
 - [ ] Rating predictor during a round
 - [ ] Virtual race against a friend
 

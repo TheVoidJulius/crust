@@ -454,6 +454,13 @@ export const en = {
   "up.teaser.other": "{n} problems from your last rounds are waiting.",
   "up.teaserNext": "Start with {key}",
   "up.seeAll": "See them all",
+  // Weak topics
+  "weak.title": "Where you slip",
+  "weak.sub": "Topics where your first try fails more often than usual. Overall, {usual}% of the problems you try are accepted on the first try.",
+  "weak.none": "No topic stands out: your first tries go about as well everywhere. Keep going.",
+  "weak.nums": "{first} of {tried} accepted on the first try, {solved} solved in the end",
+  "weak.path": "Follow the “{title}” path",
+  "weak.practise": "Practise {tag} problems",
   // @@MORE@@
 } as const;
 
