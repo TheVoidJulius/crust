@@ -14,6 +14,7 @@ import { firstSteps, nextStep, showFirstSteps, stepsDone, type Step } from "../l
 import { fmt } from "../lib/format";
 import { pickProblems, targetLevel } from "../lib/practice";
 import { UpsolveTeaser } from "./Upsolve";
+import { WeakTopics } from "../components/WeakTopics";
 import { commonestMiss, solvedByRating, verdictCounts } from "../lib/stats";
 
 export function Climb() {
@@ -203,6 +204,8 @@ function ProfileView({ profile }: { profile: Profile }) {
       <NextUp rating={rating} solved={solved} />
 
       <UpsolveTeaser profile={profile} />
+
+      <WeakTopics subs={subs} />
 
       {history.length > 0 && (
         <div className="chart-wrap">

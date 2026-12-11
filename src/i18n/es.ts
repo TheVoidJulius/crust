@@ -453,6 +453,13 @@ const messages: Messages = {
   "up.teaser.other": "Te esperan {n} problemas de tus últimas rondas.",
   "up.teaserNext": "Empieza por {key}",
   "up.seeAll": "Verlos todos",
+  // Weak topics
+  "weak.title": "Dónde fallas",
+  "weak.sub": "Temas en los que tu primer intento falla más de lo habitual. En general, el {usual}% de los problemas que intentas se aceptan al primer intento.",
+  "weak.none": "Ningún tema destaca: tus primeros intentos van más o menos igual en todos. Sigue así.",
+  "weak.nums": "{first} de {tried} aceptados al primer intento, {solved} resueltos al final",
+  "weak.path": "Sigue la ruta «{title}»",
+  "weak.practise": "Practica problemas de {tag}",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",

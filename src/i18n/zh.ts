@@ -426,6 +426,13 @@ const messages: Messages = {
   "up.teaser.other": "你最近的比赛里还有 {n} 道题等你补。",
   "up.teaserNext": "从 {key} 开始",
   "up.seeAll": "查看全部",
+  // Weak topics
+  "weak.title": "你容易失分的题型",
+  "weak.sub": "这些题型里，你第一次提交出错的比例比平时高。总体来看，你尝试的题中有 {usual}% 一次通过。",
+  "weak.none": "没有特别突出的弱项：各题型的一次通过率都差不多。继续保持。",
+  "weak.nums": "{tried} 道中 {first} 道一次通过，最终做出 {solved} 道",
+  "weak.path": "走“{title}”路线",
+  "weak.practise": "练习 {tag} 题",
   // Statement
   "st.input": "输入",
   "st.output": "输出",
