@@ -809,3 +809,12 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .weak-nums { margin: 0; font-size: 13.5px; color: var(--muted); }
 .weak-help { margin: 0; font-size: 14px; }
 .weak-list .link { align-self: flex-start; margin-top: auto; padding-top: 4px; }
+
+/* ============ Rating estimate ============ */
+.predict { margin: 18px 0 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.predict h3 { margin: 0; }
+.predict-num { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.predict-num > span:first-child { font-size: 28px; font-weight: 800; }
+.predict-num .up { color: var(--ok); }
+.predict-num .down { color: var(--bad); }
+.predict-note { margin: 0; color: var(--muted); font-size: 14px; max-width: 62ch; }
