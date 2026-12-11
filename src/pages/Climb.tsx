@@ -13,6 +13,7 @@ import { contestFit, divisionOf, upcoming } from "../lib/contests";
 import { firstSteps, nextStep, showFirstSteps, stepsDone, type Step } from "../lib/firstSteps";
 import { fmt } from "../lib/format";
 import { pickProblems, targetLevel } from "../lib/practice";
+import { UpsolveTeaser } from "./Upsolve";
 import { commonestMiss, solvedByRating, verdictCounts } from "../lib/stats";
 
 export function Climb() {
@@ -200,6 +201,8 @@ function ProfileView({ profile }: { profile: Profile }) {
       </p>
 
       <NextUp rating={rating} solved={solved} />
+
+      <UpsolveTeaser profile={profile} />
 
       {history.length > 0 && (
         <div className="chart-wrap">

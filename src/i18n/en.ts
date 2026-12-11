@@ -440,6 +440,20 @@ export const en = {
   "cm.score": "{done} of {all} solved",
   // Streak (calendar)
   "habits.daySolved": "{n} solved",
+  // Upsolve
+  "up.nav": "Upsolve",
+  "up.title": "Upsolve your rounds",
+  "up.sub": "Problems from rounds you took part in that you haven't solved yet, up to {reach} above your rating. Solving them after the round is how most people get better.",
+  "up.noHandle": "Enter your handle on the first tab to see the problems left over from your rounds.",
+  "up.none": "Nothing left to upsolve within reach. Take part in a round, then come back here.",
+  "up.tried": "tried",
+  "up.openRound": "Open in contest mode",
+  "up.left.one": "{n} problem left",
+  "up.left.other": "{n} problems left",
+  "up.teaser.one": "{n} problem from your last rounds is waiting.",
+  "up.teaser.other": "{n} problems from your last rounds are waiting.",
+  "up.teaserNext": "Start with {key}",
+  "up.seeAll": "See them all",
   // @@MORE@@
 } as const;
 

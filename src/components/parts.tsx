@@ -30,7 +30,16 @@ export function ErrorNote({ children }: { children: ReactNode }) {
 }
 
 /** Problemset-style rows: code, name and topics, how many solved it, difficulty. */
-export function ProblemRows({ problems, compact = false }: { problems: PickedProblem[]; compact?: boolean }) {
+export function ProblemRows<P extends PickedProblem>({
+  problems,
+  compact = false,
+  note,
+}: {
+  problems: P[];
+  compact?: boolean;
+  /** A short marker shown before the topics, such as "tried". */
+  note?: (p: P) => string | null;
+}) {
   return (
     <div className={`plist${compact ? " compact" : ""}`}>
       {problems.map((p) => (
@@ -38,7 +47,10 @@ export function ProblemRows({ problems, compact = false }: { problems: PickedPro
           <span className="pcode">{p.key}</span>
           <span>
             <span className="pname">{p.name}</span>
-            <span className="ptags">{visibleTags(p.tags).join(", ") || t("common.noTopic")}</span>
+            <span className="ptags">
+              {note?.(p) && <b className="pnote">{note(p)}</b>}
+              {visibleTags(p.tags).join(", ") || t("common.noTopic")}
+            </span>
           </span>
           <span className="psolved" title={t("common.solvedBy")}>
             {t("common.nSolved", { n: fmt(p.solvedCount) })}

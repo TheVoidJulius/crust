@@ -789,3 +789,9 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
   .lang-pick select { width: 38px; padding: 0; color: transparent; }
   .lang-pick svg { left: 9px; }
 }
+
+/* ============ Upsolve ============ */
+.pnote { font-weight: 700; color: var(--bad); margin-right: 8px; text-transform: lowercase; }
+.up-round + .up-round { margin-top: 30px; }
+.up-meta { margin: 2px 0 10px; }
+.up-cta { margin-top: 10px; }

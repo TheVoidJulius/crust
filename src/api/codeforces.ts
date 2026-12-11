@@ -47,7 +47,12 @@ export interface Submission {
   timeConsumedMillis?: number;
   memoryConsumedBytes?: number;
   programmingLanguage?: string;
+  /** Seconds from the start of the contest (or of a virtual run). */
+  relativeTimeSeconds?: number;
+  author?: { participantType?: ParticipantType; startTimeSeconds?: number };
 }
+
+export type ParticipantType = "CONTESTANT" | "PRACTICE" | "VIRTUAL" | "MANAGER" | "OUT_OF_COMPETITION";
 
 export type ContestPhase =
   | "BEFORE"

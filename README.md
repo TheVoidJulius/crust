@@ -8,7 +8,7 @@ Codeforces is the best place to practise competitive programming, but its interf
 assumes you already know how it works. Crust answers the three questions every
 newcomer has:
 
-- **Where am I?** Your rank on the rating ladder, how many points to the next one, and your rating graph, plus your daily streak and a weekly goal for new problems. Compare yourself with a friend, head to head.
+- **Where am I?** Your rank on the rating ladder, how many points to the next one, and your rating graph, plus your daily streak and a weekly goal for new problems. Compare yourself with a friend, head to head, and upsolve what's left from your rounds.
 - **In your language.** English, हिन्दी, Русский, Español and 中文, picked from the header (it follows your browser's language the first time).
 - **What should I solve next?** Popular problems just above your level, with each topic explained in plain words. Or follow a path: ten problems on one topic, from easy to a bit harder.
 - **How do I solve it?** Open any problem in Crust's editor: C++, Python, Java and more, with your draft saved as you type. Run it on the examples and see which pass. With the [Crust extension](extension/), read the statement right there and submit in one click.
@@ -80,6 +80,10 @@ and verdicts stay on Codeforces.
 - [x] Contest reminders as a calendar file download, one round or all of them
 - [x] Compare two handles: ratings, head to head, topics, and what they solved that you haven't
 - [x] Translations (Hindi, Russian, Spanish, Chinese)
+- [x] Upsolve list: unsolved problems from rounds you took part in
+- [ ] Weak-topic finder
+- [ ] Rating predictor during a round
+- [ ] Virtual race against a friend
 
 ## Contributing
 
