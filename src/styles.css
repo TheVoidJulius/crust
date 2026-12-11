@@ -818,3 +818,20 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .predict-num .up { color: var(--ok); }
 .predict-num .down { color: var(--bad); }
 .predict-note { margin: 0; color: var(--muted); font-size: 14px; max-width: 62ch; }
+
+/* ============ Virtual race ============ */
+.race { margin: 18px 0 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 12px; display: flex; flex-direction: column; gap: 10px; }
+.race h3 { margin: 0; }
+.race-note { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 64ch; }
+.race-note.bad { color: var(--bad); }
+.race-form { display: flex; gap: 8px; flex-wrap: wrap; }
+.race-form input { flex: 1 1 200px; max-width: 280px; padding: 7px 10px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+.race-standing { margin: 0; font-weight: 700; font-size: 17px; }
+.race-standing.up { color: var(--ok); }
+.race-standing.down { color: var(--bad); }
+.race-grid { display: grid; gap: 4px; overflow-x: auto; }
+.race-grid [role="row"] { display: grid; grid-template-columns: minmax(90px, 140px) repeat(var(--n), minmax(44px, 1fr)); gap: 4px; }
+.race-grid [role="columnheader"] { font-weight: 700; text-align: center; font-size: 13px; color: var(--muted); }
+.race-grid [role="rowheader"] { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.race-grid [role="cell"] { text-align: center; font: 600 12.5px var(--mono, monospace); padding: 6px 2px; border-radius: 6px; background: var(--soft); min-height: 28px; }
+.race-grid [role="cell"].done { background: color-mix(in srgb, var(--ok) 22%, transparent); color: var(--ok); }
