@@ -93,7 +93,7 @@ and verdicts stay on Codeforces.
 - [x] Milestones: badges on Your climb worked out from your own history
 - [x] Stress testing in the editor: a generator and a brute force check your solution on random tests
 - [x] Code templates: save your own starter code per language
-- [ ] Offline mode
+- [x] Offline mode: Crust opens and shows what it last loaded without a connection
 
 ## Contributing
 

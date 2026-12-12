@@ -5,6 +5,7 @@ import { App } from "./app/App";
 import { migrateStorage } from "./app/storage";
 import { loadHandle, savedHandle } from "./app/store";
 import { setupTheme } from "./app/theme";
+import { registerOffline } from "./app/offline";
 import { setupLang, useLang } from "./i18n";
 import { Climb } from "./pages/Climb";
 import { Compare } from "./pages/Compare";
@@ -22,6 +23,7 @@ import "./styles.css";
 
 migrateStorage();
 setupTheme();
+registerOffline();
 
 // Old links used #practice; the router uses #/practice.
 const oldTab = location.hash.match(/^#(climb|practice|contests|learn)$/)?.[1];

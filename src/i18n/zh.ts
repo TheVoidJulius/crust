@@ -592,6 +592,8 @@ const messages: Messages = {
   "tpl.saved": "已保存。新的 {lang} 题目会以这段代码开始。",
   "tpl.forget": "使用 Crust 的模板",
   "tpl.forgot": "新题目重新使用 Crust 的 {lang} 模板。",
+  // Offline mode
+  "offline.note": "你现在离线。Crust 显示的是上次加载的内容，之前用过的页面和工具仍可使用。提交和运行 C++ 需要联网。",
   // Statement
   "st.input": "输入",
   "st.output": "输出",

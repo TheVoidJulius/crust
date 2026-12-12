@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation, useMatch } from "react-router";
 import { Ladder, useAccent } from "../components/Ladder";
 import { toggleTheme, useTheme } from "./theme";
+import { useOnline } from "./offline";
 import { signOut, useStore } from "./store";
 import { LANGUAGES, setLang, t, useLang, type Lang } from "../i18n";
 import type { MessageKey } from "../i18n/en";
@@ -68,6 +69,7 @@ function LanguagePicker() {
 export function App() {
   useAccent();
   const theme = useTheme();
+  const online = useOnline();
   const user = useStore((s) => s.profile?.user);
   const { pathname, state } = useLocation();
   // The problem page uses the whole window: no ladder, no footer.
@@ -134,6 +136,11 @@ export function App() {
           </svg>
         </button>
       </header>
+      {!online && (
+        <p className="offline-note" role="status">
+          {t("offline.note")}
+        </p>
+      )}
 
       {fullBleed ? (
         <main id="main" className="full">
