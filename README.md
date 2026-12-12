@@ -88,7 +88,7 @@ and verdicts stay on Codeforces.
 - [x] Post-round review: your place, rating change, how people at your rating did, and each problem
 - [x] Hint ladder: one topic, then all topics, then the editorial, one step at a time
 - [x] Speed drills: five easy problems against the clock, with your best time per level
-- [ ] Training plans
+- [x] Training plans: a week-by-week plan to your next rank, tracked from your submissions
 - [ ] Friends list
 - [ ] Milestones
 - [ ] Stress testing in the editor

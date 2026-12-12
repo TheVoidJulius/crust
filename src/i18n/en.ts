@@ -533,6 +533,23 @@ export const en = {
   "drill.end": "End drill",
   "drill.again": "New drill",
   "drill.how": "Solve them in any order and submit on Codeforces or from Crust. Your solves show up within 30 seconds, or press Refresh.",
+  // Training plans
+  "plan.title": "Training plan",
+  "plan.sub": "Aim for {band} ({goal}). Each week: {n} new problems at a level that rises a little every week, and one rated round. Pick how long you want to give it.",
+  "plan.weeks.one": "{n} week",
+  "plan.weeks.other": "{n} weeks",
+  "plan.aim": "Aiming for {band} ({goal}) by {date}.",
+  "plan.weekOf": "Week {n} of {all}.",
+  "plan.over": "The plan has ended.",
+  "plan.reached": "You made it!",
+  "plan.week": "Week {n}",
+  "plan.problems": "{n} new problems at",
+  "plan.round": "A rated round",
+  "plan.clear": "Stop this plan",
+  "plan.cta": "Make a training plan",
+  "plan.ctaRest": "for your next rank, week by week.",
+  "plan.teaser": "Your plan, week {n} of {all}:",
+  "plan.teaserRest": "{solved} of {per} problems at {level}+ so far.",
   // @@MORE@@
 } as const;
 
