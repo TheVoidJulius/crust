@@ -92,7 +92,7 @@ and verdicts stay on Codeforces.
 - [x] Friends list: up to ten handles and who solved the most this week
 - [x] Milestones: badges on Your climb worked out from your own history
 - [x] Stress testing in the editor: a generator and a brute force check your solution on random tests
-- [ ] Code templates
+- [x] Code templates: save your own starter code per language
 - [ ] Offline mode
 
 ## Contributing

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent } from "react";
 import { Link, useLocation, useParams } from "react-router";
 import { api, links, problemKey, type Problem } from "../api/codeforces";
 import { useStore } from "../app/store";
@@ -6,6 +6,7 @@ import { cssVars } from "../components/parts";
 import { ExtensionSetup } from "../components/ExtensionSetup";
 import { RunPanel, type RunState } from "../components/RunPanel";
 import { Stress } from "../components/Stress";
+import { forgetStarter, myStarter, saveStarter, starterFor } from "../lib/templates";
 import { StatementView } from "../components/StatementView";
 import { SubmitStatus } from "../components/SubmitStatus";
 import { Hints } from "../components/Hints";
@@ -186,6 +187,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
   const [run, setRun] = useState<RunState | null>(null);
   const runCtl = useRef<AbortController | null>(null);
   const [stressOpen, setStressOpen] = useState(false);
+  const [starterTick, setStarterTick] = useState(0);
   useEffect(() => () => runCtl.current?.abort(), []);
 
   const stopRun = useCallback(() => runCtl.current?.abort(), []);
@@ -243,6 +245,8 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
   ];
 
   const language = languageById(draft.language);
+  // Read again whenever you save or forget your starter.
+  const mine = useMemo(() => myStarter(language.id), [language.id, starterTick]);
   const split = useSplit();
 
   return (
@@ -348,12 +352,40 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             type="button"
             className="ws-ghost"
             onClick={() => {
-              update((d) => ({ ...d, code: { ...d.code, [d.language]: language.template } }));
+              update((d) => ({ ...d, code: { ...d.code, [d.language]: starterFor(d.language) } }));
               setToast({ text: t("ws.backToStarter", { mod: MOD }) });
             }}
           >
             {t("ws.reset")}
           </button>
+          {mine != null && code === mine ? (
+            <button
+              type="button"
+              className="ws-ghost"
+              onClick={() => {
+                forgetStarter(language.id);
+                setStarterTick((n) => n + 1);
+                update((d) => ({ ...d, code: { ...d.code, [d.language]: language.template } }));
+                setToast({ text: t("tpl.forgot", { lang: language.name }) });
+              }}
+            >
+              {t("tpl.forget")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="ws-ghost"
+              title={t("tpl.saveHint")}
+              onClick={() => {
+                flush();
+                saveStarter(language.id, codeFor(draftRef.current));
+                setStarterTick((n) => n + 1);
+                setToast({ text: t("tpl.saved", { lang: language.name }) });
+              }}
+            >
+              {t("tpl.save")}
+            </button>
+          )}
           <SavedLabel at={savedAt} />
           {canRun(language.id) && (
             <button type="button" className="ws-ghost" aria-pressed={stressOpen} onClick={() => setStressOpen(!stressOpen)}>

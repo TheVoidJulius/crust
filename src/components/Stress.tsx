@@ -3,6 +3,7 @@ import { languageById } from "../data/languages";
 import { t } from "../i18n";
 import { GEN_TEMPLATES, readStress, stress, writeStress, type StressOutcome, type StressSetup } from "../lib/stress";
 import { canRun, RUNNABLE, runOnce } from "../run/runner";
+import { starterFor } from "../lib/templates";
 
 const ROUNDS = [10, 50, 200];
 const GEN_LANGS = ["python", "javascript"];
@@ -12,7 +13,7 @@ const GEN_LANGS = ["python", "javascript"];
  * a slow but obviously right brute force until they disagree.
  */
 export function Stress({ problem, language, getCode, onClose }: { problem: string; language: string; getCode: () => string; onClose: () => void }) {
-  const [setup, setSetupState] = useState<StressSetup>(() => readStress(problem, language, languageById(language).template));
+  const [setup, setSetupState] = useState<StressSetup>(() => readStress(problem, language, starterFor(language)));
   const setSetup = (patch: Partial<StressSetup>) =>
     setSetupState((s) => {
       const next = { ...s, ...patch };

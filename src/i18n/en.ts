@@ -619,6 +619,12 @@ export const en = {
   "stress.bruteOut": "Brute force",
   "stress.errors": "Error output",
   "stress.copy": "Copy",
+  // Code templates
+  "tpl.save": "Save as my starter",
+  "tpl.saveHint": "New problems in this language will open with this code.",
+  "tpl.saved": "Saved. New {lang} problems will start with this code.",
+  "tpl.forget": "Use Crust's starter",
+  "tpl.forgot": "Back to Crust's {lang} starter code for new problems.",
   // @@MORE@@
 } as const;
 
