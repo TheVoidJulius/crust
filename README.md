@@ -87,7 +87,7 @@ and verdicts stay on Codeforces.
 - [x] Spaced review: problems you got after wrong tries come back to solve again
 - [x] Post-round review: your place, rating change, how people at your rating did, and each problem
 - [x] Hint ladder: one topic, then all topics, then the editorial, one step at a time
-- [ ] Speed drills
+- [x] Speed drills: five easy problems against the clock, with your best time per level
 - [ ] Training plans
 - [ ] Friends list
 - [ ] Milestones

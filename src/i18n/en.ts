@@ -518,6 +518,21 @@ export const en = {
   "hint.next": "Another hint ({n} of {all})",
   "hint.editorialBtn": "Still stuck: where's the editorial?",
   "hint.editorial": "The editorial explains the solution. It's linked from the round's page; try once more before you read it.",
+  // Speed drills
+  "drill.nav": "Drills",
+  "drill.title": "Speed drills",
+  "drill.sub": "{n} easy problems against the clock. Fast, clean A and B solutions are what lift you in Div. 3 and Div. 4 rounds.",
+  "drill.noHandle": "Enter your handle on the first tab: Crust times a drill from your Accepted submissions.",
+  "drill.best": "Your best at this level: {time}.",
+  "drill.noBest": "No drill finished at this level yet.",
+  "drill.start": "Start a drill of {n}",
+  "drill.running": "Drill at {level}",
+  "drill.done": "All solved",
+  "drill.ended": "Drill ended",
+  "drill.newBest": "A new best at this level.",
+  "drill.end": "End drill",
+  "drill.again": "New drill",
+  "drill.how": "Solve them in any order and submit on Codeforces or from Crust. Your solves show up within 30 seconds, or press Refresh.",
   // @@MORE@@
 } as const;
 

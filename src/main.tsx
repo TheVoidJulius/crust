@@ -15,6 +15,7 @@ import { Paths } from "./pages/Paths";
 import { Practice } from "./pages/Practice";
 import { Upsolve } from "./pages/Upsolve";
 import { Review } from "./pages/Review";
+import { Drill } from "./pages/Drill";
 import "./styles.css";
 
 migrateStorage();
@@ -33,6 +34,7 @@ const router = createHashRouter([
       { path: "practice", element: <Practice /> },
       { path: "upsolve", element: <Upsolve /> },
       { path: "review", element: <Review /> },
+      { path: "drill", element: <Drill /> },
       { path: "compare", element: <Compare /> },
       { path: "compare/:a/:b", element: <Compare /> },
       { path: "paths", element: <Paths /> },
