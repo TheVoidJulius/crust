@@ -854,3 +854,8 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .rr-status { color: var(--muted); font-size: 13.5px; }
 .rr-list li.solved .rr-status { color: var(--ok); }
 .rr-list li.tried .rr-status { color: var(--bad); }
+
+/* ============ Hints ============ */
+.hints { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 14px; }
+.hints .ws-tags { margin: 0; }
+.hint-help { margin: 0; font-size: 14px; color: var(--muted); max-width: 60ch; }

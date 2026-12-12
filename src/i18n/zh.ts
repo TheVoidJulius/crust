@@ -481,6 +481,11 @@ const messages: Messages = {
   "rr.notTried": "未尝试",
   "rr.editorial": "先补完没做出的题，再看题解：比赛页面上有题解链接。",
   "rr.climb": "回顾 {name} 的表现",
+  // Hints
+  "hint.first": "卡住了？看个提示",
+  "hint.next": "再来一个提示（{n}/{all}）",
+  "hint.editorialBtn": "还是不会：题解在哪？",
+  "hint.editorial": "题解讲解了做法，比赛页面上有链接。看之前再试一次吧。",
   // Statement
   "st.input": "输入",
   "st.output": "输出",

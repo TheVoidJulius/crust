@@ -86,7 +86,7 @@ and verdicts stay on Codeforces.
 - [x] Virtual race: run a past round against a friend, with their solves appearing when they happened
 - [x] Spaced review: problems you got after wrong tries come back to solve again
 - [x] Post-round review: your place, rating change, how people at your rating did, and each problem
-- [ ] Hint ladder
+- [x] Hint ladder: one topic, then all topics, then the editorial, one step at a time
 - [ ] Speed drills
 - [ ] Training plans
 - [ ] Friends list
