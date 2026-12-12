@@ -5,6 +5,7 @@ import { useStore } from "../app/store";
 import { cssVars } from "../components/parts";
 import { ExtensionSetup } from "../components/ExtensionSetup";
 import { RunPanel, type RunState } from "../components/RunPanel";
+import { Stress } from "../components/Stress";
 import { StatementView } from "../components/StatementView";
 import { SubmitStatus } from "../components/SubmitStatus";
 import { Hints } from "../components/Hints";
@@ -184,6 +185,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
   // Running the examples. Starting a new run stops the one before it.
   const [run, setRun] = useState<RunState | null>(null);
   const runCtl = useRef<AbortController | null>(null);
+  const [stressOpen, setStressOpen] = useState(false);
   useEffect(() => () => runCtl.current?.abort(), []);
 
   const stopRun = useCallback(() => runCtl.current?.abort(), []);
@@ -353,6 +355,11 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             {t("ws.reset")}
           </button>
           <SavedLabel at={savedAt} />
+          {canRun(language.id) && (
+            <button type="button" className="ws-ghost" aria-pressed={stressOpen} onClick={() => setStressOpen(!stressOpen)}>
+              {t("stress.open")}
+            </button>
+          )}
           {ext.status === "ready" ? (
             <button type="button" className="btn quiet ws-submit" onClick={submitHere} disabled={submission.busy}>
               {submission.busy ? t("ws.submitting") : t("ws.submit")}
@@ -390,6 +397,9 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
           <SubmitStatus state={submission.state} contestId={contestId} onClose={submission.clear} />
         )}
         {run && <RunPanel run={run} onClose={() => (stopRun(), setRun(null))} />}
+        {stressOpen && canRun(language.id) && (
+          <Stress key={`${key}:${language.id}`} problem={key} language={language.id} getCode={() => (flush(), codeFor(draftRef.current))} onClose={() => setStressOpen(false)} />
+        )}
         <div className="ws-foot">
           <span>
             <kbd>{MOD}</kbd>+<kbd>Enter</kbd> {t("ws.kRun")}
