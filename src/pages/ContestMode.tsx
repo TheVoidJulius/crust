@@ -5,6 +5,7 @@ import { ratingOf, useStore } from "../app/store";
 import { cssVars, ErrorNote, Skeleton } from "../components/parts";
 import { canPredict, Predict } from "../components/Predict";
 import { Race } from "../components/Race";
+import { RoundReview } from "../components/RoundReview";
 import { colorOf } from "../data/bands";
 import { useAsync } from "../hooks/useAsync";
 import { useNow } from "../hooks/useNow";
@@ -126,6 +127,16 @@ export function ContestMode() {
 
       {clock && (
         <ClockPanel clock={clock} contest={contest} run={run} solved={solved} total={problems.length} onRun={setRun} />
+      )}
+
+      {handle && profile && clock?.kind === "finished" && profile.history.some((h) => h.contestId === contest.id) && (
+        <RoundReview
+          contest={contest}
+          entry={profile.history.find((h) => h.contestId === contest.id)!}
+          subs={subs.data ?? null}
+          problems={problems}
+          handle={handle}
+        />
       )}
 
       {handle && clock && (clock.kind === "finished" || clock.kind === "run" || clock.kind === "runOver") && standings.data && (

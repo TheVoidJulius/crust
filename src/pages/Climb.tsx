@@ -198,6 +198,12 @@ function ProfileView({ profile }: { profile: Profile }) {
 
       <Habits subs={subs} />
 
+      {last && (
+        <p className="cmp-cta up-cta">
+          <Link to={`/contest/${last.contestId}`}>{t("rr.climb", { name: last.contestName })}</Link>
+        </p>
+      )}
+
       <p className="cmp-cta">
         <Link to="/compare">{t("climb.compare")}</Link> {t("climb.compareRest")}
       </p>

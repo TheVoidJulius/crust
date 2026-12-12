@@ -503,6 +503,13 @@ const messages: Messages = {
   "rev.go": "दोहराएँ",
   // Spaced review (more)
   "rev.more": "इनके बाद {n} और हैं। कुछ हल करें या हटाएँ, अगले ऊपर आ जाएँगे।",
+  // Round review
+  "rr.title": "आपका राउंड कैसा रहा",
+  "rr.place": "{rank}वाँ स्थान",
+  "rr.peers": "आपकी रेटिंग से 100 के अंदर शुरू करने वाले {count} लोग औसतन {median}वें स्थान पर रहे। आप उनमें से {pct}% से ऊपर रहे।",
+  "rr.notTried": "कोशिश नहीं की",
+  "rr.editorial": "जो छूटा उसे हल करें, फिर एडिटोरियल पढ़ें: उसका लिंक राउंड के पेज पर है।",
+  "rr.climb": "{name} कैसा रहा, देखें",
   // Statement
   "st.input": "इनपुट",
   "st.output": "आउटपुट",

@@ -509,6 +509,13 @@ const messages: Messages = {
   "rev.go": "Repasarlos",
   // Spaced review (more)
   "rev.more": "Después de estos hay {n} más. Resuelve o quita algunos y subirán los siguientes.",
+  // Round review
+  "rr.title": "Cómo te fue en la ronda",
+  "rr.place": "Puesto {rank}",
+  "rr.peers": "Las {count} personas que empezaron a menos de 100 de tu rating quedaron alrededor del puesto {median}. Terminaste por encima del {pct}% de ellas.",
+  "rr.notTried": "sin intentar",
+  "rr.editorial": "Resuelve lo que te faltó y luego lee el editorial: está enlazado desde la página de la ronda.",
+  "rr.climb": "Repasa cómo te fue en {name}",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",
