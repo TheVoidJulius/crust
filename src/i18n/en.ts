@@ -600,6 +600,25 @@ export const en = {
   "ms.expert.d": "Reached 1600.",
   "ms.cm": "Candidate Master",
   "ms.cm.d": "Reached 1900.",
+  // Stress testing
+  "stress.open": "Stress test",
+  "stress.title": "Stress test",
+  "stress.close": "Close the stress test",
+  "stress.how": "Write a generator that prints one small random test, and a brute force that's slow but surely right. Crust runs both programs and yours on many tests and shows the first one where your answer differs.",
+  "stress.gen": "Generator",
+  "stress.brute": "Brute force",
+  "stress.rounds": "Tests:",
+  "stress.start": "Start",
+  "stress.cppSlow": "C++ runs on Compiler Explorer, so each test takes a few seconds.",
+  "stress.round": "Test {n} of {all}…",
+  "stress.passed": "All {n} tests agree with the brute force.",
+  "stress.mismatch": "Test {n} gives a different answer:",
+  "stress.broke": "The {who} didn't finish on test {n} ({status}).",
+  "stress.input": "Input",
+  "stress.mine": "Your answer",
+  "stress.bruteOut": "Brute force",
+  "stress.errors": "Error output",
+  "stress.copy": "Copy",
   // @@MORE@@
 } as const;
 

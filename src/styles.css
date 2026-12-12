@@ -902,3 +902,20 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .ms-grid li.next { opacity: .6; border-style: dashed; }
 .ms-desc { font-size: 13.5px; color: var(--muted); }
 .ms-when { font-size: 12.5px; color: var(--muted); font-family: var(--mono, monospace); }
+
+/* ============ Stress testing ============ */
+.stress { border-top: 1px solid var(--rule); padding: 12px 14px; display: grid; gap: 10px; max-height: 60vh; overflow: auto; }
+.st-head { display: flex; align-items: center; justify-content: space-between; }
+.st-head h3 { margin: 0; font-size: 15px; }
+.st-how { margin: 0; font-size: 13.5px; color: var(--muted); }
+.st-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.st-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; margin-bottom: 4px; }
+.st-code { width: 100%; min-height: 150px; resize: vertical; font: 12.5px/1.45 var(--mono, monospace); padding: 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2, transparent); color: inherit; tab-size: 4; }
+.st-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+.st-note { font-size: 12.5px; }
+.st-out p { margin: 0 0 6px; font-size: 14px; }
+.st-good { color: var(--ok); font-weight: 600; }
+.st-bad { color: var(--bad, #d9534f); font-weight: 600; }
+.st-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.st-block pre { margin: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font-size: 12.5px; max-height: 180px; overflow: auto; white-space: pre-wrap; }
+@media (max-width: 700px) { .st-cols { grid-template-columns: 1fr; } }

@@ -91,7 +91,7 @@ and verdicts stay on Codeforces.
 - [x] Training plans: a week-by-week plan to your next rank, tracked from your submissions
 - [x] Friends list: up to ten handles and who solved the most this week
 - [x] Milestones: badges on Your climb worked out from your own history
-- [ ] Stress testing in the editor
+- [x] Stress testing in the editor: a generator and a brute force check your solution on random tests
 - [ ] Code templates
 - [ ] Offline mode
 
