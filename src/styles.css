@@ -865,3 +865,18 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .drill-setup .sub { margin: 0; }
 .drill .cm-list { margin-top: 16px; }
 .drill-best { color: var(--ok) !important; font-weight: 700; }
+
+/* ============ Training plans ============ */
+.plan-lengths { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.plan-weeks { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 8px; }
+.plan-weeks li { display: grid; grid-template-columns: 110px 1fr; gap: 6px 16px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; }
+.plan-weeks li.past { opacity: .65; }
+.plan-weeks li.now { border-color: var(--accent); }
+.plan-when { display: flex; flex-direction: column; font-size: 14px; }
+.plan-goals { display: grid; gap: 4px; font-size: 14.5px; }
+.plan-goals > div { display: flex; align-items: center; gap: 8px; }
+.plan-count { margin-left: auto; color: var(--muted); }
+.plan-count.met { color: var(--ok); font-weight: 700; }
+.plan-actions { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.plan-reached { color: var(--ok); }
+@media (max-width: 560px) { .plan-weeks li { grid-template-columns: 1fr; } .plan-actions { grid-column: 1; } }

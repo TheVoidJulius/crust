@@ -15,6 +15,7 @@ import { fmt } from "../lib/format";
 import { pickProblems, targetLevel } from "../lib/practice";
 import { UpsolveTeaser } from "./Upsolve";
 import { ReviewTeaser } from "./Review";
+import { PlanTeaser } from "./Plan";
 import { WeakTopics } from "../components/WeakTopics";
 import { commonestMiss, solvedByRating, verdictCounts } from "../lib/stats";
 
@@ -212,6 +213,7 @@ function ProfileView({ profile }: { profile: Profile }) {
 
       <UpsolveTeaser profile={profile} />
       <ReviewTeaser profile={profile} />
+      <PlanTeaser profile={profile} />
 
       <WeakTopics subs={subs} />
 
