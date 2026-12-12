@@ -89,7 +89,7 @@ and verdicts stay on Codeforces.
 - [x] Hint ladder: one topic, then all topics, then the editorial, one step at a time
 - [x] Speed drills: five easy problems against the clock, with your best time per level
 - [x] Training plans: a week-by-week plan to your next rank, tracked from your submissions
-- [ ] Friends list
+- [x] Friends list: up to ten handles and who solved the most this week
 - [ ] Milestones
 - [ ] Stress testing in the editor
 - [ ] Code templates

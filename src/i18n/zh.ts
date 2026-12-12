@@ -517,6 +517,16 @@ const messages: Messages = {
   "plan.ctaRest": "，一周一周地冲向下一个段位。",
   "plan.teaser": "你的计划，第 {n}/{all} 周：",
   "plan.teaserRest": "已做出 {level}+ 的题 {solved}/{per} 道。",
+  // Friends
+  "friends.title": "好友",
+  "friends.sub": "最多保存 {n} 个用户名，看看这周谁做的题最多。只保存在这个浏览器里。",
+  "friends.bad": "这看起来不像 Codeforces 用户名或个人主页链接。",
+  "friends.add": "添加",
+  "friends.none": "还没有添加好友。在上面输入用户名。",
+  "friends.week": "本周（从周一起）",
+  "friends.solved": "做出 {n} 道",
+  "friends.removeLabel": "移除 {handle}",
+  "friends.cta": "看看好友这周的情况。",
   // Statement
   "st.input": "输入",
   "st.output": "输出",
