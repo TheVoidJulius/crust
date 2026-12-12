@@ -7,9 +7,9 @@ import { ExtensionSetup } from "../components/ExtensionSetup";
 import { RunPanel, type RunState } from "../components/RunPanel";
 import { StatementView } from "../components/StatementView";
 import { SubmitStatus } from "../components/SubmitStatus";
+import { Hints } from "../components/Hints";
 import { colorOf } from "../data/bands";
 import { LANGUAGES, languageById } from "../data/languages";
-import { tagHelp } from "../data/tags";
 import { pathTitle } from "../data/paths";
 import { dateFmt, t, tn } from "../i18n";
 import { CodeEditor, monaco, type Shortcut } from "../editor/CodeEditor";
@@ -277,15 +277,7 @@ function ProblemWorkspace({ contestId, index }: { contestId: number; index: stri
             {solvedCount != null && <span>{t("common.nSolved", { n: fmt(solvedCount) })}</span>}
             {solvedByYou && <span className="ws-mine">✓ {t("ws.youSolved")}</span>}
           </div>
-          {problem.tags.length > 0 && (
-            <ul className="ws-tags" aria-label={t("ws.topics")}>
-              {problem.tags.map((tag) => (
-                <li key={tag} title={tagHelp(tag)}>
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
+          {set.data && <Hints problemKey={key} contestId={contestId} tags={problem.tags} solved={solvedByYou} />}
         </header>
 
         {statement.status === "ready" ? (

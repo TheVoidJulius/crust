@@ -513,6 +513,11 @@ export const en = {
   "rr.notTried": "not tried",
   "rr.editorial": "Upsolve what you missed, then read the editorial: it's linked from the round's page.",
   "rr.climb": "Review how {name} went",
+  // Hints
+  "hint.first": "Stuck? Show a hint",
+  "hint.next": "Another hint ({n} of {all})",
+  "hint.editorialBtn": "Still stuck: where's the editorial?",
+  "hint.editorial": "The editorial explains the solution. It's linked from the round's page; try once more before you read it.",
   // @@MORE@@
 } as const;
 

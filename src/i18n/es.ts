@@ -516,6 +516,11 @@ const messages: Messages = {
   "rr.notTried": "sin intentar",
   "rr.editorial": "Resuelve lo que te faltó y luego lee el editorial: está enlazado desde la página de la ronda.",
   "rr.climb": "Repasa cómo te fue en {name}",
+  // Hints
+  "hint.first": "¿Atascado? Muestra una pista",
+  "hint.next": "Otra pista ({n} de {all})",
+  "hint.editorialBtn": "Sigo atascado: ¿dónde está el editorial?",
+  "hint.editorial": "El editorial explica la solución. Está enlazado desde la página de la ronda; inténtalo una vez más antes de leerlo.",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",
