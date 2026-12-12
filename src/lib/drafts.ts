@@ -1,4 +1,5 @@
 import { DEFAULT_LANGUAGE, languageById, LANGUAGES } from "../data/languages";
+import { isStarter, starterFor } from "./templates";
 
 /** One example: what goes into the program and what should come out. */
 export interface TestCase {
@@ -34,7 +35,7 @@ export function newDraft(language: string): Draft {
 
 /** The code shown for a language: what you wrote, or that language's starter code. */
 export const codeFor = (draft: Draft, language = draft.language) =>
-  draft.code[language] ?? languageById(language).template;
+  draft.code[language] ?? starterFor(language);
 
 function isDraft(value: unknown): value is Draft {
   const d = value as Draft;
@@ -70,7 +71,7 @@ export function loadDraft(store: KeyValue, problem: string): Draft {
 
 /** True when a draft holds nothing you typed, so there's nothing worth saving. */
 export function isEmptyDraft(draft: Draft): boolean {
-  const wroteCode = Object.entries(draft.code).some(([lang, code]) => code !== languageById(lang).template);
+  const wroteCode = Object.entries(draft.code).some(([lang, code]) => !isStarter(lang, code));
   const wroteTests = draft.tests.some((t) => t.input.trim() || t.expected.trim());
   return !wroteCode && !wroteTests;
 }

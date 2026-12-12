@@ -616,6 +616,12 @@ const messages: Messages = {
   "stress.bruteOut": "ब्रूट फ़ोर्स",
   "stress.errors": "एरर आउटपुट",
   "stress.copy": "कॉपी करें",
+  // Code templates
+  "tpl.save": "मेरा स्टार्टर बनाएँ",
+  "tpl.saveHint": "इस भाषा में नए सवाल इसी कोड से खुलेंगे।",
+  "tpl.saved": "सेव हो गया। {lang} में नए सवाल इसी कोड से शुरू होंगे।",
+  "tpl.forget": "Crust का स्टार्टर",
+  "tpl.forgot": "नए सवालों के लिए फिर से Crust का {lang} स्टार्टर कोड।",
   // Statement
   "st.input": "इनपुट",
   "st.output": "आउटपुट",

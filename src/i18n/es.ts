@@ -623,6 +623,12 @@ const messages: Messages = {
   "stress.bruteOut": "Fuerza bruta",
   "stress.errors": "Salida de errores",
   "stress.copy": "Copiar",
+  // Code templates
+  "tpl.save": "Usar como mi plantilla",
+  "tpl.saveHint": "Los problemas nuevos en este lenguaje se abrirán con este código.",
+  "tpl.saved": "Guardado. Los problemas nuevos en {lang} empezarán con este código.",
+  "tpl.forget": "Usar la plantilla de Crust",
+  "tpl.forgot": "Los problemas nuevos vuelven a la plantilla de Crust para {lang}.",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",

@@ -660,6 +660,12 @@ const messages: Messages = {
   "stress.bruteOut": "Наивное решение",
   "stress.errors": "Вывод ошибок",
   "stress.copy": "Копировать",
+  // Code templates
+  "tpl.save": "Сделать моим шаблоном",
+  "tpl.saveHint": "Новые задачи на этом языке будут открываться с этим кодом.",
+  "tpl.saved": "Сохранено. Новые задачи на {lang} начнутся с этого кода.",
+  "tpl.forget": "Шаблон Crust",
+  "tpl.forgot": "Новые задачи снова начинаются с шаблона Crust для {lang}.",
   // Statement
   "st.input": "Входные данные",
   "st.output": "Выходные данные",

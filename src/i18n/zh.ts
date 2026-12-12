@@ -586,6 +586,12 @@ const messages: Messages = {
   "stress.bruteOut": "暴力解",
   "stress.errors": "错误输出",
   "stress.copy": "复制",
+  // Code templates
+  "tpl.save": "设为我的模板",
+  "tpl.saveHint": "这个语言的新题目会以这段代码开始。",
+  "tpl.saved": "已保存。新的 {lang} 题目会以这段代码开始。",
+  "tpl.forget": "使用 Crust 的模板",
+  "tpl.forgot": "新题目重新使用 Crust 的 {lang} 模板。",
   // Statement
   "st.input": "输入",
   "st.output": "输出",
