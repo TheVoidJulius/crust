@@ -859,3 +859,9 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .hints { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 14px; }
 .hints .ws-tags { margin: 0; }
 .hint-help { margin: 0; font-size: 14px; color: var(--muted); max-width: 60ch; }
+
+/* ============ Speed drills ============ */
+.drill-setup { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.drill-setup .sub { margin: 0; }
+.drill .cm-list { margin-top: 16px; }
+.drill-best { color: var(--ok) !important; font-weight: 700; }
