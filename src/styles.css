@@ -891,3 +891,14 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .fb-week { font-weight: 600; }
 .fb-actions { display: flex; gap: 12px; font-size: 14px; }
 @media (max-width: 560px) { .friends-board li { grid-template-columns: 24px 1fr auto; } .fb-rating, .fb-actions { display: none; } }
+
+/* ============ Milestones ============ */
+.milestones { margin-top: 34px; }
+.ms-grid { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.ms-grid li { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 2px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 10px; }
+.ms-grid li > :not(.ms-mark) { grid-column: 2; }
+.ms-mark { grid-row: 1 / span 3; font-size: 20px; line-height: 1.1; color: var(--muted); }
+.ms-grid li.earned .ms-mark { color: #e5b422; }
+.ms-grid li.next { opacity: .6; border-style: dashed; }
+.ms-desc { font-size: 13.5px; color: var(--muted); }
+.ms-when { font-size: 12.5px; color: var(--muted); font-family: var(--mono, monospace); }
