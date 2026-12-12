@@ -841,3 +841,16 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .rev-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
 .rev-drop { font-size: 14px; color: var(--muted); }
 .rev-later { margin-top: 14px; }
+
+/* ============ Round review ============ */
+.round-review { margin: 18px 0 6px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 12px; display: flex; flex-direction: column; gap: 10px; }
+.round-review h3 { margin: 0; }
+.rr-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+.rr-place { font-size: 26px; font-weight: 800; }
+.rr-note { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 64ch; }
+.rr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rr-list li { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; font-size: 14.5px; }
+.rr-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rr-status { color: var(--muted); font-size: 13.5px; }
+.rr-list li.solved .rr-status { color: var(--ok); }
+.rr-list li.tried .rr-status { color: var(--bad); }

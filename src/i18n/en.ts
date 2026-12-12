@@ -506,6 +506,13 @@ export const en = {
   "rev.go": "Review them",
   // Spaced review (more)
   "rev.more": "{n} more after these. Solve or drop a few and the next ones move up.",
+  // Round review
+  "rr.title": "How your round went",
+  "rr.place": "Place {rank}",
+  "rr.peers": "The {count} people who started within 100 of your rating placed around {median}. You finished above {pct}% of them.",
+  "rr.notTried": "not tried",
+  "rr.editorial": "Upsolve what you missed, then read the editorial: it's linked from the round's page.",
+  "rr.climb": "Review how {name} went",
   // @@MORE@@
 } as const;
 

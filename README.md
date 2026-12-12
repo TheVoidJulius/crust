@@ -85,7 +85,7 @@ and verdicts stay on Codeforces.
 - [x] Rating change estimate during and right after a round, with Codeforces' own formula
 - [x] Virtual race: run a past round against a friend, with their solves appearing when they happened
 - [x] Spaced review: problems you got after wrong tries come back to solve again
-- [ ] Post-round review
+- [x] Post-round review: your place, rating change, how people at your rating did, and each problem
 - [ ] Hint ladder
 - [ ] Speed drills
 - [ ] Training plans

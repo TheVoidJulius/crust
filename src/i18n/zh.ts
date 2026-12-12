@@ -474,6 +474,13 @@ const messages: Messages = {
   "rev.go": "去复习",
   // Spaced review (more)
   "rev.more": "之后还有 {n} 道。做完或移除几道，后面的就会顶上来。",
+  // Round review
+  "rr.title": "你这场比赛的表现",
+  "rr.place": "第 {rank} 名",
+  "rr.peers": "赛前 rating 与你相差 100 以内的 {count} 人，排名中位数约为 {median}。你排在其中 {pct}% 的人前面。",
+  "rr.notTried": "未尝试",
+  "rr.editorial": "先补完没做出的题，再看题解：比赛页面上有题解链接。",
+  "rr.climb": "回顾 {name} 的表现",
   // Statement
   "st.input": "输入",
   "st.output": "输出",
