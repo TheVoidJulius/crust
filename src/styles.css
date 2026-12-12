@@ -835,3 +835,9 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .race-grid [role="rowheader"] { font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .race-grid [role="cell"] { text-align: center; font: 600 12.5px var(--mono, monospace); padding: 6px 2px; border-radius: 6px; background: var(--soft); min-height: 28px; }
 .race-grid [role="cell"].done { background: color-mix(in srgb, var(--ok) 22%, transparent); color: var(--ok); }
+
+/* ============ Spaced review ============ */
+.rev-head { margin: 8px 0 10px; }
+.rev-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+.rev-drop { font-size: 14px; color: var(--muted); }
+.rev-later { margin-top: 14px; }

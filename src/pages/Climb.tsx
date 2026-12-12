@@ -14,6 +14,7 @@ import { firstSteps, nextStep, showFirstSteps, stepsDone, type Step } from "../l
 import { fmt } from "../lib/format";
 import { pickProblems, targetLevel } from "../lib/practice";
 import { UpsolveTeaser } from "./Upsolve";
+import { ReviewTeaser } from "./Review";
 import { WeakTopics } from "../components/WeakTopics";
 import { commonestMiss, solvedByRating, verdictCounts } from "../lib/stats";
 
@@ -204,6 +205,7 @@ function ProfileView({ profile }: { profile: Profile }) {
       <NextUp rating={rating} solved={solved} />
 
       <UpsolveTeaser profile={profile} />
+      <ReviewTeaser profile={profile} />
 
       <WeakTopics subs={subs} />
 

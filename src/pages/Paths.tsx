@@ -35,6 +35,9 @@ export function PracticeNav() {
       <NavLink to="/upsolve" className="subnav-link">
         {t("up.nav")}
       </NavLink>
+      <NavLink to="/review" className="subnav-link">
+        {t("rev.nav")}
+      </NavLink>
     </nav>
   );
 }

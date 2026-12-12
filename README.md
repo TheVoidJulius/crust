@@ -84,6 +84,16 @@ and verdicts stay on Codeforces.
 - [x] Weak-topic finder: topics where your first try fails more than usual, with what to practise
 - [x] Rating change estimate during and right after a round, with Codeforces' own formula
 - [x] Virtual race: run a past round against a friend, with their solves appearing when they happened
+- [x] Spaced review: problems you got after wrong tries come back to solve again
+- [ ] Post-round review
+- [ ] Hint ladder
+- [ ] Speed drills
+- [ ] Training plans
+- [ ] Friends list
+- [ ] Milestones
+- [ ] Stress testing in the editor
+- [ ] Code templates
+- [ ] Offline mode
 
 ## Contributing
 

@@ -459,6 +459,21 @@ const messages: Messages = {
   "race.theyLead": "{friend} 领先，{b} 比 {a}。",
   "race.level": "打平，各 {a} 道。",
   "race.final": "最终：",
+  // Spaced review
+  "rev.nav": "复习",
+  "rev.title": "再做一遍",
+  "rev.sub": "你错过几次才做出的题，会在 {a}、{b} 和 {c} 天后回来。每道都从头再做一遍，不要看旧代码：Crust 看到新的 Accepted 就会把它推进到下一轮。",
+  "rev.none": "没有需要复习的题。错过之后才做出的题，一周后会出现在这里。",
+  "rev.dueCount.other": "{n} 道题待复习",
+  "rev.nothingDue": "今天没有待复习的题。",
+  "rev.later.other": "之后还有 {n} 道，下一道在 {date}。",
+  "rev.stage": "第 {n}/{all} 轮复习",
+  "rev.drop": "移除",
+  "rev.dropLabel": "不再复习 {key}",
+  "rev.teaser.other": "有 {n} 道题该再做一遍了。",
+  "rev.go": "去复习",
+  // Spaced review (more)
+  "rev.more": "之后还有 {n} 道。做完或移除几道，后面的就会顶上来。",
   // Statement
   "st.input": "输入",
   "st.output": "输出",
