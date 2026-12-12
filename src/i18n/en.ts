@@ -488,6 +488,24 @@ export const en = {
   "race.theyLead": "{friend} leads, {b} to {a}.",
   "race.level": "Level at {a} each.",
   "race.final": "Final:",
+  // Spaced review
+  "rev.nav": "Review",
+  "rev.title": "Solve it again",
+  "rev.sub": "Problems you got only after wrong tries come back {a}, {b} and {c} days later. Solve each one again from scratch, without looking at your old code: Crust sees the new Accepted and moves it on.",
+  "rev.none": "Nothing to review. Problems you solve after a wrong try show up here a week later.",
+  "rev.dueCount.one": "{n} problem due",
+  "rev.dueCount.other": "{n} problems due",
+  "rev.nothingDue": "Nothing due today.",
+  "rev.later.one": "{n} more coming up, the next on {date}.",
+  "rev.later.other": "{n} more coming up, the next on {date}.",
+  "rev.stage": "review {n} of {all}",
+  "rev.drop": "Drop",
+  "rev.dropLabel": "Stop reviewing {key}",
+  "rev.teaser.one": "{n} problem is due for another try.",
+  "rev.teaser.other": "{n} problems are due for another try.",
+  "rev.go": "Review them",
+  // Spaced review (more)
+  "rev.more": "{n} more after these. Solve or drop a few and the next ones move up.",
   // @@MORE@@
 } as const;
 
