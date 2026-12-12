@@ -591,6 +591,16 @@ const messages: Messages = {
   "plan.ctaRest": "к следующему званию, по неделям.",
   "plan.teaser": "Ваш план, неделя {n} из {all}:",
   "plan.teaserRest": "пока {solved} из {per} задач уровня {level}+.",
+  // Friends
+  "friends.title": "Друзья",
+  "friends.sub": "Добавьте до {n} хэндлов и смотрите, кто решил больше всех на этой неделе. Они хранятся только в этом браузере.",
+  "friends.bad": "Это не похоже на хэндл Codeforces или ссылку на профиль.",
+  "friends.add": "Добавить",
+  "friends.none": "Друзей пока нет. Добавьте хэндл выше.",
+  "friends.week": "Эта неделя (с понедельника)",
+  "friends.solved": "решено: {n}",
+  "friends.removeLabel": "Удалить {handle}",
+  "friends.cta": "Друзья на этой неделе.",
   // Statement
   "st.input": "Входные данные",
   "st.output": "Выходные данные",

@@ -547,6 +547,16 @@ const messages: Messages = {
   "plan.ctaRest": "अगली रैंक के लिए, हफ़्ते दर हफ़्ते।",
   "plan.teaser": "आपका प्लान, {all} में से हफ़्ता {n}:",
   "plan.teaserRest": "अब तक {level}+ के {per} में से {solved} सवाल।",
+  // Friends
+  "friends.title": "दोस्त",
+  "friends.sub": "यहाँ {n} तक हैंडल रखें और देखें कि इस हफ़्ते सबसे ज़्यादा किसने हल किया। ये सिर्फ़ इसी ब्राउज़र में सेव रहते हैं।",
+  "friends.bad": "यह Codeforces हैंडल या प्रोफ़ाइल लिंक जैसा नहीं लगता।",
+  "friends.add": "जोड़ें",
+  "friends.none": "अभी कोई दोस्त नहीं जोड़ा गया। ऊपर हैंडल जोड़ें।",
+  "friends.week": "इस हफ़्ते (सोमवार से)",
+  "friends.solved": "{n} हल",
+  "friends.removeLabel": "{handle} को हटाएँ",
+  "friends.cta": "इस हफ़्ते अपने दोस्तों को देखें।",
   // Statement
   "st.input": "इनपुट",
   "st.output": "आउटपुट",

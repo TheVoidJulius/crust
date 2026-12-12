@@ -554,6 +554,16 @@ const messages: Messages = {
   "plan.ctaRest": "para tu siguiente rango, semana a semana.",
   "plan.teaser": "Tu plan, semana {n} de {all}:",
   "plan.teaserRest": "{solved} de {per} problemas de {level}+ por ahora.",
+  // Friends
+  "friends.title": "Amigos",
+  "friends.sub": "Guarda hasta {n} usuarios aquí y mira quién resolvió más esta semana. Se guardan solo en este navegador.",
+  "friends.bad": "Eso no parece un usuario de Codeforces ni un enlace a un perfil.",
+  "friends.add": "Añadir",
+  "friends.none": "Aún no has añadido amigos. Añade un usuario arriba.",
+  "friends.week": "Esta semana (desde el lunes)",
+  "friends.solved": "{n} resueltos",
+  "friends.removeLabel": "Quitar a {handle}",
+  "friends.cta": "Mira a tus amigos esta semana.",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",

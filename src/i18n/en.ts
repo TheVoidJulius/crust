@@ -550,6 +550,16 @@ export const en = {
   "plan.ctaRest": "for your next rank, week by week.",
   "plan.teaser": "Your plan, week {n} of {all}:",
   "plan.teaserRest": "{solved} of {per} problems at {level}+ so far.",
+  // Friends
+  "friends.title": "Friends",
+  "friends.sub": "Keep up to {n} handles here and see who solved the most this week. They're saved in this browser only.",
+  "friends.bad": "That doesn't look like a Codeforces handle or profile link.",
+  "friends.add": "Add",
+  "friends.none": "No friends added yet. Add a handle above.",
+  "friends.week": "This week (since Monday)",
+  "friends.solved": "{n} solved",
+  "friends.removeLabel": "Remove {handle}",
+  "friends.cta": "See your friends this week.",
   // @@MORE@@
 } as const;
 

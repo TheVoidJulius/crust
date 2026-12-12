@@ -206,7 +206,7 @@ function ProfileView({ profile }: { profile: Profile }) {
       )}
 
       <p className="cmp-cta">
-        <Link to="/compare">{t("climb.compare")}</Link> {t("climb.compareRest")}
+        <Link to="/compare">{t("climb.compare")}</Link> {t("climb.compareRest")} <Link to="/friends">{t("friends.cta")}</Link>
       </p>
 
       <NextUp rating={rating} solved={solved} />

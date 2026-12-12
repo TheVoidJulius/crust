@@ -880,3 +880,14 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .plan-actions { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
 .plan-reached { color: var(--ok); }
 @media (max-width: 560px) { .plan-weeks li { grid-template-columns: 1fr; } .plan-actions { grid-column: 1; } }
+
+/* ============ Friends ============ */
+.friends-board { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.friends-board li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 56px auto auto; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; }
+.friends-board li.you { border-color: var(--accent); }
+.fb-place { color: var(--muted); }
+.fb-name { font-weight: 700; color: var(--c); overflow: hidden; text-overflow: ellipsis; }
+.fb-rating { color: var(--muted); text-align: right; }
+.fb-week { font-weight: 600; }
+.fb-actions { display: flex; gap: 12px; font-size: 14px; }
+@media (max-width: 560px) { .friends-board li { grid-template-columns: 24px 1fr auto; } .fb-rating, .fb-actions { display: none; } }

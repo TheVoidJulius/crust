@@ -133,6 +133,7 @@ export function cached<T>(key: string, load: () => Promise<T>): Promise<T> {
 
 export const api = {
   userInfo: (handle: string) => call<User[]>("user.info", { handles: handle }).then((r) => r[0]),
+  usersInfo: (handles: string[]) => call<User[]>("user.info", { handles: handles.join(";") }),
   userRating: (handle: string) => call<RatingChange[]>("user.rating", { handle }),
   userStatus: (handle: string) => call<Submission[]>("user.status", { handle, from: 1, count: 5000 }),
   recentSubmissions: (handle: string, count = 10) => call<Submission[]>("user.status", { handle, from: 1, count }),
