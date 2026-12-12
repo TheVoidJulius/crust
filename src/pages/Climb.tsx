@@ -17,6 +17,7 @@ import { UpsolveTeaser } from "./Upsolve";
 import { ReviewTeaser } from "./Review";
 import { PlanTeaser } from "./Plan";
 import { WeakTopics } from "../components/WeakTopics";
+import { Milestones } from "../components/Milestones";
 import { commonestMiss, solvedByRating, verdictCounts } from "../lib/stats";
 
 export function Climb() {
@@ -216,6 +217,8 @@ function ProfileView({ profile }: { profile: Profile }) {
       <PlanTeaser profile={profile} />
 
       <WeakTopics subs={subs} />
+
+      {subs.length > 0 && <Milestones subs={subs} history={history} />}
 
       {history.length > 0 && (
         <div className="chart-wrap">

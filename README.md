@@ -90,7 +90,7 @@ and verdicts stay on Codeforces.
 - [x] Speed drills: five easy problems against the clock, with your best time per level
 - [x] Training plans: a week-by-week plan to your next rank, tracked from your submissions
 - [x] Friends list: up to ten handles and who solved the most this week
-- [ ] Milestones
+- [x] Milestones: badges on Your climb worked out from your own history
 - [ ] Stress testing in the editor
 - [ ] Code templates
 - [ ] Offline mode
