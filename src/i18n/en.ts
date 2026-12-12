@@ -625,6 +625,8 @@ export const en = {
   "tpl.saved": "Saved. New {lang} problems will start with this code.",
   "tpl.forget": "Use Crust's starter",
   "tpl.forgot": "Back to Crust's {lang} starter code for new problems.",
+  // Offline mode
+  "offline.note": "You're offline. Crust shows what it loaded last time, and pages and tools you've used before still work. Submitting and running C++ need a connection.",
   // @@MORE@@
 } as const;
 

@@ -629,6 +629,8 @@ const messages: Messages = {
   "tpl.saved": "Guardado. Los problemas nuevos en {lang} empezarán con este código.",
   "tpl.forget": "Usar la plantilla de Crust",
   "tpl.forgot": "Los problemas nuevos vuelven a la plantilla de Crust para {lang}.",
+  // Offline mode
+  "offline.note": "Estás sin conexión. Crust muestra lo que cargó la última vez, y las páginas y herramientas que ya usaste siguen funcionando. Enviar y ejecutar C++ necesitan conexión.",
   // Statement
   "st.input": "Entrada",
   "st.output": "Salida",

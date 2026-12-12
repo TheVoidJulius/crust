@@ -919,3 +919,6 @@ svg.chart .line.two { stroke: var(--accent); stroke-dasharray: 6 4; }
 .st-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
 .st-block pre { margin: 0; padding: 8px; border: 1px solid var(--rule); border-radius: 8px; font-size: 12.5px; max-height: 180px; overflow: auto; white-space: pre-wrap; }
 @media (max-width: 700px) { .st-cols { grid-template-columns: 1fr; } }
+
+/* ============ Offline mode ============ */
+.offline-note { margin: 0; padding: 8px 18px; font-size: 13.5px; text-align: center; background: color-mix(in srgb, var(--accent) 14%, transparent); border-bottom: 1px solid var(--rule); }
