@@ -13,7 +13,7 @@ const stored = (): Theme | null => {
 
 function apply(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "day" ? "#F3F5F8" : "#121A2B");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "day" ? "#F6F7F9" : "#13161D");
   listeners.forEach((fn) => fn());
 }
 

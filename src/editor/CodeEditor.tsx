@@ -32,7 +32,7 @@ export function CodeEditor({ docKey, value, language, onChange, shortcuts = [], 
   useEffect(() => {
     const ed = monaco.editor.create(host.current!, {
       automaticLayout: true,
-      fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+      fontFamily: '"Geist Mono", ui-monospace, monospace',
       fontLigatures: false,
       fontSize: 14,
       lineHeight: 22,
